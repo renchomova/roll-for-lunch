@@ -23,9 +23,9 @@
   )].sort();
 
   // predvolený deň je vždy dnešok (staršie dni sa nezobrazujú)
-  const state = { date: TODAY, mode: 'top', maxPrice: null, query: '' };
+  const state = { date: TODAY, mode: 'all', maxPrice: null, query: '' };
 
-  const THEME_KEY = 'obedy-kosice-theme';
+  const THEME_KEY = 'obedy-kosice-theme2';
   const themeBtn = document.getElementById('themeBtn');
   function applyTheme(t) {
     document.documentElement.dataset.theme = t;
@@ -34,7 +34,7 @@
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', t === 'dark' ? '#0b100d' : '#f2f4f0');
   }
-  applyTheme((() => { try { return localStorage.getItem(THEME_KEY) || 'dark'; } catch (e) { return 'dark'; } })());
+  applyTheme((() => { try { return localStorage.getItem(THEME_KEY) || 'light'; } catch (e) { return 'light'; } })());
   themeBtn.addEventListener('click', () => {
     const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
     applyTheme(next);
@@ -81,7 +81,7 @@
     pickerMenu = $('#pickerMenu'), pickerMap = $('#pickerMap'),
     pickerHint = $('#pickerHint'),
     priceChips = $('#priceChips'), searchInput = $('#searchInput'),
-    statCount = $('#statCount'), statTop = $('#statTop'), statPrice = $('#statPrice'),
+    statCount = $('#statCount'), statNear = $('#statNear'), statPrice = $('#statPrice'),
     againBtn = $('#againBtn'), closeBtn = $('#closeBtn');
 
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => (
@@ -169,7 +169,8 @@
     randomBtn.disabled = eligible.length === 0;
 
     statCount.textContent = String(eligible.length);
-    statTop.textContent = String(eligible.filter(r => r.top).length);
+    const dists = eligible.map(r => r.dist_km).filter(v => typeof v === 'number');
+    statNear.textContent = dists.length ? Math.min(...dists).toFixed(1).replace('.', ',') + ' km' : '–';
     const prices = eligible.map(r => minPrice(r, state.date)).filter(v => v !== null && isFinite(v));
     statPrice.textContent = prices.length ? Math.min(...prices).toFixed(2).replace('.', ',') + ' €' : '–';
 
@@ -195,7 +196,7 @@
           <div class="titles">
             <h3>${esc(r.name)}</h3>
             ${r.address ? `<p class="address">${esc(r.address)}${distLabel(r) ? ` · <span class="dist">${esc(distLabel(r))}</span>` : ''}</p>` : ''}
-            ${(r.top || r.weekly) ? `<div class="badges">${r.top ? '<span class="top-badge">✦ Top výber</span>' : ''}${r.weekly ? '<span class="week-badge">Týždenné menu</span>' : ''}</div>` : ''}
+            ${r.weekly ? `<div class="badges"><span class="week-badge">Týždenné menu</span></div>` : ''}
           </div>
           <button type="button" class="fav${isFav ? ' on' : ''}" data-fav="${esc(r.id)}" aria-pressed="${isFav}" title="${isFav ? 'Odobrať z obľúbených' : 'Pridať medzi obľúbené'}">♥</button>
         </div>

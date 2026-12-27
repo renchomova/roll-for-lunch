@@ -288,14 +288,13 @@ main { padding-top: 20px; padding-bottom: 8px; }
 }
 .group-title::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: linear-gradient(135deg, var(--accent-a), var(--accent-b)); flex: none; }
 
-ul.dishes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-.dish { display: flex; flex-direction: column; gap: 1px; }
-.dish-row { display: flex; align-items: baseline; gap: 8px; }
-.dish-name { font-size: .91rem; line-height: 1.35; }
-.dish-fill { flex: 1; min-width: 10px; border-bottom: 1px dotted var(--dot); transform: translateY(-3px); }
-.dish-price { white-space: nowrap; font-family: "Space Grotesk", "Inter", sans-serif; font-weight: 600; font-size: .86rem; font-variant-numeric: tabular-nums; }
-.dish-desc { font-size: .78rem; color: var(--ink-2); }
-.dish-meta { font-size: .69rem; color: var(--ink-3); letter-spacing: .01em; }
+ul.dishes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.dish { display: flex; flex-direction: column; gap: 2px; }
+.dish-row { display: flex; align-items: flex-start; gap: 14px; }
+.dish-name { flex: 1; font-size: .92rem; font-weight: 500; line-height: 1.4; }
+.dish-price { white-space: nowrap; padding-top: 1px; font-family: "Space Grotesk", "Inter", sans-serif; font-weight: 600; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.dish-desc { font-size: .78rem; line-height: 1.4; color: var(--ink-2); }
+.dish-meta { font-size: .69rem; line-height: 1.4; color: var(--ink-3); letter-spacing: .01em; }
 
 .card-foot { margin-top: 13px; padding-top: 11px; border-top: 1px solid var(--border); font-size: .76rem; color: var(--ink-3); }
 .hours { margin: 0 0 8px; display: flex; align-items: flex-start; gap: 7px; color: var(--ink-2); line-height: 1.35; }

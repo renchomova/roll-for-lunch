@@ -35,20 +35,15 @@ nahrať na GitHub Pages / Netlify / akýkoľvek statický hosting.
   - vlastné weby — `kaviarenslavia.sk` (Slávia), `podlipou.sk` (Pod Lipou), `pivarenbluebell.sk` (Piváreň BlueBell – ChoiceQR „Obedové menu“, Po–Pi 11:00–14:00), `wolt.com` (Blue Bell Bistro – kategória „Týždenné menu“)
   - [menu.pravda.sk](https://menu.pravda.sk/denne-menu/kosice) (zrkadlo Menučka) — Halmi dvor, Hokejka Pub I, U Katky, U Kulinára
   - Scraper zvláda viac ako 10 šablón (parser chain v `scraper.py`) a záznamy tej istej reštaurácie z rôznych zdrojov zlučuje.
-- **Top výber:** v `scraper.py` v množine `TOP_IDS` je ručne vybraný zoznam
-  kvalitných miest (Blue Bell, Piváreň BlueBell, Pizza Café Napoli, Kozlovňa,
-  Slávia, Rosto, Vicolo, Platz, Bistro Váš, IKARUS, Frank, Pod Lipou, ReštiKE,
-  Staničná piváreň…). Uprav ho podľa chuti – ID je `mo:<slug>` alebo
-  `menucia:<slug>`.
-- **Náhodný výber:** tlačidlo 🎲 vyberie náhodnú reštauráciu z tých, ktoré majú
-  na zvolený deň menu (rešpektuje filter Top výber / Všetky).
-- **Dni:** appka zobrazí všetky dni, pre ktoré existuje menu; predvolí dnešný
-  deň, inak najbližší s menu.
+- **Náhodný výber:** tlačidlo ✦ vyberie náhodnú reštauráciu z aktuálne
+  filtrovaného zoznamu.
+- **Dni:** zobrazujú sa len dnešok a budúce dni s menu; predvolený je vždy dnešok.
+- **Téma:** predvolená je svetlá, tmavú prepneš ikonkou ☀/☾ (uloží sa do `localStorage`).
 
 ## Funkcie appky
 
 - dni s menu (chips) – odo dneška ďalej (staršie dni sa nezobrazujú); predvolený deň je vždy dnešok
-- **Top výber** / **Všetky** / **♥ Obľúbené** – obľúbené sa ukladajú do `localStorage`
+- **Všetky** (default) / **♥ Obľúbené** – obľúbené sa ukladajú do `localStorage`; zoznam je zoradený od centra Košíc
 - filter **ceny** (do 8 / 10 / 12 €) – podľa najlacnejšieho hlavného jedla dňa
 - **Týždenné menu** – reštaurácie, ktoré majú len týždennú ponuku (Platz, Villa Regia, Staničná piváreň), ju zobrazujú celý pracovný týždeň a na karte majú zelený štítok „Týždenné menu"
 - 🎲 **Náhodne vyber** – vyberie z aktuálne filtrovaného zoznamu

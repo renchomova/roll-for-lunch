@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="sk" data-theme="dark">
+<html lang="sk" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Obedy Košice</title>
-  <meta name="theme-color" content="#0b100d">
+  <meta name="theme-color" content="#f2f4f0">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -39,7 +39,7 @@
 
       <div class="stats" id="stats" aria-label="Súhrn dňa">
         <div class="stat"><span class="stat-num" id="statCount">–</span><span class="stat-lbl">reštaurácií</span></div>
-        <div class="stat"><span class="stat-num" id="statTop">–</span><span class="stat-lbl">top výber</span></div>
+        <div class="stat"><span class="stat-num" id="statNear">–</span><span class="stat-lbl">najbližšie</span></div>
         <div class="stat"><span class="stat-num" id="statPrice">–</span><span class="stat-lbl">najlacnejšie</span></div>
       </div>
 
@@ -50,8 +50,7 @@
   <div class="bar">
     <div class="wrap bar-in">
       <div class="segmented" id="mode" role="group" aria-label="Filter">
-        <button type="button" data-mode="top" class="active">Top výber</button>
-        <button type="button" data-mode="all">Všetky</button>
+        <button type="button" data-mode="all" class="active">Všetky</button>
         <button type="button" data-mode="fav">♥ Obľúbené</button>
       </div>
       <div class="segmented prices" id="priceChips" role="group" aria-label="Maximálna cena">
