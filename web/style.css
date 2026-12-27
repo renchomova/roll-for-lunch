@@ -168,6 +168,7 @@ a { color: var(--accent-text); }
 }
 .daybar button:hover { border-color: var(--border-2); color: var(--ink); }
 .daybar button.past { color: var(--ink-3); }
+.daybar button.no-menu { opacity: .55; }
 .daybar button.active {
   border-color: transparent; font-weight: 700; color: var(--on-accent);
   background: linear-gradient(120deg, var(--accent-a), var(--accent-b));

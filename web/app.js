@@ -262,16 +262,26 @@
     return dateShort(iso);
   }
 
+  const addDaysIso = (iso, n) => {
+    const t = d(iso);
+    const x = new Date(t.getFullYear(), t.getMonth(), t.getDate() + n);
+    return `${x.getFullYear()}-${pad(x.getMonth() + 1)}-${pad(x.getDate())}`;
+  };
+
   function renderDaybar() {
     daybar.innerHTML = '';
-    const shown = DATES.filter(iso => iso >= TODAY);
-    if (state.date < TODAY && DATES.includes(state.date)) shown.unshift(state.date);
+    // vždy 8 dní od dneška (aj bez menu – dá sa preklikávať) + akékoľvek ďalšie dni s menu za tým
+    const shown = [];
+    for (let i = 0; i < 8; i++) shown.push(addDaysIso(TODAY, i));
+    DATES.filter(iso => iso > shown[shown.length - 1]).forEach(iso => shown.push(iso));
+    if (state.date < TODAY && !shown.includes(state.date)) shown.unshift(state.date);
     shown.forEach(iso => {
       const b = document.createElement('button');
       b.type = 'button';
       b.textContent = chipLabel(iso);
       if (iso === state.date) b.classList.add('active');
       if (iso < TODAY) b.classList.add('past');
+      if (!DATES.includes(iso)) { b.classList.add('no-menu'); b.title = 'Na tento deň zatiaľ nie je zverejnené menu'; }
       b.addEventListener('click', () => { animateNext = true; state.date = iso; render(); });
       daybar.appendChild(b);
     });
