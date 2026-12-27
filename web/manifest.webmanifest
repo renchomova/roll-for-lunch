@@ -1,7 +1,7 @@
 {
-  "name": "Obedy Košice",
-  "short_name": "Obedy",
-  "description": "Denné menu z kvalitných košických reštaurácií + náhodný výber.",
+  "name": "Roll for Lunch",
+  "short_name": "Roll4Lunch",
+  "description": "Denné menu z kvalitných reštaurácií + náhodný výber – Kam dnes na obed?",
   "lang": "sk",
   "start_url": "./index.html",
   "scope": "./",

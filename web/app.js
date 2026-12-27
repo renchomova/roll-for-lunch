@@ -167,9 +167,8 @@
     againBtn = $('#againBtn'), pickerShare = $('#pickerShare'), closeBtn = $('#closeBtn');
 
   // mesto (Košice / Prešov / Žilina / Bratislava)
-  $('#brandCity').textContent = CITY_NAME;
   $('#kickerCity').textContent = CITY_NAME;
-  document.title = 'Obedy ' + CITY_NAME;
+  document.title = 'Roll for Lunch – Kam dnes na obed? · ' + CITY_NAME;
   citySel.value = CITY_KEY;
   citySel.addEventListener('change', () => {
     const k = citySel.value;

@@ -1,4 +1,7 @@
-# Obedy Košice 🍽️
+# Roll for Lunch ✦
+
+Brand: **Roll for Lunch** (text, wordmark, App Store názov) · digitálny krátky tvar **Roll4Lunch** (ikona/manifest short_name, domény roll4lunch.com/.sk, handle).
+Claim: „Kam dnes na obed?"
 
 Malý web, ktorý na jednom mieste zhromažďuje denné obedové menu kvalitných košických
 reštaurácií a umožňuje vybrať si náhodne.
