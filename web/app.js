@@ -374,7 +374,9 @@
     randomBtn.disabled = eligible.length === 0;
     rollFab.disabled = eligible.length === 0;
     rollSub.innerHTML = eligible.length
-      ? `Nevieš, čo na obed? Z <b>${eligible.length}</b> ${eligible.length === 1 ? 'miesta' : 'miest'} s menu ti vyberiem za sekundu.`
+      ? (eligible.length === 1
+        ? 'Nevieš, čo na obed? Dnes má menu len jedno miesto — vyberiem ti ho.'
+        : `Nevieš, čo na obed? Dnes má menu <b>${eligible.length}</b> ${eligible.length < 5 ? 'miesta' : 'miest'} — jedno ti vyberiem.`)
       : 'Dnes zatiaľ nie je z čoho vyberať — skús iný deň.';
 
     statCount.textContent = String(eligible.length);
@@ -514,7 +516,7 @@
     pickerHint.hidden = false;
     pickerHint.textContent = eligible.length === 1
       ? 'Na tento deň máme zatiaľ menu len od jednej reštaurácie.'
-      : `Vyberám z ${eligible.length} reštaurácií s menu.`;
+      : `Na výber je ${eligible.length} reštaurácií s menu.`;
     pickerStats.hidden = true;
     startRoll();
   }
