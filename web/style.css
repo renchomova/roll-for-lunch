@@ -176,11 +176,15 @@ a { color: var(--accent-text); }
 
 /* ---------- sticky filter bar (glass) ---------- */
 .bar {
-  position: sticky; top: 0; z-index: 40;
+  position: static;
   margin-top: 22px; padding: 10px 0;
   background: var(--bar-bg);
   -webkit-backdrop-filter: blur(20px) saturate(1.5); backdrop-filter: blur(20px) saturate(1.5);
   border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+}
+/* sticky lišta len na širokých obrazovkách (na telefónoch a skladačkách spôsobovala skákanie pri scrolle) */
+@media (min-width: 1100px) {
+  .bar { position: sticky; top: 0; z-index: 40; }
 }
 .bar-in { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
 
@@ -226,7 +230,8 @@ main { padding-top: 20px; padding-bottom: 8px; }
   backdrop-filter: blur(14px);
 }
 
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px; align-items: start; }
+/* masonry: stĺpce bez prázdnych dier (rôzne vysoké karty) */
+.grid { columns: 330px; column-gap: 16px; }
 
 .card {
   position: relative;
@@ -238,8 +243,10 @@ main { padding-top: 20px; padding-bottom: 8px; }
   -webkit-backdrop-filter: blur(18px) saturate(1.35); backdrop-filter: blur(18px) saturate(1.35);
   display: flex; flex-direction: column;
   transition: transform .16s ease, border-color .16s ease, box-shadow .2s ease;
-  animation: rise .32s cubic-bezier(.2, .7, .3, 1) both;
+  break-inside: avoid; -webkit-column-break-inside: avoid; page-break-inside: avoid;
+  margin: 0 0 16px; width: 100%;
 }
+.grid.anim .card { animation: rise .32s cubic-bezier(.2, .7, .3, 1) both; }
 .card::before {
   content: ""; position: absolute; left: 14px; right: 14px; top: 0; height: 1px;
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .28), transparent);
@@ -480,4 +487,31 @@ button.pill { font-family: inherit; cursor: pointer; line-height: 1.2; }
   .brand-name { font-size: .98rem; }
   .loc-wrap { flex: 1 1 100%; margin-left: 0; min-width: 0; }
   .top-actions { flex-wrap: wrap; }
+}
+
+@media (max-width: 900px) {
+  .top-in { flex-wrap: wrap; }
+  .bar { padding: 12px 0; }
+  .search { flex: 1 1 200px; margin-left: 0; }
+  .loc-wrap { flex: 0 1 260px; }
+}
+@media (max-width: 760px) {
+  .grid { columns: 1; }
+  .hero { padding: 22px 0 2px; }
+  .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .wrap { padding: 0 16px; }
+  .brand-name { font-size: 1rem; }
+  .random-btn { padding: 9px 14px; font-size: .85rem; }
+  .city-sel { height: 36px; }
+  .icon-btn { width: 36px; height: 36px; }
+  .loc-wrap { flex: 1 1 100%; margin-left: 0; min-width: 0; }
+}
+@media (hover: none) {
+  .card:hover { transform: none; box-shadow: var(--shadow-card); border-color: var(--border); }
+  .icon-btn:hover { transform: none; }
+  .random-btn:hover { transform: none; filter: none; }
+  .pill:hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }

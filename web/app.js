@@ -27,6 +27,7 @@
 
   // predvolený deň je vždy dnešok (staršie dni sa nezobrazujú)
   const state = { date: TODAY, mode: 'all', maxPrice: null, query: '', veg: false, salad: false, sun: false, allergen: '' };
+  let animateNext = true;
 
   // deep link: ?r=<id>&d=<iso> (zdieľanie konkrétnej reštaurácie / dňa)
   const QP = new URLSearchParams(location.search);
@@ -114,6 +115,25 @@
       const v = priceVal(x.price);
       if (v !== null && v > 0) best = best === null ? v : Math.min(best, v);
     }));
+    return best;
+  }
+
+  const SOUP_RE = /polievk|\bsoup\b|vývar|vyvar|bujón|bujon|kyselic|kapustnic|hrstkov|drzkov|fazulov|sosovic|minestrone|borsc/i;
+  const soupGroup = g => SOUP_RE.test(String(g.title || ''));
+  const soupDish = d => SOUP_RE.test(String(d.name || ''));
+  // najlacnejšie hlavné jedlo (polievky sa do „najlacnejšie" nepočítajú)
+  function minMainPrice(r, iso) {
+    const day = r.days && r.days[iso];
+    if (!day) return null;
+    let best = null;
+    (day.groups || []).forEach(g => {
+      if (soupGroup(g)) return;
+      (g.dishes || []).forEach(x => {
+        if (soupDish(x)) return;
+        const v = priceVal(x.price);
+        if (v !== null && v > 0) best = best === null ? v : Math.min(best, v);
+      });
+    });
     return best;
   }
 
@@ -211,21 +231,28 @@
       b.textContent = chipLabel(iso);
       if (iso === state.date) b.classList.add('active');
       if (iso < TODAY) b.classList.add('past');
-      b.addEventListener('click', () => { state.date = iso; render(); });
+      b.addEventListener('click', () => { animateNext = true; state.date = iso; render(); });
       daybar.appendChild(b);
     });
   }
 
   function render() {
     renderDaybar();
+    list.classList.toggle('anim', animateNext);
+    animateNext = false;
     eligible = REST.filter(r => hasMenu(r, state.date))
       .filter(r => state.mode !== 'fav' || favs.has(r.id))
       .filter(r => {
         if (!state.maxPrice) return true;
-        const p = minPrice(r, state.date);
+        const p = minMainPrice(r, state.date);
         return p !== null && p <= state.maxPrice;
       })
-      .filter(r => { const q = normText(state.query).trim(); return !q || normText(r.name).includes(q); })
+      .filter(r => {
+        const q = normText(state.query).trim();
+        if (!q) return true;
+        if (normText(r.name).includes(q) || normText(r.address).includes(q)) return true;
+        return dayDishes(r, state.date).some(d => normText(d.name).includes(q));
+      })
       .filter(r => !state.veg || dayDishes(r, state.date).some(isVeg))
       .filter(r => !state.salad || dayDishes(r, state.date).some(isSalad))
       .filter(r => !state.sun || openSunday(r))
@@ -246,7 +273,7 @@
     statCount.textContent = String(eligible.length);
     const dists = eligible.map(distOf).filter(v => typeof v === 'number');
     statNear.textContent = dists.length ? Math.min(...dists).toFixed(1).replace('.', ',') + ' km' : '–';
-    const prices = eligible.map(r => minPrice(r, state.date)).filter(v => v !== null && isFinite(v));
+    const prices = eligible.map(r => minMainPrice(r, state.date)).filter(v => v !== null && isFinite(v));
     statPrice.textContent = prices.length ? Math.min(...prices).toFixed(2).replace('.', ',') + ' €' : '–';
 
     list.innerHTML = '';
@@ -262,7 +289,7 @@
         const last = past[past.length - 1];
         empty.innerHTML = `Pre ${esc(CITY_NAME)} zatiaľ nie sú zverejnené menu na dnes ani na ďalšie dni.<br>Naposledy publikované: <b>${esc(dateShort(last))}</b> · <button type="button" class="link-btn" id="showOldBtn">Zobraziť staršie menu</button>`;
         const oldBtn = empty.querySelector('#showOldBtn');
-        if (oldBtn) oldBtn.addEventListener('click', () => { state.date = last; render(); });
+        if (oldBtn) oldBtn.addEventListener('click', () => { animateNext = true; state.date = last; render(); });
       } else if (!future.length) {
         empty.textContent = `Pre ${esc(CITY_NAME)} zatiaľ nie sú zverejnené žiadne menu. Skús to znova neskôr.`;
       } else {
@@ -443,15 +470,13 @@
     locResults = [];
     locActive = -1;
   }
-  function shortPlace(j) {
-    const a = j.address || {};
-    const road = a.road || a.pedestrian || a.footway || a.neighbourhood || '';
-    const num = a.house_number || '';
-    const city = a.city || a.town || a.village || a.municipality || '';
-    const line1 = [road, num].filter(Boolean).join(' ');
-    if (line1) return [line1, city].filter(Boolean).join(', ');
-    const parts = String(j.display_name || '').split(',').map(s => s.trim()).filter(Boolean);
-    return parts.slice(0, 2).join(', ') || j.display_name || '';
+  function placeLabel(p) {
+    const street = [p.street, p.housenumber].filter(Boolean).join(' ');
+    const name = p.name || '';
+    const city = p.city || p.town || p.village || p.municipality || '';
+    let line1 = street || name;
+    if (name && street && name !== street) line1 = name + ', ' + street;
+    return [line1, city].filter(Boolean).join(', ') || 'Košice';
   }
   const deaccent = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   function cityViewbox() {
@@ -459,21 +484,41 @@
     if (!c || typeof c.lat !== 'number') return '';
     return [c.lon - 0.14, c.lat - 0.085, c.lon + 0.14, c.lat + 0.085].join(',');
   }
+  function fromPhoton(f) {
+    const p = f.properties || {};
+    const c = (f.geometry && f.geometry.coordinates) || [];
+    return {
+      name: p.name || '', street: p.street || '', housenumber: p.housenumber || '',
+      city: p.city || p.town || p.village || '', lat: c[1], lon: c[0],
+    };
+  }
+  function fromNominatim(j) {
+    const a = j.address || {};
+    return {
+      name: a.amenity || a.shop || a.tourism || a.building || '',
+      street: a.road || a.pedestrian || a.footway || '', housenumber: a.house_number || '',
+      city: a.city || a.town || a.village || a.municipality || '',
+      lat: parseFloat(j.lat), lon: parseFloat(j.lon),
+    };
+  }
+  async function photonSearch(q) {
+    let url = 'https://photon.komoot.io/api/?q=' + encodeURIComponent(q) + '&limit=10';
+    if (DATA.center) url += '&lat=' + DATA.center.lat + '&lon=' + DATA.center.lon;
+    const vb = cityViewbox();
+    if (vb) url += '&bbox=' + vb;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('photon ' + res.status);
+    const js = await res.json();
+    return (js.features || []).map(fromPhoton);
+  }
   async function nominatimSearch(q, bounded) {
-    let url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=6&countrycodes=sk&q=' + encodeURIComponent(q);
+    let url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=8&countrycodes=sk&q=' + encodeURIComponent(q);
     const vb = cityViewbox();
     if (bounded && vb) url += '&viewbox=' + vb + '&bounded=1';
-    const res = await fetch(url, { headers: { 'Accept-Language': 'sk,sk;q=0.9' } });
-    return await res.json();
-  }
-  async function nominatimStructured(q, city) {
-    const street = q.split(',')[0].trim();
-    let url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=6&countrycodes=sk'
-      + '&country=Slovensko&city=' + encodeURIComponent(city) + '&street=' + encodeURIComponent(street);
-    const vb = cityViewbox();
-    if (vb) url += '&viewbox=' + vb + '&bounded=1';
-    const res = await fetch(url, { headers: { 'Accept-Language': 'sk,sk;q=0.9' } });
-    return await res.json();
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('nominatim ' + res.status);
+    const js = await res.json();
+    return (Array.isArray(js) ? js : []).map(fromNominatim);
   }
   function renderLocList(msg) {
     locList.innerHTML = '';
@@ -505,44 +550,44 @@
     locInput.blur();
     render();
   }
+  const locCache = {};
+  function applyLocResults(results, q) {
+    if (locInput.value.trim() !== q) return; // medzitým sa zmenil vstup
+    locResults = results;
+    renderLocList(results.length ? '' : 'Adresa sa nenašla – skús iný formát (ulica + číslo + mesto)');
+  }
   async function searchPlaces(q) {
     renderLocList('Hľadám…');
     const qn = deaccent(q).replace(/\s+/g, ' ').trim();
-    const cn = normText(deaccent(CITY_NAME));
-    const qCity = normText(qn).includes(cn) ? qn : qn + ' ' + deaccent(CITY_NAME);
-    let js = [];
-    for (const v of [qCity, qn, q]) {
-      js = await nominatimSearch(v, true) || [];
-      if (js.length) break;
-    }
-    if (!js.length) js = await nominatimStructured(qn, CITY_NAME) || [];
-    if (!js.length) js = await nominatimSearch(qCity, false) || [];
-    if (js.length) {
-      const inCity = js.filter(j => {
-        const a = j.address || {};
-        return [a.city, a.town, a.village, a.municipality, a.city_district].some(v => {
-          const s = normText(v);
-          return s && (s === cn || s.startsWith(cn + '-') || s.startsWith(cn + ' '));
-        });
+    const cacheKey = CITY_KEY + '|' + qn.toLowerCase();
+    if (locCache[cacheKey]) { applyLocResults(locCache[cacheKey], q); return; }
+    let places = [];
+    try { places = await photonSearch(qn); } catch (e) { places = []; }
+    if (!places.length) { try { places = await nominatimSearch(qn, true); } catch (e) { places = []; } }
+    if (!places.length) { try { places = await nominatimSearch(qn + ' ' + deaccent(CITY_NAME), false); } catch (e) { places = []; } }
+    if (places.length) {
+      const cn = normText(deaccent(CITY_NAME));
+      const inCity = places.filter(p => {
+        const s = normText(deaccent(p.city || ''));
+        return s && (s === cn || s.startsWith(cn + '-') || s.startsWith(cn + ' '));
       });
-      if (inCity.length) js = inCity;
+      if (inCity.length) places = inCity;
       if (DATA.center) {
-        js = js.slice().sort((x, y) =>
-          kmBetween([DATA.center.lat, DATA.center.lon], [parseFloat(x.lat), parseFloat(x.lon)]) -
-          kmBetween([DATA.center.lat, DATA.center.lon], [parseFloat(y.lat), parseFloat(y.lon)]));
+        places = places.slice().sort((a, b) =>
+          kmBetween([DATA.center.lat, DATA.center.lon], [a.lat, a.lon]) -
+          kmBetween([DATA.center.lat, DATA.center.lon], [b.lat, b.lon]));
       }
     }
     const seen = new Set();
-    locResults = [];
-    js.forEach(j => {
-      const label = shortPlace(j);
-      if (!label || seen.has(label)) return;
+    const out = [];
+    places.forEach(p => {
+      const label = placeLabel(p);
+      if (!label || seen.has(label) || typeof p.lat !== 'number' || isNaN(p.lat)) return;
       seen.add(label);
-      locResults.push({ lat: parseFloat(j.lat), lon: parseFloat(j.lon), label });
+      out.push({ lat: p.lat, lon: p.lon, label });
     });
-    locResults = locResults.slice(0, 6);
-    if (locInput.value.trim() !== q) return; // medzitým sa zmenil vstup
-    renderLocList(locResults.length ? '' : 'Adresa sa nenašla – skús iný formát (ulica + číslo + mesto)');
+    locCache[cacheKey] = out.slice(0, 6);
+    applyLocResults(locCache[cacheKey], q);
   }
   locInput.addEventListener('input', () => {
     const q = locInput.value.trim();
@@ -651,7 +696,10 @@
     const id = btn.dataset.fav;
     if (favs.has(id)) favs.delete(id); else favs.add(id);
     saveFavs();
-    render();
+    btn.classList.toggle('on', favs.has(id));
+    btn.setAttribute('aria-pressed', String(favs.has(id)));
+    btn.title = favs.has(id) ? 'Odobrať z obľúbených' : 'Pridať medzi obľúbené';
+    if (state.mode === 'fav') render(); // v „Obľúbené" karta zmizne
   });
 
   if ('serviceWorker' in navigator) {
