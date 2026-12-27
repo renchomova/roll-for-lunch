@@ -137,7 +137,7 @@ a { color: var(--accent-text); }
   font-weight: 700;
   letter-spacing: -.035em;
   line-height: 1.02;
-  max-width: 14ch;
+  max-width: 100%;
 }
 .grad {
   background: linear-gradient(110deg, var(--accent-a), var(--accent-b));
@@ -388,6 +388,8 @@ button.pill { font-family: inherit; cursor: pointer; line-height: 1.2; }
   width: 22px; height: 22px; font-size: 11px; line-height: 1; padding: 0; cursor: pointer;
 }
 .loc-x:hover { color: var(--ink); }
+.loc-geo { background: transparent; color: var(--ink-3); }
+.loc-geo:hover { color: var(--accent-text); }
 .loc-list {
   position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 60;
   background: var(--bg, #fff); border: 1px solid var(--border-2); border-radius: 14px;
@@ -498,6 +500,7 @@ button.pill { font-family: inherit; cursor: pointer; line-height: 1.2; }
 @media (max-width: 760px) {
   .grid { columns: 1; }
   .hero { padding: 22px 0 2px; }
+  .hero h1 { max-width: 14ch; white-space: normal !important; font-size: clamp(2rem, 10vw, 2.7rem) !important; }
   .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .wrap { padding: 0 16px; }
   .brand-name { font-size: 1rem; }

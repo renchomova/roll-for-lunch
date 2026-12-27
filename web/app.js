@@ -156,7 +156,7 @@
     priceChips = $('#priceChips'), searchInput = $('#searchInput'),
     statCount = $('#statCount'), statNear = $('#statNear'), statPrice = $('#statPrice'),
     citySel = $('#citySel'), dietChips = $('#dietChips'), allergenSel = $('#allergenSel'),
-    locInput = $('#locInput'), locClear = $('#locClear'), h1when = $('#h1when'),
+    locInput = $('#locInput'), locClear = $('#locClear'), locGeo = $('#locGeo'), h1when = $('#h1when'),
     againBtn = $('#againBtn'), pickerShare = $('#pickerShare'), closeBtn = $('#closeBtn');
 
   // mesto (Košice / Prešov / Žilina / Bratislava)
@@ -201,7 +201,7 @@
   function distLabel(r) {
     const km = distOf(r);
     if (km === null) return '';
-    return String(km.toFixed(1)).replace('.', ',') + ' km ' + (origin ? 'od firmy' : 'od centra');
+    return String(km.toFixed(1)).replace('.', ',') + ' km' + (origin ? '' : ' od centra');
   }
 
   const phoneHref = p => String(p || '').replace(/[^\d+]/g, '');
@@ -228,6 +228,28 @@
     return `${WEEKDAY_ACC[dt.getDay()]} ${dt.getDate()}. ${MONTH_GEN[dt.getMonth()]}`;
   }
 
+  // nadpis na jednom riadku na PC: zmenší písmo, aby sa text zmestil (na mobile sa láme)
+  function fitTitle() {
+    const el = document.querySelector('.hero h1');
+    if (!el) return;
+    el.style.fontSize = '';
+    el.style.whiteSpace = '';
+    if (window.innerWidth < 760) return;
+    el.style.whiteSpace = 'nowrap';
+    let size = parseFloat(getComputedStyle(el).fontSize);
+    let guard = 0;
+    while (el.scrollWidth > el.clientWidth + 1 && size > 22 && guard++ < 90) {
+      size -= 1;
+      el.style.fontSize = size + 'px';
+    }
+    if (el.scrollWidth > el.clientWidth + 1) {
+      el.style.whiteSpace = '';
+      el.style.fontSize = '';
+    }
+  }
+  window.addEventListener('resize', () => requestAnimationFrame(fitTitle));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTitle);
+
   function chipLabel(iso) {
     if (iso === TODAY) return 'Dnes · ' + dateShort(iso);
     if (iso === TOMORROW) return 'Zajtra · ' + dateShort(iso);
@@ -252,6 +274,7 @@
   function render() {
     renderDaybar();
     h1when.textContent = dayWhen(state.date);
+    fitTitle();
     list.classList.toggle('anim', animateNext);
     animateNext = false;
     eligible = REST.filter(r => hasMenu(r, state.date))
@@ -642,6 +665,19 @@
   locClear.addEventListener('click', e => {
     e.preventDefault(); e.stopPropagation();
     origin = null; saveOrigin(); locInput.value = ''; hideLocList(); syncLocUI(); render();
+  });
+  locGeo.addEventListener('click', e => {
+    e.preventDefault(); e.stopPropagation();
+    if (!navigator.geolocation) { renderLocList('Tento prehliadač nepodporuje zistenie polohy'); return; }
+    renderLocList('Zisťujem polohu…');
+    navigator.geolocation.getCurrentPosition(
+      pos => {
+        origin = { lat: pos.coords.latitude, lon: pos.coords.longitude, label: 'Moja poloha' };
+        saveOrigin(); hideLocList(); syncLocUI(); render();
+      },
+      () => { renderLocList('Polohu sa nepodarilo zistiť – povoľ prístup k polohe v prehliadači'); },
+      { enableHighAccuracy: false, timeout: 12000, maximumAge: 60000 }
+    );
   });
   syncLocUI();
 

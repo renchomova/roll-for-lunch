@@ -88,10 +88,11 @@
           </select>
         </div>
         <div class="loc-wrap">
-          <label class="loc" title="Zadaj adresu firmy – vzdialenosti sa prerátajú od nej">
+          <label class="loc" title="Zadaj adresu alebo použi svoju polohu – vzdialenosti sa prerátajú odtiaľ">
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
-            <input id="locInput" type="text" placeholder="Adresa firmy – vzdialenosť od firmy" autocomplete="off" aria-label="Adresa firmy" aria-autocomplete="list" aria-controls="locList">
-            <button type="button" class="loc-x" id="locClear" hidden title="Zrušiť polohu firmy" aria-label="Zrušiť polohu firmy">✕</button>
+            <input id="locInput" type="text" placeholder="Poloha – adresa alebo GPS" autocomplete="off" aria-label="Poloha – adresa alebo GPS" aria-autocomplete="list" aria-controls="locList">
+            <button type="button" class="loc-x loc-geo" id="locGeo" title="Použiť moju polohu" aria-label="Použiť moju polohu"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"></circle></svg></button>
+            <button type="button" class="loc-x" id="locClear" hidden title="Zrušiť polohu" aria-label="Zrušiť polohu">✕</button>
           </label>
           <div class="loc-list" id="locList" role="listbox" hidden></div>
         </div>
