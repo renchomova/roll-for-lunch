@@ -1,4 +1,4 @@
-const CACHE = 'obedy-kosice-v30';
+const CACHE = 'obedy-kosice-v32';
 const ASSETS = [
   './',
   './index.html',

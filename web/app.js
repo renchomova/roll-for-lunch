@@ -165,7 +165,8 @@
     filtersClear = $('#filtersClear'),
     locInput = $('#locInput'), locClear = $('#locClear'), locGeo = $('#locGeo'), h1when = $('#h1when'),
     againBtn = $('#againBtn'), pickerShare = $('#pickerShare'), closeBtn = $('#closeBtn'),
-    rollFab = $('#rollFab'), rollAnim = $('#rollAnim'), pickerStats = $('#pickerStats'), rollSub = $('#rollSub');
+    rollFab = $('#rollFab'), rollAnim = $('#rollAnim'), pickerStats = $('#pickerStats'), rollSub = $('#rollSub'),
+    pickerPicked = document.querySelector('.picker-picked');
 
   // mesto (Košice / Prešov / Žilina / Bratislava)
   $('#kickerCity').textContent = CITY_NAME;
@@ -192,7 +193,12 @@
     </li>`;
   }
 
-  const isJunkDish = d => /www\.|https?:\/\/|prajeme vám dobrú chuť/i.test(d.name || '');
+  const isJunkDish = d => {
+    const n = String(d.name || '').trim();
+    if (n.replace(/[\s.·…\-–—,;:()]/g, '').length < 2) return true;
+    if (/www\.|https?:\/\/|prajeme|dobrú chuť|zistiť viac|newsletter|cookies/i.test(n)) return true;
+    return n.length > 160;
+  };
   function groupsHTML(day) {
     return `<div class="groups">` + (day.groups || []).map(g => {
       const dishes = (g.dishes || []).filter(d => !isJunkDish(d));
@@ -242,8 +248,9 @@
     const dt = d(iso);
     return `${WEEKDAY_ACC[dt.getDay()]} ${dt.getDate()}. ${MONTH_GEN[dt.getMonth()]}`;
   }
+  const capFirst = s => (s ? s[0].toUpperCase() + s.slice(1) : s);
 
-  // nadpis na jednom riadku na PC: zmenší písmo, aby sa text zmestil (na mobile sa láme)
+  // dlhší nadpis (dátum) sa zalomí na 2 riadky – nič sa nezmenšuje na 1 riadok
   function fitTitle() {
     const el = document.querySelector('.hero h1');
     if (!el) return;
@@ -363,9 +370,10 @@
     rollFab.disabled = eligible.length === 0;
     rollSub.innerHTML = eligible.length
       ? (eligible.length === 1
-        ? 'Nevieš, čo na obed? Dnes má menu len jedno miesto — vyberiem ti ho.'
-        : `Nevieš, čo na obed? Dnes má menu <b>${eligible.length}</b> ${eligible.length < 5 ? 'miesta' : 'miest'} — jedno ti vyberiem.`)
-      : 'Dnes zatiaľ nie je z čoho vyberať — skús iný deň.';
+        ? `Nevieš, čo na obed? ${capFirst(dayWhen(state.date))} má menu len jedno miesto — vyberiem ti ho.`
+        : `Nevieš, čo na obed? ${capFirst(dayWhen(state.date))} má menu <b>${eligible.length}</b> ${eligible.length < 5 ? 'miesta' : 'miest'} — jedno ti vyberiem.`)
+      : `${capFirst(dayWhen(state.date))} zatiaľ nie je z čoho vyberať — skús iný deň.`;
+    document.title = `Roll for Lunch – Kam ${dayWhen(state.date)} na obed? · ${CITY_NAME}`;
 
     statCount.textContent = String(eligible.length);
     const dists = eligible.map(distOf).filter(v => typeof v === 'number');
@@ -518,6 +526,7 @@
     buzz(35);
     rollEl.hidden = true;
     resultEl.hidden = false;
+    pickerPicked.textContent = state.date === TODAY ? 'Dnes ti padlo…' : (state.date === TOMORROW ? 'Zajtra ti padlo…' : 'Vybral som ti…');
     pickerTitle.textContent = r.name;
     pickerAddress.textContent = [r.address, distLabel(r), r.weekly ? 'Týždenné menu' : ''].filter(Boolean).join(' · ');
     const contactBits = [];
@@ -863,15 +872,16 @@
   function shareRestaurant(r, fromRandom) {
     const day = r.days[state.date] || {};
     const dstr = state.date === TODAY ? 'dnes' : state.date === TOMORROW ? 'zajtra' : dateShort(state.date);
+    const whenCap = capFirst(dayWhen(state.date));
     const addr = r.address ? ' – ' + r.address : '';
     const lead = fromRandom
-      ? `Dnes mi náhodný výber vybral: ${r.name}${addr}`
+      ? `${whenCap} mi náhodný výber vybral: ${r.name}${addr}`
       : `${r.name}${addr}`;
     const text = `${lead}\nMenu ${dstr}: ${dishSummary(day, 4) || 'neuvedené'}`;
     const base = currentUrl();
     const sep = base.includes('?') ? '&' : '?';
     const url = base + sep + 'r=' + encodeURIComponent(r.id) + '&d=' + state.date;
-    openShare({ title: fromRandom ? 'Dnes mi vyšlo…' : r.name, text, url });
+    openShare({ title: fromRandom ? `${whenCap} mi padlo…` : r.name, text, url });
   }
   list.addEventListener('click', e => {
     const sb = e.target.closest('button[data-share]');
