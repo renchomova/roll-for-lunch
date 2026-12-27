@@ -162,8 +162,7 @@
     priceSel = $('#priceSel'), searchInput = $('#searchInput'),
     statCount = $('#statCount'), statNear = $('#statNear'), statPrice = $('#statPrice'),
     citySel = $('#citySel'), dietChips = $('#dietChips'), allergenSel = $('#allergenSel'),
-    filterBtn = $('#filterBtn'), filterCount = $('#filterCount'), activeFilters = $('#activeFilters'),
-    filtersOverlay = $('#filters'), filtersReset = $('#filtersReset'), filtersDone = $('#filtersDone'),
+    filtersClear = $('#filtersClear'),
     locInput = $('#locInput'), locClear = $('#locClear'), locGeo = $('#locGeo'), h1when = $('#h1when'),
     againBtn = $('#againBtn'), pickerShare = $('#pickerShare'), closeBtn = $('#closeBtn');
 
@@ -318,7 +317,7 @@
 
   function render() {
     renderDaybar();
-    renderActiveFilters();
+    syncFilterUI();
     h1when.textContent = dayWhen(state.date);
     fitTitle();
     // hláška pri starom dni (napr. mesto zatiaľ nemá zverejnené menu na dnes/ďalšie dni)
@@ -546,55 +545,20 @@
     render();
   });
 
-  // --- filtre (modal + aktívne filtre pod lištou) -------------------------
-  const DIET_LABELS = { veg: 'Vegetariánske', salad: 'Šalátové menu', sun: 'Otvorené v nedeľu' };
-  const ALLERGEN_LABELS = { '1': 'Bez lepku', '3': 'Bez vajec', '4': 'Bez rýb', '7': 'Bez mlieka', '8': 'Bez orechov' };
-  function syncFilterModal() {
+  // --- filtre (inline chipy – aktívne vidno priamo na lište a výsledky sa menia naživo) ---
+  function syncFilterUI() {
     [...dietChips.querySelectorAll('button')].forEach(b => {
       const key = b.dataset.veg ? 'veg' : b.dataset.salad ? 'salad' : 'sun';
       b.classList.toggle('active', !!state[key]);
     });
     allergenSel.value = state.allergen || '';
+    priceSel.value = state.maxPrice ? String(state.maxPrice) : '';
+    filtersClear.hidden = !(state.veg || state.salad || state.sun || state.allergen || state.maxPrice);
   }
-  function renderActiveFilters() {
-    const items = [];
-    if (state.veg) items.push(['veg', DIET_LABELS.veg]);
-    if (state.salad) items.push(['salad', DIET_LABELS.salad]);
-    if (state.sun) items.push(['sun', DIET_LABELS.sun]);
-    if (state.allergen) items.push(['allergen', ALLERGEN_LABELS[state.allergen] || ('Alergén ' + state.allergen)]);
-    if (state.maxPrice) items.push(['price', 'do ' + state.maxPrice + ' €']);
-    activeFilters.hidden = items.length === 0;
-    activeFilters.innerHTML = '';
-    items.forEach(([key, label]) => {
-      const chip = document.createElement('span');
-      chip.className = 'af-chip';
-      chip.innerHTML = `${esc(label)}<button type="button" aria-label="Zrušiť filter ${esc(label)}" data-remove="${key}">✕</button>`;
-      activeFilters.appendChild(chip);
-    });
-    filterCount.hidden = items.length === 0;
-    filterCount.textContent = String(items.length);
-    filterBtn.classList.toggle('has-active', items.length > 0);
-  }
-  activeFilters.addEventListener('click', e => {
-    const b = e.target.closest('button[data-remove]');
-    if (!b) return;
-    const k = b.dataset.remove;
-    if (k === 'allergen') state.allergen = '';
-    else if (k === 'price') { state.maxPrice = null; priceSel.value = ''; }
-    else state[k] = false;
-    syncFilterModal();
-    render();
-  });
-  filterBtn.addEventListener('click', () => { syncFilterModal(); filtersOverlay.hidden = false; });
-  filtersDone.addEventListener('click', () => { filtersOverlay.hidden = true; });
-  filtersOverlay.addEventListener('click', e => { if (e.target === filtersOverlay) filtersOverlay.hidden = true; });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !filtersOverlay.hidden) filtersOverlay.hidden = true; });
-  filtersReset.addEventListener('click', () => {
+  filtersClear.addEventListener('click', () => {
     state.veg = state.salad = state.sun = false;
     state.allergen = '';
     state.maxPrice = null;
-    priceSel.value = '';
-    syncFilterModal();
     render();
   });
 

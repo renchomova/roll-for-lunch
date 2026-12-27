@@ -81,12 +81,23 @@
         </label>
         <div class="loc-list" id="locList" role="listbox" hidden></div>
       </div>
-      <button type="button" class="filter-btn" id="filterBtn" aria-haspopup="dialog" aria-controls="filters">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h8M16 6h4M4 12h2M10 12h10M4 18h10M18 18h2"></path><circle cx="14" cy="6" r="2"></circle><circle cx="8" cy="12" r="2"></circle><circle cx="16" cy="18" r="2"></circle></svg>
-        Filtre <span class="fb-badge" id="filterCount" hidden>0</span>
-      </button>
     </div>
-    <div class="wrap active-filters" id="activeFilters" hidden></div>
+    <div class="wrap quickfilters" id="quickFilters">
+      <div class="chips" id="dietChips" role="group" aria-label="Typ jedla">
+        <button type="button" data-veg="1">Vegetariánske</button>
+        <button type="button" data-salad="1">Šalátové menu</button>
+        <button type="button" data-sun="1">Otvorené v nedeľu</button>
+      </div>
+      <select id="allergenSel" class="mini-sel" aria-label="Alergény">
+        <option value="">Alergény: bez obmedzenia</option>
+        <option value="1">bez lepku (1)</option>
+        <option value="3">bez vajec (3)</option>
+        <option value="4">bez rýb (4)</option>
+        <option value="7">bez mlieka (7)</option>
+        <option value="8">bez orechov (8)</option>
+      </select>
+      <button type="button" class="qf-clear" id="filtersClear" hidden>Zrušiť filtre ✕</button>
+    </div>
   </div>
 
   <main class="wrap">
@@ -100,36 +111,6 @@
       <p class="fine" id="generated"></p>
     </div>
   </footer>
-
-  <div class="overlay" id="filters" hidden>
-    <div class="picker-card filters-card" role="dialog" aria-modal="true" aria-labelledby="filtersTitle">
-      <div class="picker-kicker">Filtre</div>
-      <h2 class="share-title" id="filtersTitle">Uprav si ponuku</h2>
-      <div class="fgroup">
-        <p class="flabel">Typ jedla</p>
-        <div class="chips" id="dietChips" role="group" aria-label="Typ jedla">
-          <button type="button" data-veg="1" title="Aspoň jedno vegetariánske jedlo">Vegetariánske</button>
-          <button type="button" data-salad="1" title="Aspoň jedno šalátové menu">Šalátové menu</button>
-          <button type="button" data-sun="1" title="Podľa otváracích hodín otvorené v nedeľu">Otvorené v nedeľu</button>
-        </div>
-      </div>
-      <div class="fgroup">
-        <p class="flabel">Alergény – zobraz jedlá bez…</p>
-        <select id="allergenSel" class="fsel" aria-label="Alergény">
-          <option value="">Bez obmedzenia</option>
-          <option value="1">Lepku (1)</option>
-          <option value="3">Vajec (3)</option>
-          <option value="4">Rýb (4)</option>
-          <option value="7">Mlieka (7)</option>
-          <option value="8">Orechov (8)</option>
-        </select>
-      </div>
-      <div class="picker-actions filter-actions">
-        <button type="button" class="ghost" id="filtersReset">Vyčistiť</button>
-        <button type="button" class="primary" id="filtersDone">Hotovo</button>
-      </div>
-    </div>
-  </div>
 
   <div class="overlay" id="share" hidden>
     <div class="picker-card share-card" role="dialog" aria-modal="true" aria-labelledby="shareTitle">

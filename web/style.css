@@ -170,36 +170,11 @@ a { color: var(--accent-text); }
 .daybar button.past { color: var(--ink-3); }
 .daybar button.no-menu { opacity: .55; }
 
-.filter-btn {
-  display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 14px;
-  border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--ink);
-  font: inherit; font-size: .84rem; font-weight: 600; cursor: pointer; white-space: nowrap;
-  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-  transition: border-color .14s ease, background .14s ease, color .14s ease;
-}
-.filter-btn:hover { border-color: var(--border-2); }
-.filter-btn.has-active {
-  border-color: color-mix(in srgb, var(--accent-b) 55%, var(--border));
-  color: var(--accent-text);
-  background: color-mix(in srgb, var(--accent-b) 12%, var(--surface));
-}
-.fb-badge { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: linear-gradient(120deg, var(--accent-a), var(--accent-b)); color: var(--on-accent); font-size: .68rem; font-weight: 800; }
-.active-filters { display: flex; flex-wrap: wrap; gap: 7px; padding-top: 8px; padding-bottom: 6px; }
-.af-chip {
-  display: inline-flex; align-items: center; gap: 4px; padding: 4px 5px 4px 11px; border-radius: 999px;
-  font-size: .78rem; font-weight: 600; color: var(--accent-text);
-  background: color-mix(in srgb, var(--accent-b) 14%, transparent);
-  border: 1px solid color-mix(in srgb, var(--accent-b) 50%, var(--border));
-}
-.af-chip button { border: 0; background: transparent; color: inherit; cursor: pointer; font-size: 12px; line-height: 1; padding: 2px 4px; border-radius: 50%; }
-.af-chip button:hover { background: color-mix(in srgb, var(--accent-b) 25%, transparent); }
-
-.filters-card { max-width: 460px; text-align: left; }
-.fgroup { margin-top: 16px; }
-.flabel { margin: 0 0 8px; font-size: .68rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
-.filters-card .chips button { padding: 8px 14px; font-size: .84rem; }
-.fsel { width: 100%; height: 44px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2); color: var(--ink); font: inherit; font-size: .86rem; padding: 0 12px; }
-.filter-actions { margin-top: 22px; }
+.quickfilters { display: flex; align-items: center; gap: 8px; padding-top: 8px; padding-bottom: 8px; }
+.quickfilters .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+.quickfilters .chips::-webkit-scrollbar { display: none; }
+.qf-clear { border: 0; background: none; padding: 6px; color: var(--accent-text); font: inherit; font-size: .78rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.qf-clear:hover { text-decoration: underline; }
 :focus-visible { outline: 2px solid var(--accent-b); outline-offset: 2px; }
 .daybar button.active {
   border-color: transparent; font-weight: 700; color: var(--on-accent);
@@ -545,7 +520,9 @@ button.pill { font-family: inherit; cursor: pointer; line-height: 1.2; }
   .hero { padding: 22px 0 2px; }
   .search { order: 5; flex: 1 1 100%; max-width: none; min-width: 0; }
   .loc-wrap { order: 6; flex: 1 1 100%; min-width: 0; }
-  .filter-btn { margin-left: auto; }
+  .quickfilters { gap: 6px; flex-wrap: wrap; }
+  .quickfilters .chips { flex: 1 1 100%; }
+  .quickfilters .mini-sel { flex: 1 1 auto; max-width: none; }
   .hero h1 { max-width: 14ch; white-space: normal !important; font-size: clamp(2rem, 10vw, 2.7rem) !important; }
   .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .wrap { padding: 0 16px; }
