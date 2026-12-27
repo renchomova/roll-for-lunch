@@ -40,6 +40,7 @@ jobs:
             echo "Bez zmien."
           else
             git commit -m "chore: obnova menu $(date -u +'%Y-%m-%d %H:%M UTC')"
+            git pull --rebase -q origin main || true
             git push
           fi
 
