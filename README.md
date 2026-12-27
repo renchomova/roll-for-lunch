@@ -43,7 +43,7 @@ nahrať na GitHub Pages / Netlify / akýkoľvek statický hosting.
 ## Funkcie appky
 
 - **Mestá:** Košice · Prešov · Žilina · Bratislava – prepínač v hlavičke (`?mesto=presov` a pod.; dáta v `web/data-<mesto>.js`)
-- **Kam dnes na obed?** – denné menu, `Všetky` (default) / `♥ Obľúbené`; zoznam zoradený od stredu mesta (alebo od adresy firmy)
+- **Kam dnes na obed?** – nadpis sa mení podľa dňa: „Kam dnes…", „Kam zajtra…", „Kam v stredu 30. decembra…"; denné menu, `Všetky` (default) / `♥ Obľúbené`; zoznam zoradený od stredu mesta (alebo od adresy firmy)
 - **Poloha firmy:** input s našeptávačom (Nominatim, prioritne v meste, ulica + číslo) → kliknutím vyberieš adresu, vzdialenosti aj zoradenie sa prerátajú od nej („x km od firmy"), uloží sa pre každé mesto zvlášť do localStorage; ✕ zruší (späť na vzdialenosť od centra). Zvolené mesto sa tiež pamätá. Funguje aj bez diakritiky („hlavna 63" → Hlavná 92/63, Košice); varianty: s mestom, bez mesta, štruktúrovaný dopyt.
 - **Prázdny stav:** ak mesto nemá menu na dnes/ďalšie dni, ukáže sa „naposledy publikované … · Zobraziť staršie menu" (staršie dni sa inak nezobrazujú)
 - **Zdieľať + QR:** tlačidlo v hlavičke → QR kód na aktuálnu URL (lokálne generovaný, `qrcode.min.js`), „Kopírovať odkaz" a natívne `navigator.share` („Zdieľať…"). Navyše **Zdieľať** na každej karte (text „Reštaurácia – adresa, Menu dnes: …") aj v náhodnom výbere („Dnes mi náhodný výber vybral: …"); odkaz je deep link `?r=<id>&d=<iso>`, ktorý po otvorení zvýrazní a odscrolluje na kartu.

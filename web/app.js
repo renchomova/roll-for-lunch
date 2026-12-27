@@ -118,9 +118,13 @@
     return best;
   }
 
-  const SOUP_RE = /polievk|\bsoup\b|vývar|vyvar|bujón|bujon|kyselic|kapustnic|hrstkov|drzkov|fazulov|sosovic|minestrone|borsc/i;
-  const soupGroup = g => SOUP_RE.test(String(g.title || ''));
-  const soupDish = d => SOUP_RE.test(String(d.name || ''));
+  const SOUP_RE = /polievk|\bsoup\b|vyvar|bujon|kyselic|kapustnic|hrstkov|drzkov|fazulov|sosovic|minestrone|borsc|zapraz|na kyslo|hraskov|paradajkov|hubov|\bkrem\b|zeleninov\w*\s*(\(|$)/i;
+  const VOLUME_RE = /\b\d{2,3}\s?ml\b|\b0[,.]\d+\s?l\b/i;
+  const soupGroup = g => SOUP_RE.test(deaccent(String(g.title || '')));
+  const soupDish = d => {
+    const s = deaccent(String(d.name || '') + ' ' + String(d.meta || ''));
+    return SOUP_RE.test(s) || VOLUME_RE.test(s);
+  };
   // najlacnejšie hlavné jedlo (polievky sa do „najlacnejšie" nepočítajú)
   function minMainPrice(r, iso) {
     const day = r.days && r.days[iso];
@@ -152,7 +156,7 @@
     priceChips = $('#priceChips'), searchInput = $('#searchInput'),
     statCount = $('#statCount'), statNear = $('#statNear'), statPrice = $('#statPrice'),
     citySel = $('#citySel'), dietChips = $('#dietChips'), allergenSel = $('#allergenSel'),
-    locInput = $('#locInput'), locClear = $('#locClear'),
+    locInput = $('#locInput'), locClear = $('#locClear'), h1when = $('#h1when'),
     againBtn = $('#againBtn'), pickerShare = $('#pickerShare'), closeBtn = $('#closeBtn');
 
   // mesto (Košice / Prešov / Žilina / Bratislava)
@@ -215,6 +219,15 @@
     return `${DAY_SHORT[dt.getDay()]} ${dt.getDate()}. ${dt.getMonth() + 1}.`;
   }
 
+  const WEEKDAY_ACC = ['v nedeľu', 'v pondelok', 'v utorok', 'v stredu', 'vo štvrtok', 'v piatok', 'v sobotu'];
+  const MONTH_GEN = ['januára', 'februára', 'marca', 'apríla', 'mája', 'júna', 'júla', 'augusta', 'septembra', 'októbra', 'novembra', 'decembra'];
+  function dayWhen(iso) {
+    if (iso === TODAY) return 'dnes';
+    if (iso === TOMORROW) return 'zajtra';
+    const dt = d(iso);
+    return `${WEEKDAY_ACC[dt.getDay()]} ${dt.getDate()}. ${MONTH_GEN[dt.getMonth()]}`;
+  }
+
   function chipLabel(iso) {
     if (iso === TODAY) return 'Dnes · ' + dateShort(iso);
     if (iso === TOMORROW) return 'Zajtra · ' + dateShort(iso);
@@ -238,6 +251,7 @@
 
   function render() {
     renderDaybar();
+    h1when.textContent = dayWhen(state.date);
     list.classList.toggle('anim', animateNext);
     animateNext = false;
     eligible = REST.filter(r => hasMenu(r, state.date))
@@ -596,7 +610,17 @@
     locTimer = setTimeout(() => searchPlaces(q), 280);
   });
   locInput.addEventListener('focus', () => {
+    if (origin && locInput.value === origin.label) locInput.select();
     if (locInput.value.trim().length >= 3 && locResults.length) { locActive = -1; renderLocList(); }
+  });
+  locInput.addEventListener('blur', () => {
+    if (locTimer) { clearTimeout(locTimer); locTimer = null; }
+    // ak nezvolil novú adresu, vráť pôvodnú (aby sa nemusel najprv mazať)
+    setTimeout(() => {
+      hideLocList();
+      if (origin) { if (locInput.value.trim() !== origin.label) syncLocUI(); }
+      else if (locInput.value.trim()) locInput.value = '';
+    }, 160);
   });
   locInput.addEventListener('keydown', e => {
     if (e.key === 'ArrowDown' && locResults.length) {
@@ -609,6 +633,7 @@
       else if (locInput.value.trim().length >= 3) { if (locTimer) clearTimeout(locTimer); searchPlaces(locInput.value.trim()); }
     } else if (e.key === 'Escape') {
       hideLocList();
+      if (origin) syncLocUI();
     }
   });
   document.addEventListener('click', e => {

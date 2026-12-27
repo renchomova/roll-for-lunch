@@ -43,7 +43,7 @@
   <section class="hero">
     <div class="wrap">
       <p class="kicker">Denné menu · <span id="kickerCity">Košice</span></p>
-      <h1>Kam dnes <span class="grad">na obed?</span></h1>
+      <h1>Kam <span id="h1when">dnes</span> <span class="grad">na obed?</span></h1>
       <p class="hero-sub">Denné menu z kvalitných miest · vyber si zo zoznamu alebo nechaj rozhodnúť náhodu</p>
 
       <div class="stats" id="stats" aria-label="Súhrn dňa">
@@ -90,7 +90,7 @@
         <div class="loc-wrap">
           <label class="loc" title="Zadaj adresu firmy – vzdialenosti sa prerátajú od nej">
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
-            <input id="locInput" type="search" placeholder="Adresa firmy – vzdialenosť od firmy" autocomplete="off" aria-label="Adresa firmy" aria-autocomplete="list" aria-controls="locList">
+            <input id="locInput" type="text" placeholder="Adresa firmy – vzdialenosť od firmy" autocomplete="off" aria-label="Adresa firmy" aria-autocomplete="list" aria-controls="locList">
             <button type="button" class="loc-x" id="locClear" hidden title="Zrušiť polohu firmy" aria-label="Zrušiť polohu firmy">✕</button>
           </label>
           <div class="loc-list" id="locList" role="listbox" hidden></div>
