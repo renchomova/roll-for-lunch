@@ -2,6 +2,7 @@
 """Obedy Košice – scraper denných menu z moje-obedy.sk a menucia.sk."""
 from __future__ import annotations
 
+import difflib
 import json
 import re
 import sys
@@ -1867,7 +1868,7 @@ def scrape_bluebell_bistro_wolt() -> dict | None:
 # --------------------------------------------------------------------------
 
 OSM_CACHE = DATA / "osm_kosice.json"
-# náš názov (_name_key) → názov POI v OSM (len overené zhody)
+# náš názov (_name_key) → názov POI v OSM (len overené zhody, prioritne pre Košice)
 OSM_MATCH = {
     "vicolo ristorante": "Vicolo",
     "slavia": "Slávia",
@@ -1907,49 +1908,81 @@ def _osm_hours_sk(h: str) -> str:
     return h
 
 
-def _load_osm() -> list[dict]:
-    """POI z OSM (Overpass) pre Košice, cache 7 dní."""
-    fresh = OSM_CACHE.exists() and (time.time() - OSM_CACHE.stat().st_mtime) < 7 * 86400
+def _osm_path(city_key: str) -> Path:
+    return DATA / f"osm_{city_key}.json"
+
+
+def _load_osm(city_key: str = "kosice") -> list[dict]:
+    """POI z OSM (Overpass) pre dané mesto, cache 7 dní."""
+    path = _osm_path(city_key)
+    fresh = path.exists() and (time.time() - path.stat().st_mtime) < 7 * 86400
     if not fresh:
+        city = CITY_BY_KEY.get(city_key, CITY_BY_KEY["kosice"])
+        w, s, e, n = (float(x) for x in city["bbox"].split(","))
         q = ('[out:json][timeout:50];(nwr["amenity"~"restaurant|fast_food|cafe|pub"]'
-             '(48.68,21.18,48.76,21.31););out tags center;')
+             f'({s},{w},{n},{e}););out tags center;')
         try:
             r = SESSION.get("https://overpass-api.de/api/interpreter", params={"data": q},
                             headers={"User-Agent": "obedy-kosice/1.0 (lunch menu aggregator)"}, timeout=70)
             if r.status_code == 200 and r.text.lstrip().startswith("{"):
-                OSM_CACHE.write_text(r.text, encoding="utf-8")
+                path.write_text(r.text, encoding="utf-8")
         except requests.RequestException:
             pass
-    if not OSM_CACHE.exists():
+        time.sleep(2)
+    if not path.exists():
         return []
     try:
-        els = json.loads(OSM_CACHE.read_text(encoding="utf-8")).get("elements", [])
+        els = json.loads(path.read_text(encoding="utf-8")).get("elements", [])
     except ValueError:
         return []
     out = []
-    for e in els:
-        t = e.get("tags") or {}
+    for el in els:
+        t = el.get("tags") or {}
         if t.get("name"):
             out.append({"name": t["name"], "hours": t.get("opening_hours", ""),
                         "phone": t.get("phone") or t.get("contact:phone") or ""})
     return out
 
 
-def add_contacts(rests: list[dict]) -> None:
-    """Doplní hodiny (a chýbajúci telefón) z OSM; fallback na denné hodiny z menu."""
-    by_name: dict[str, list[dict]] = {}
-    for p in _load_osm():
-        by_name.setdefault(p["name"], []).append(p)
+def _osm_name_key(s: str) -> str:
+    return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9]+", " ", _deaccent(str(s or "")).lower())).strip()
+
+
+def _best_osm_match(r: dict, pois: list[dict]) -> dict | None:
+    if not pois:
+        return None
+    osm_name = OSM_MATCH.get(_name_key(r.get("name", "")))
+    if osm_name:
+        cands = [p for p in pois if p["name"] == osm_name]
+        if cands:
+            return next((p for p in cands if p["hours"]), cands[0])
+    nk = _osm_name_key(r.get("name", ""))
+    if not nk:
+        return None
+    best, best_score = None, 0.0
+    for p in pois:
+        pk = _osm_name_key(p["name"])
+        if not pk:
+            continue
+        if nk == pk:
+            return p
+        score = difflib.SequenceMatcher(None, nk, pk).ratio()
+        if (nk in pk or pk in nk) and min(len(nk), len(pk)) >= 5:
+            score = max(score, 0.92)
+        if score > best_score:
+            best, best_score = p, score
+    return best if (best is not None and best_score >= 0.86) else None
+
+
+def add_contacts(rests: list[dict], city_key: str = "kosice") -> None:
+    """Doplní hodiny (a chýbajúci telefón) z OSM pre dané mesto; fallback na denné hodiny z menu."""
+    pois = _load_osm(city_key)
     for r in rests:
-        if (r.get("city") or "kosice") != "kosice":
-            continue  # OSM matching máme len pre Košice
-        osm_name = OSM_MATCH.get(_name_key(r.get("name", "")))
-        if osm_name and osm_name in by_name:
-            cands = by_name[osm_name]
-            poi = next((p for p in cands if p["hours"]), cands[0])
-            if not r.get("hours") and poi["hours"]:
+        poi = _best_osm_match(r, pois)
+        if poi:
+            if not r.get("hours") and poi.get("hours"):
                 r["hours"] = _osm_hours_sk(poi["hours"])
-            if not r.get("phone") and poi["phone"] and r.get("source") != "auparkkosice.sk":
+            if not r.get("phone") and poi.get("phone") and r.get("source") != "auparkkosice.sk":
                 r["phone"] = poi["phone"]
         if not r.get("hours"):
             cnt: dict[str, int] = {}
@@ -1973,6 +2006,9 @@ GEO_SEED = {
     "Južná trieda 48 (Fabrika), 040 01 Košice": [48.7057584, 21.2626505],
     "Kováčska 23, 040 01 Košice": [48.7229253, 21.2589761],
     "Hlavná 25, 040 01 Košice": [48.7196885, 21.259038],
+    # Žilina – Hlinská (Photon/Nominatim zlyhávali)
+    "zilina|Hlinská 14/2592, 010 01 Žilina": [49.2099959, 18.7351271],
+    "Hlinská 14/2592, 010 01 Žilina": [49.2099959, 18.7351271],
 }
 
 
@@ -2012,7 +2048,7 @@ def add_geo(rests: list[dict]) -> None:
         if not addr:
             continue
         key = addr if city["key"] == "kosice" else f"{city['key']}|{addr}"
-        if city["key"] == "kosice" and addr in GEO_SEED and key not in cache:
+        if addr in GEO_SEED and key not in cache:
             cache[key] = list(GEO_SEED[addr])
             changed = True
         if key not in cache:
@@ -2067,6 +2103,66 @@ def merge_restaurants(rests: list[dict]) -> list[dict]:
 
 
 # --------------------------------------------------------------------------
+
+DISH_NUM_RE = re.compile(r"^\s*\d{1,2}\s*[\).\]]\s*")
+DISH_WEIGHT_RE = re.compile(r"^\s*(\d{2,4})\s?g\b[\s,]*", re.I)
+DISH_ALLERGEN_RE = re.compile(r"\s*[\(\[]\s*(\d{1,2}(?:\s*,\s*\d{1,2})*)\s*[\)\]]\s*$")
+DISH_ALLERGEN_DOT_RE = re.compile(r"\s*·\s*(\d{1,2}(?:\s*,\s*\d{1,2})*)\s*$")
+DISH_JUNK_RE = re.compile(r"www\.|https?://|prajeme|dobrú chuť|zistiť viac|newsletter|cookies", re.I)
+
+
+def clean_dish(dish: dict) -> dict | None:
+    """Očistí názov jedla: číslo (1)), gramáž (150 g), alergény na konci → samostatné polia."""
+    name = clean(dish.get("name"))
+    weight = dish.get("weight") or ""
+    allergens = dish.get("allergens") or ""
+    m = DISH_NUM_RE.match(name)
+    if m:
+        name = name[m.end():].strip()
+    m = DISH_WEIGHT_RE.match(name)
+    if m:
+        if not weight:
+            weight = f"{m.group(1)} g"
+        name = name[m.end():].strip()
+    m = DISH_ALLERGEN_RE.search(name)
+    if m:
+        if not allergens:
+            allergens = re.sub(r"\s+", "", m.group(1))
+        name = name[:m.start()].strip()
+    m = DISH_ALLERGEN_DOT_RE.search(name)
+    if m:
+        if not allergens:
+            allergens = re.sub(r"\s+", "", m.group(1))
+        name = name[:m.start()].strip()
+    name = re.sub(r"\s{2,}", " ", name).strip(" -–—·,;")
+    if len(re.sub(r"[\s.·…\-–—,;:()]", "", name)) < 2:
+        return None
+    if DISH_JUNK_RE.search(name) or len(name) > 160:
+        return None
+    out = dict(dish)
+    out["name"] = name
+    if weight:
+        out["weight"] = weight
+    if allergens:
+        out["allergens"] = allergens
+    return out
+
+
+def normalize_dishes(rests: list[dict]) -> None:
+    for r in rests:
+        for day in (r.get("days") or {}).values():
+            groups = []
+            for g in day.get("groups") or []:
+                dishes = []
+                for d in g.get("dishes") or []:
+                    nd = clean_dish(d)
+                    if nd:
+                        dishes.append(nd)
+                if dishes:
+                    g["dishes"] = dishes
+                    groups.append(g)
+            day["groups"] = groups
+
 
 def scrape_city(city: dict) -> list[dict]:
     """Všetky zdroje pre jedno mesto (Košice majú navyše vlastné weby, menucia.sk a Aupark)."""
@@ -2131,8 +2227,8 @@ def scrape_city(city: dict) -> list[dict]:
 
     restaurants = merge_restaurants(restaurants)
     add_geo(restaurants)
-    if key in KOSICE_ONLY:
-        add_contacts(restaurants)
+    add_contacts(restaurants, key)
+    normalize_dishes(restaurants)
     return restaurants
 
 

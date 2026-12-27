@@ -2,8 +2,10 @@ name: Obnova menu (Obedy Košice)
 
 on:
   schedule:
-    # 7:00 a 9:00 UTC → 8:00 a 10:00 SK (zima) / 9:00 a 11:00 SK (leto), pracovné dni
-    - cron: "0 7,9 * * 1-5"
+    # 07:00 a 09:00 UTC → 8:00 a 10:00 SEČ (zima) / 9:00 a 11:00 SEČ (leto), každý deň (vrátane víkendu)
+    - cron: "0 7,9 * * *"
+    # 09:30 UTC → 10:30 SEČ (zima) / 11:30 SEČ (leto) – pre menu zverejnené dopoludnia
+    - cron: "30 9 * * *"
   workflow_dispatch:
 
 permissions:
@@ -30,6 +32,9 @@ jobs:
 
       - name: Scrape menu
         run: python scraper.py
+
+      - name: Kontrola dát (health-check)
+        run: python check_health.py
 
       - name: Commit dát
         run: |

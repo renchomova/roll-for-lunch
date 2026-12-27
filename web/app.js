@@ -26,19 +26,32 @@
   )].sort();
 
   // predvolený deň je vždy dnešok (staršie dni sa nezobrazujú)
-  const state = { date: TODAY, mode: 'all', maxPrice: null, query: '', veg: false, salad: false, sun: false, allergen: '' };
+  const QP = new URLSearchParams(location.search);
+  const state = {
+    date: TODAY,
+    mode: QP.get('mode') === 'fav' ? 'fav' : 'all',
+    maxPrice: (QP.get('cena') && !isNaN(parseFloat(QP.get('cena')))) ? parseFloat(QP.get('cena')) : null,
+    query: QP.get('q') || '',
+    veg: QP.get('veg') === '1',
+    salad: QP.get('salad') === '1',
+    sun: QP.get('sun') === '1',
+    openNow: QP.get('open') === '1',
+    allergen: QP.get('alergen') || '',
+  };
+  {
+    const qd = QP.get('den') || QP.get('d') || '';
+    if (/^\d{4}-\d{2}-\d{2}$/.test(qd) && DATES.includes(qd)) state.date = qd;
+  }
   // ak mesto nemá menu na dnes, vyber najbližší deň s menu; ak nemá nič v budúcnosti, ukáž posledné dostupné (s hláškou)
-  if (!DATES.includes(TODAY)) {
+  if (!DATES.includes(state.date)) {
     const next = DATES.find(iso => iso >= TODAY);
     if (next) state.date = next;
     else if (DATES.length) state.date = DATES[DATES.length - 1];
   }
   let animateNext = true;
-
-  // deep link: ?r=<id>&d=<iso> (zdieľanie konkrétnej reštaurácie / dňa)
-  const QP = new URLSearchParams(location.search);
-  if (QP.get('d') && /^\d{4}-\d{2}-\d{2}$/.test(QP.get('d')) && DATES.includes(QP.get('d'))) state.date = QP.get('d');
   let pendingHighlight = QP.get('r') || '';
+  const wantRoll = QP.get('roll') === '1';
+  const expandedCards = new Set();
 
   // poloha firmy (voliteľná) – vzdialenosti sa počítajú od nej; ukladá sa pre každé mesto zvlášť
   const LOC_KEY = 'obedy-kosice-origin-' + CITY_KEY;
@@ -58,9 +71,11 @@
 
   const THEME_KEY = 'obedy-kosice-theme2';
   const themeBtn = document.getElementById('themeBtn');
+  const SUN_SVG = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>';
+  const MOON_SVG = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"></path></svg>';
   function applyTheme(t) {
     document.documentElement.dataset.theme = t;
-    themeBtn.textContent = t === 'dark' ? '☀' : '☾';
+    themeBtn.innerHTML = t === 'dark' ? SUN_SVG : MOON_SVG;
     themeBtn.title = t === 'dark' ? 'Prepnúť na svetlú tému' : 'Prepnúť na tmavú tému';
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', t === 'dark' ? '#0b100d' : '#f2f4f0');
@@ -76,7 +91,7 @@
 
   // alergény z meta textu (čísla 1–14): "[ 1, 7, 9 ]", "(1,3,7)", "A: 1,7", "· 1,3,7"
   function allergensOf(dish) {
-    const s = String(dish.meta || '') + ' ' + String(dish.name || '');
+    const s = String(dish.meta || '') + ' ' + String(dish.name || '') + (dish.allergens ? ' [' + dish.allergens + ']' : '');
     let m = s.match(/[\[\(]\s*(\d[\d\s,]*)\s*[\]\)]/);
     if (!m) m = s.match(/(?:A:|Al\.?)\s*:?\s*([\d,\s]+)/i);
     if (!m) m = s.match(/·\s*(\d+(?:[, ]\d+)*)\s*$/);
@@ -87,11 +102,49 @@
   const VEG_RE = /(syr|mozzarella|parmezan|tofu|zelenin|salat|spaget|cestovin|pizza|palacink|halusk|hrib|hliv|hub|fazul|sosovic|cocka|rizoto|quiche|gnocchi|lasagn|kapustnic|bryndz|korbac|tvaroh|vajc|omelet|frittat|wok)/;
   const isVeg = d => { const s = normText(d.name); return VEG_RE.test(s) && !MEAT_RE.test(s); };
   const isSalad = d => normText(d.name).includes('salat');
+  // otváracie hodiny: "Po–Pi 11:00–15:00; So 9:00–17:00; Ne 9:00–17:00" → map[deň 0=Ne..6=So] = [[od,do],…]
+  const hoursCache = new Map();
+  const DAY_SEQ = [1, 2, 3, 4, 5, 6, 0]; // Po .. Ne
+  function normDay(s) {
+    return ({ po: 1, mo: 1, ut: 2, tu: 2, st: 3, we: 3, 'št': 4, th: 4, pi: 5, fr: 5, so: 6, sa: 6, ne: 0, su: 0 })[String(s || '').toLowerCase()];
+  }
+  function parseHours(h) {
+    const key = String(h || '');
+    if (hoursCache.has(key)) return hoursCache.get(key);
+    const map = Array.from({ length: 7 }, () => []);
+    let any = false;
+    key.split(';').forEach(seg => {
+      seg = seg.trim();
+      if (!seg) return;
+      const dm = seg.match(/(?:^|[\s,])(Po|Ut|St|Št|Pi|So|Ne|Mo|Tu|We|Th|Fr|Sa|Su)(?:\s*[–—-]\s*(Po|Ut|St|Št|Pi|So|Ne|Mo|Tu|We|Th|Fr|Sa|Su))?/i);
+      if (!dm) return;
+      const a = normDay(dm[1]), b = dm[2] ? normDay(dm[2]) : a;
+      let i = DAY_SEQ.indexOf(a); const j = DAY_SEQ.indexOf(b);
+      if (i < 0 || j < 0) return;
+      const days = [];
+      while (true) { days.push(DAY_SEQ[i]); if (i === j) break; i = (i + 1) % 7; }
+      const times = [...seg.matchAll(/(\d{1,2})[:.](\d{2})\s*[–—-]\s*(\d{1,2})[:.](\d{2})/g)];
+      if (!times.length) return;
+      any = true;
+      times.forEach(t => {
+        const s = (+t[1]) * 60 + (+t[2]), e = (+t[3]) * 60 + (+t[4]);
+        days.forEach(di => map[di].push([s, e]));
+      });
+    });
+    const res = any ? map : null;
+    hoursCache.set(key, res);
+    return res;
+  }
+  function isOpenNow(r) {
+    const map = parseHours(r.hours);
+    if (!map) return false;
+    const nd = new Date();
+    const mins = nd.getHours() * 60 + nd.getMinutes();
+    return (map[nd.getDay()] || []).some(([s, e]) => e > s ? (mins >= s && mins < e) : (mins >= s || mins < e));
+  }
   function openSunday(r) {
-    const h = String(r.hours || '');
-    if (!h) return false;
-    if (!/(?:^|[^a-zA-Zá-ž])(Ne|Su)(?:[^a-zA-Zá-ž]|$)/.test(h)) return false;
-    return !/Ne[^;]*zatvoren/i.test(h);
+    const map = parseHours(r.hours);
+    return !!(map && map[0] && map[0].length);
   }
   function dayDishes(r, iso) {
     const day = r.days && r.days[iso];
@@ -183,13 +236,15 @@
   ));
 
   function dishHTML(dish) {
+    const allergens = dish.allergens || '';
+    const metaBits = [dish.weight, dish.meta].filter(Boolean).join(' · ');
     return `<li class="dish">
       <div class="dish-row">
         <span class="dish-name">${esc(dish.name)}</span>
         ${dish.price ? '<span class="dish-fill"></span><span class="dish-price">' + esc(dish.price) + '</span>' : ''}
       </div>
       ${dish.desc ? `<span class="dish-desc">${esc(dish.desc)}</span>` : ''}
-      ${dish.meta ? `<span class="dish-meta">${esc(dish.meta)}</span>` : ''}
+      ${(metaBits || allergens) ? `<span class="dish-meta">${esc(metaBits)}${metaBits && allergens ? ' · ' : ''}${allergens ? `<span class="allergens" title="Alergény: 1 lepok · 3 vajcia · 4 ryby · 7 mlieko · 8 orechy">A: ${esc(allergens)}</span>` : ''}</span>` : ''}
     </li>`;
   }
 
@@ -199,16 +254,31 @@
     if (/www\.|https?:\/\/|prajeme|dobrú chuť|zistiť viac|newsletter|cookies/i.test(n)) return true;
     return n.length > 160;
   };
-  function groupsHTML(day) {
-    return `<div class="groups">` + (day.groups || []).map(g => {
-      const dishes = (g.dishes || []).filter(d => !isJunkDish(d));
-      if (!dishes.length) return '';
-      return `
+  function groupsHTML(day, opts) {
+    opts = opts || {};
+    let budget = (opts.limit && !opts.expanded) ? opts.limit : Infinity;
+    let hiddenCount = 0, total = 0;
+    const out = [];
+    (day.groups || []).forEach(g => {
+      let dishes = (g.dishes || []).filter(d => !isJunkDish(d));
+      if (!dishes.length) return;
+      total += dishes.length;
+      if (budget <= 0) { hiddenCount += dishes.length; return; }
+      if (dishes.length > budget) { hiddenCount += dishes.length - budget; dishes = dishes.slice(0, budget); }
+      budget -= dishes.length;
+      out.push(`
       <div class="group">
         ${g.title ? `<p class="group-title">${esc(g.title)}</p>` : ''}
         <ul class="dishes">${dishes.map(dishHTML).join('')}</ul>
-      </div>`;
-    }).join('') + `</div>`;
+      </div>`);
+    });
+    let html = `<div class="groups">${out.join('')}</div>`;
+    if (opts.rid && opts.limit && total > opts.limit) {
+      html += opts.expanded
+        ? `<button type="button" class="more-btn" data-less="${esc(opts.rid)}">Zbaliť menu</button>`
+        : `<button type="button" class="more-btn" data-more="${esc(opts.rid)}">Zobraziť celé menu (${total})</button>`;
+    }
+    return html;
   }
 
   function mapsUrl(r) {
@@ -257,7 +327,7 @@
     // nadpis sa nezmenšuje na jeden riadok – dlhší dátum sa zalomí na 2 riadky, len mierne zmenší písmo
     el.classList.toggle('long', el.textContent.trim().length > 26);
   }
-  window.addEventListener('resize', () => requestAnimationFrame(fitTitle));
+  window.addEventListener('resize', () => requestAnimationFrame(() => { fitTitle(); syncChipFade(); }));
   let resizeRelayoutTimer = null;
   window.addEventListener('resize', () => {
     clearTimeout(resizeRelayoutTimer);
@@ -289,6 +359,7 @@
       b.type = 'button';
       b.textContent = chipLabel(iso);
       if (iso === state.date) b.classList.add('active');
+      b.setAttribute('aria-pressed', String(iso === state.date));
       if (iso < TODAY) b.classList.add('past');
       if (!DATES.includes(iso)) { b.classList.add('no-menu'); b.title = 'Na tento deň zatiaľ nie je zverejnené menu'; }
       b.addEventListener('click', () => { animateNext = true; state.date = iso; render(); });
@@ -318,9 +389,31 @@
     });
   }
 
+  let announceTimer = null;
+  function syncUrl() {
+    try {
+      const p = new URLSearchParams(location.search);
+      const set = (k, v) => { if (v === null || v === undefined || v === '' || v === false) p.delete(k); else p.set(k, String(v)); };
+      if (state.date && state.date !== TODAY) p.set('den', state.date); else p.delete('den');
+      p.delete('d');
+      set('mode', state.mode === 'fav' ? 'fav' : '');
+      set('cena', state.maxPrice ? state.maxPrice : '');
+      set('veg', state.veg ? '1' : '');
+      set('salad', state.salad ? '1' : '');
+      set('sun', state.sun ? '1' : '');
+      set('open', state.openNow ? '1' : '');
+      set('alergen', state.allergen || '');
+      set('q', state.query || '');
+      p.delete('roll');
+      const qs = p.toString();
+      history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+    } catch (e) { /* file:// alebo starý prehliadač */ }
+  }
+
   function render() {
     renderDaybar();
     syncFilterUI();
+    syncChipFade();
     h1when.textContent = dayWhen(state.date);
     fitTitle();
     // hláška pri starom dni (napr. mesto zatiaľ nemá zverejnené menu na dnes/ďalšie dni)
@@ -354,6 +447,7 @@
       .filter(r => !state.veg || dayDishes(r, state.date).some(isVeg))
       .filter(r => !state.salad || dayDishes(r, state.date).some(isSalad))
       .filter(r => !state.sun || openSunday(r))
+      .filter(r => !state.openNow || isOpenNow(r))
       .filter(r => {
         if (!state.allergen) return true;
         const want = Number(state.allergen);
@@ -368,11 +462,22 @@
     });
     randomBtn.disabled = eligible.length === 0;
     rollFab.disabled = eligible.length === 0;
-    rollSub.innerHTML = eligible.length
-      ? (eligible.length === 1
-        ? `Nevieš, čo na obed? ${capFirst(dayWhen(state.date))} má menu len jedno miesto — vyberiem ti ho.`
-        : `Nevieš, čo na obed? ${capFirst(dayWhen(state.date))} má menu <b>${eligible.length}</b> ${eligible.length < 5 ? 'miesta' : 'miest'} — jedno ti vyberiem.`)
-      : `${capFirst(dayWhen(state.date))} zatiaľ nie je z čoho vyberať — skús iný deň.`;
+    const isFiltered = state.mode === 'fav' || state.maxPrice || state.query || state.veg || state.salad || state.sun || state.openNow || state.allergen;
+    if (eligible.length) {
+      if (isFiltered) {
+        rollSub.innerHTML = eligible.length === 1
+          ? 'Nevieš, čo na obed? Vo výbere máš jedno miesto — vyberiem ti ho.'
+          : `Nevieš, čo na obed? Vo výbere máš <b>${eligible.length}</b> ${eligible.length < 5 ? 'miesta' : 'miest'} — jedno ti vyberiem.`;
+      } else if (eligible.length === 1) {
+        rollSub.innerHTML = `Nevieš, čo na obed? ${capFirst(dayWhen(state.date))} má menu len jedno miesto — vyberiem ti ho.`;
+      } else {
+        rollSub.innerHTML = `Nevieš, čo na obed? ${capFirst(dayWhen(state.date))} má menu <b>${eligible.length}</b> ${eligible.length < 5 ? 'miesta' : 'miest'} — jedno ti vyberiem.`;
+      }
+    } else {
+      rollSub.innerHTML = isFiltered
+        ? 'Pri týchto filtroch nič nemáme — uprav filtre alebo skús iný deň.'
+        : `${capFirst(dayWhen(state.date))} zatiaľ nie je z čoho vyberať — skús iný deň.`;
+    }
     document.title = `Roll for Lunch – Kam ${dayWhen(state.date)} na obed? · ${CITY_NAME}`;
 
     statCount.textContent = String(eligible.length);
@@ -388,7 +493,7 @@
       const past = DATES.filter(iso => iso < TODAY);
       if (state.mode === 'fav') {
         empty.textContent = 'Zatiaľ nemáš žiadne obľúbené – klikni na ♥ na karte reštaurácie.';
-      } else if (state.maxPrice || state.query || state.veg || state.salad || state.sun || state.allergen) {
+      } else if (state.maxPrice || state.query || state.veg || state.salad || state.sun || state.openNow || state.allergen) {
         empty.textContent = 'Pri týchto filtroch nič nemáme. Zruš filtre ✕ alebo skús iný deň.';
       } else if (!future.length && past.length) {
         const last = past[past.length - 1];
@@ -419,7 +524,7 @@
           </div>
           <button type="button" class="fav${isFav ? ' on' : ''}" data-fav="${esc(r.id)}" aria-pressed="${isFav}" title="${isFav ? 'Odobrať z obľúbených' : 'Pridať medzi obľúbené'}">♥</button>
         </div>
-        ${groupsHTML(day)}
+        ${groupsHTML(day, { limit: 5, expanded: expandedCards.has(r.id), rid: r.id })}
         <div class="card-foot">
           ${r.hours ? `<p class="hours">${CLOCK_SVG}<span>${esc(r.hours)}</span></p>` : ''}
           <div class="foot-row">
@@ -437,6 +542,17 @@
 
     layoutCards(cardEls);
 
+    // aria-live: čítačke ohlásime len počet výsledkov (nie celý zoznam)
+    clearTimeout(announceTimer);
+    announceTimer = setTimeout(() => {
+      const el = document.getElementById('liveStatus');
+      if (el) el.textContent = eligible.length === 0
+        ? 'Žiadne výsledky'
+        : (eligible.length === 1 ? '1 reštaurácia' : eligible.length < 5 ? eligible.length + ' reštaurácie' : eligible.length + ' reštaurácií');
+    }, 400);
+
+    syncUrl();
+
     if (pendingHighlight) {
       const el = list.querySelector(`[data-rid="${(window.CSS && CSS.escape) ? CSS.escape(pendingHighlight) : pendingHighlight}"]`);
       if (el) {
@@ -445,6 +561,29 @@
       }
       pendingHighlight = '';
     }
+  }
+
+  /* ---------- modály: scroll-lock + focus-trap ---------- */
+  let lockCount = 0;
+  function lockScroll(on) {
+    lockCount = Math.max(0, lockCount + (on ? 1 : -1));
+    const hide = lockCount > 0;
+    document.documentElement.style.overflow = hide ? 'hidden' : '';
+    document.body.style.overflow = hide ? 'hidden' : '';
+  }
+  const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+  function trapTab(e, root) {
+    const f = [...root.querySelectorAll(FOCUSABLE)].filter(x => x.offsetParent !== null);
+    if (!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && (document.activeElement === first || !root.contains(document.activeElement))) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+  function focusModal(root) {
+    const card = root.querySelector('.picker-card');
+    if (!card) return;
+    if (!card.hasAttribute('tabindex')) card.setAttribute('tabindex', '-1');
+    try { card.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
   }
 
   /* ---------- random picker (Roll) ---------- */
@@ -482,14 +621,24 @@
     clearTimeout(rollRevealTimer); rollRevealTimer = null;
   }
 
+  const REDUCE_MOTION = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  let lastWinnerId = null;
   function startRoll() {
     if (!eligible.length) return;
     clearTimers();
     resultEl.hidden = true;
     rollEl.hidden = false;
+    // anti-repeat: ak je >1 možnosť, nepadne tá istá ako predtým
+    const pool = (eligible.length > 1 && lastWinnerId) ? eligible.filter(x => x.id !== lastWinnerId) : eligible;
+    const winner = pool[Math.floor(Math.random() * pool.length)];
+    if (REDUCE_MOTION) {
+      rollEl.textContent = winner.name;
+      setRolling(false);
+      rollRevealTimer = setTimeout(() => showWinner(winner), 250);
+      return;
+    }
     setRolling(true);
     buzz(25);
-    const winner = eligible[Math.floor(Math.random() * eligible.length)];
     let i = (eligible.indexOf(winner) + 1) % eligible.length;
     const DURATION = 1100;
 
@@ -508,6 +657,7 @@
 
   function openPicker() {
     if (!eligible.length) return;
+    if (overlay.hidden) { overlayReturnFocus = document.activeElement; lockScroll(true); }
     overlay.hidden = false;
     pickerHint.hidden = false;
     pickerHint.textContent = eligible.length === 1
@@ -515,13 +665,15 @@
       : `Na výber je ${eligible.length} reštaurácií s menu.`;
     pickerStats.hidden = true;
     startRoll();
+    setTimeout(() => focusModal(overlay), 30);
   }
 
-  let currentWinner = null;
+  let currentWinner = null, overlayReturnFocus = null;
 
   function showWinner(r) {
     const day = r.days[state.date];
     currentWinner = r;
+    lastWinnerId = r.id;
     setRolling(false);
     buzz(35);
     rollEl.hidden = true;
@@ -551,11 +703,16 @@
   }
 
   function closePicker() {
+    if (overlay.hidden) return;
     clearTimers();
     setRolling(false);
     rollEl.hidden = false;
     resultEl.hidden = true;
     overlay.hidden = true;
+    lockScroll(false);
+    if (overlayReturnFocus && overlayReturnFocus.focus) {
+      try { overlayReturnFocus.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
+    }
   }
 
   randomBtn.addEventListener('click', openPicker);
@@ -566,6 +723,11 @@
   overlay.addEventListener('click', e => { if (e.target === overlay) closePicker(); });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && !overlay.hidden) closePicker();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Tab') return;
+    if (!overlay.hidden) trapTab(e, overlay);
+    else if (shareOverlay && !shareOverlay.hidden) trapTab(e, shareOverlay);
   });
   // klávesnica: R = hoď kockou
   document.addEventListener('keydown', e => {
@@ -595,12 +757,16 @@
     render();
   });
 
+  const chipKey = b => b.dataset.open ? 'openNow' : b.dataset.veg ? 'veg' : b.dataset.salad ? 'salad' : 'sun';
+  function syncChipFade() {
+    if (!dietChips) return;
+    dietChips.classList.toggle('scrollable', dietChips.scrollWidth > dietChips.clientWidth + 2);
+  }
   dietChips.addEventListener('click', e => {
-    const btn = e.target.closest('button[data-veg],button[data-salad],button[data-sun]');
+    const btn = e.target.closest('button[data-open],button[data-veg],button[data-salad],button[data-sun]');
     if (!btn) return;
-    const key = btn.dataset.veg ? 'veg' : btn.dataset.salad ? 'salad' : 'sun';
+    const key = chipKey(btn);
     state[key] = !state[key];
-    btn.classList.toggle('active', state[key]);
     render();
   });
 
@@ -612,17 +778,21 @@
   // --- filtre (inline chipy – aktívne vidno priamo na lište a výsledky sa menia naživo) ---
   function syncFilterUI() {
     [...dietChips.querySelectorAll('button')].forEach(b => {
-      const key = b.dataset.veg ? 'veg' : b.dataset.salad ? 'salad' : 'sun';
-      b.classList.toggle('active', !!state[key]);
+      const on = !!state[chipKey(b)];
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', String(on));
     });
+    [...modeEl.querySelectorAll('button')].forEach(b => b.classList.toggle('active', b.dataset.mode === state.mode));
     allergenSel.value = state.allergen || '';
     priceSel.value = state.maxPrice ? String(state.maxPrice) : '';
-    filtersClear.hidden = !(state.veg || state.salad || state.sun || state.allergen || state.maxPrice);
+    filtersClear.hidden = !(state.veg || state.salad || state.sun || state.openNow || state.allergen || state.maxPrice || state.query);
   }
   filtersClear.addEventListener('click', () => {
-    state.veg = state.salad = state.sun = false;
+    state.veg = state.salad = state.sun = state.openNow = false;
     state.allergen = '';
     state.maxPrice = null;
+    state.query = '';
+    searchInput.value = '';
     render();
   });
 
@@ -825,13 +995,37 @@
     shareClose = $('#shareClose'), shareTitleEl = $('#shareTitle'), shareTextEl = $('#shareText');
   let shareData = { title: 'Pošli kamošovi na obed', text: '', url: '' };
   const currentUrl = () => location.href.split('#')[0];
-  function renderQr(url) {
+  let qrLibPromise = null;
+  function loadQrLib() {
+    if (window.qrcode) return Promise.resolve();
+    if (!qrLibPromise) qrLibPromise = new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = 'qrcode.min.js';
+      s.onload = resolve;
+      s.onerror = () => { qrLibPromise = null; reject(new Error('qr')); };
+      document.head.appendChild(s);
+    });
+    return qrLibPromise;
+  }
+  async function renderQr(url) {
+    qrBox.innerHTML = '<span class="qr-loading">…</span>';
     try {
+      await loadQrLib();
       const qr = qrcode(0, 'M'); qr.addData(url); qr.make();
       qrBox.innerHTML = qr.createSvgTag({ cellSize: 6, margin: 2, scalable: true });
     } catch (e) { qrBox.textContent = 'QR kód sa nepodarilo vygenerovať'; }
   }
+  let shareReturnFocus = null;
+  function closeShare() {
+    if (shareOverlay.hidden) return;
+    shareOverlay.hidden = true;
+    lockScroll(false);
+    if (shareReturnFocus && shareReturnFocus.focus) {
+      try { shareReturnFocus.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
+    }
+  }
   function openShare(data) {
+    if (shareOverlay.hidden) { shareReturnFocus = document.activeElement; lockScroll(true); }
     shareData = Object.assign({ title: 'Pošli kamošovi na obed', text: '', url: currentUrl() }, data || {});
     shareTitleEl.textContent = shareData.title;
     shareTextEl.textContent = shareData.text;
@@ -841,12 +1035,13 @@
     shareNative.hidden = !navigator.share;
     shareCopy.textContent = shareData.text ? 'Kopírovať text' : 'Kopírovať odkaz';
     shareOverlay.hidden = false;
+    setTimeout(() => focusModal(shareOverlay), 30);
   }
   shareBtn.addEventListener('click', () => openShare());
-  shareClose.addEventListener('click', () => { shareOverlay.hidden = true; });
-  shareOverlay.addEventListener('click', e => { if (e.target === shareOverlay) shareOverlay.hidden = true; });
+  shareClose.addEventListener('click', closeShare);
+  shareOverlay.addEventListener('click', e => { if (e.target === shareOverlay) closeShare(); });
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && !shareOverlay.hidden) shareOverlay.hidden = true;
+    if (e.key === 'Escape' && !shareOverlay.hidden) closeShare();
   });
   shareCopy.addEventListener('click', async () => {
     const payload = shareData.text ? shareData.text + '\n' + shareData.url : shareData.url;
@@ -916,10 +1111,20 @@
     });
   }
 
+  list.addEventListener('click', e => {
+    const mb = e.target.closest('button[data-more],button[data-less]');
+    if (!mb) return;
+    const id = mb.dataset.more || mb.dataset.less;
+    if (expandedCards.has(id)) expandedCards.delete(id); else expandedCards.add(id);
+    render();
+  });
+
   if (DATA.generated_at) {
     const gen = new Date(DATA.generated_at);
     $('#generated').textContent = 'Dáta stiahnuté: ' + gen.toLocaleString('sk-SK');
   }
 
+  searchInput.value = state.query || '';
   render();
+  if (wantRoll) setTimeout(() => { if (eligible.length && overlay.hidden) openPicker(); }, 350);
 })();

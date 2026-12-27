@@ -70,7 +70,7 @@ nahrať na GitHub Pages / Netlify / akýkoľvek statický hosting.
 
 ## Nasadenie online (GitHub Actions + Pages)
 
-Web je čisto statický (bez buildu). Dáta obnovuje **GitHub Actions** (`.github/workflows/refresh.yml`) — v pracovné dni behá `scraper.py`, commitne `data/menus.json` + `web/data.js` a GitHub Pages hneď servírujú novú verziu. Mac nemusí byť zapnutý.
+Web je čisto statický (bez buildu). Dáta obnovuje **GitHub Actions** (`.github/workflows/refresh.yml`) — **3× denne každý deň** (07:00, 09:00 a 09:30 UTC = 8:00, 10:00 a 10:30 SEČ v zime; vrátane víkendov), spustí `scraper.py`, **health-check** (`check_health.py` – porovná počty reštaurácií s predchádzajúcou verziou a zlyhá pri poklese >30 % / upozorní pri poklese menu >40 %), commitne `data/menus*.json` + `web/data*.js` a GitHub Pages hneď servírujú novú verziu. Mac nemusí byť zapnutý.
 
 **Prvotné nastavenie (raz):**
 1. Prihlás sa do GitHub CLI: `gh auth login` (vyber GitHub.com → HTTPS → Login with a web browser).
@@ -82,7 +82,20 @@ Alternatívy: **Netlify Drop** (<https://app.netlify.com/drop>, pretiahni `web/`
 
 Manuálne spustenie obnovy dát: GitHub → Actions → „Obnova menu (Obedy Košice)" → *Run workflow*.
 
-Dáta sa obnovujú lokálne (cron 9:00 a 11:00 pracovné dni) do `web/data.js`; po každej zmene stačí znovu nahrať `web/data.js` (alebo celý `web/`).
+Dáta sa obnovujú v GitHub Actions (viď vyššie); lokálne sa dá spustiť `python3 scraper.py` (a `python3 check_health.py`) kedykoľvek.
+
+## Doplnené vylepšenia (v33)
+
+- **Hodiny pre všetky mestá:** OSM/Overpass matching je rozšírený na Prešov/Žilinu/Bratislavu (cache `data/osm_<mesto>.json`, 7 dní) — hodiny má 13/20 Prešov, 10/15 Žilina, 6/9 BA; filtre **„Otvorené teraz“** a **„Otvorené v nedeľu“** používajú parsovanie hodín (rozsahy dní, viac intervalov, `zatvorené`).
+- **Čistenie menu v scraperi:** čísla (`1)`), gramáže (`150 g`) a alergény na konci názvu sa oddeľujú do polí `weight` / `allergens` (frontend ich zobrazí ako drobné štítky); junk riadky (www, „Prajeme…“, prázdne) sa zahadzujú.
+- **Collapse dlhých menu:** karta zobrazí prvých 5 jedál + „Zobraziť celé menu (N)“ / „Zbaliť menu“ (týždenné menu nezaplavia celú stránku).
+- **URL stav:** deň aj filtre sú v query (`?den=2026-12-31&cena=10&veg=1&salad=1&sun=1&open=1&alergen=7&q=…&mode=fav`), po reloade sa obnovia a dajú sa zdieľať; PWA shortcuty `?roll=1` (hneď roll) a `?mode=fav`.
+- **Roll:** anti-repeat (tá istá reštaurácia nepadne 2× po sebe ak je >1 možnosť), rešpektuje `prefers-reduced-motion` (bez tickeru), text „Vo výbere máš N miest…“ pri filtroch.
+- **Prístupnosť:** kontrast tokenov (svetlá `--ink-3 #5e6a63`, tlačidlový gradient `--btn-a/b` #4d7c0f→#0f766e = 4,99–5,47 : 1), focus-trap + scroll-lock v pickeri/share, `role="group"` + `aria-pressed` namiesto nepoužitého tablistu, `aria-live` len na počte výsledkov (`#liveStatus`).
+- **Výkon/PWA/SEO:** `qrcode.min.js` sa načíta lazy až pri zdieľaní; ikony `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`; `robots.txt`, `sitemap.xml`, `canonical`; bez `backdrop-filter` na kartách na mobile.
+- **Mobil:** fade náznak scrollu pri chipoch (`.scrollable`), spodný padding pre FAB (`main.wrap`), kompaktnejší header ≤420 px.
+- **Dizajn konzistencia:** SVG ikony pre tému (slnko/mesiac) a ✕ namiesto emoji/znakov, tokeny `--r-sm/md/lg/xl`; tmavá téma bez zmeny.
+- **Geokód:** seed pre „Hlinská 14/2592, 010 01 Žilina“ (Čierny Kohút) → `dist_km` dopočítané.
 
 ## Poznámky
 

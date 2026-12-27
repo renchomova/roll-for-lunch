@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T22:11:40",
+ "generated_at": "2026-12-27T23:40:42",
  "city": "kosice",
  "city_name": "Košice",
  "center": {
@@ -565,7 +565,7 @@
        "title": "Hlavné jedlá",
        "dishes": [
         {
-         "name": "1. sviatok vianočný – zatvorené",
+         "name": "sviatok vianočný – zatvorené",
          "price": "",
          "desc": "",
          "meta": ""
@@ -908,7 +908,7 @@
        "title": "Oznam",
        "dishes": [
         {
-         "name": "1. sviatok Vianočný - zatvorené . Tešíme sa na Vás opäť od 26.12.2026 od 15:00 hod",
+         "name": "sviatok Vianočný - zatvorené . Tešíme sa na Vás opäť od 26.12.2026 od 15:00 hod",
          "price": "",
          "desc": "",
          "meta": ""
@@ -925,7 +925,7 @@
        "title": "Oznam",
        "dishes": [
         {
-         "name": "2. sviatok Vianočný - Štefan - otvárame od 15:00 hod",
+         "name": "sviatok Vianočný - Štefan - otvárame od 15:00 hod",
          "price": "",
          "desc": "",
          "meta": ""
@@ -941,12 +941,6 @@
       {
        "title": "Polievky",
        "dishes": [
-        {
-         "name": "....",
-         "price": "2,10 €",
-         "desc": "",
-         "meta": "0,33 l / [ 1, 7, 9, 12 ]"
-        },
         {
          "name": "Vývar s cestovinou a koreňovou zeleninou",
          "price": "2,10 €",
@@ -1830,12 +1824,6 @@
          "price": "9,90 €",
          "desc": "",
          "meta": "(7, 12)"
-        },
-        {
-         "name": "Marinované medailónky z bravčovej panenky / grilovaná zelenina / opekané zemiaky / omáčka demi-glace – Marinated pork tenderloin medallions with grilled vegetables, roasted potatoes and demi-glace sauce",
-         "price": "12,50 €",
-         "desc": "",
-         "meta": "(12)"
         }
        ]
       }
@@ -2281,7 +2269,7 @@
          "meta": "Menu 4 150/160 g · A: 1,3,7"
         },
         {
-         "name": "Vyprážané ,,Buritto Chimichanga,,",
+         "name": "Vyprážané ,,Buritto Chimichanga",
          "price": "9,10 €",
          "desc": "vyprážaná tortilla plnená kuracím mäsom, fazuľou, pórom, kukuricou, bbq mayo a amer. zemiakmi",
          "meta": "Menu 5 200/100 g · A: 1,3,7,10"
@@ -2389,16 +2377,18 @@
          "meta": ""
         },
         {
-         "name": "400 g PIZZA RUSTICA s mozzarellou, klobásou, cibuľou, olivami, cesnakom, slaninou a chilli papričkami",
+         "name": "PIZZA RUSTICA s mozzarellou, klobásou, cibuľou, olivami, cesnakom, slaninou a chilli papričkami",
          "price": "8.90 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "weight": "400 g"
         },
         {
-         "name": "400 g TAGLIATELLE S BRAV. SVIEČKOVICOU na smotanovej omáčke s čerstvou bazalkou, restovanými šampiňónmi, hoblinami parmezánu a rukolou",
+         "name": "TAGLIATELLE S BRAV. SVIEČKOVICOU na smotanovej omáčke s čerstvou bazalkou, restovanými šampiňónmi, hoblinami parmezánu a rukolou",
          "price": "8.90 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "weight": "400 g"
         },
         {
          "name": "150/180 g VYPRÁŽANÉ KURACIE REZNE V PANKO STRÚHANKE SO SLNEČNICOU podávané so zemiakovou kašou s parmezánom, bazalková mayo",
@@ -2774,12 +2764,6 @@
          "price": "7,90 €",
          "desc": "",
          "meta": "130 g / 150 g, alergény 1, 3, 7"
-        },
-        {
-         "name": ".",
-         "price": "7,90 €",
-         "desc": "",
-         "meta": "130 g / 150 g, alergény 1, 3, 7, 9, 10"
         }
        ]
       }
@@ -2814,12 +2798,6 @@
          "price": "7,90 €",
          "desc": "",
          "meta": "300 g, alergény 1, 9"
-        },
-        {
-         "name": ".",
-         "price": "7,90 €",
-         "desc": "",
-         "meta": "130 g / 150 g, alergény 1, 3, 7, 9, 10"
         }
        ]
       }
@@ -2854,12 +2832,6 @@
          "price": "7,90 €",
          "desc": "",
          "meta": "300 g, alergény 1, 3, 7"
-        },
-        {
-         "name": ".",
-         "price": "7,90 €",
-         "desc": "",
-         "meta": "130 g / 150 g, alergény 1, 3, 7, 9, 10"
         }
        ]
       }
@@ -2894,12 +2866,6 @@
          "price": "7,90 €",
          "desc": "",
          "meta": "300 g, alergény 1, 3, 4"
-        },
-        {
-         "name": ".",
-         "price": "7,90 €",
-         "desc": "",
-         "meta": "130 g / 150 g, alergény 1, 3, 7, 9, 10"
         }
        ]
       }
@@ -2934,12 +2900,6 @@
          "price": "7,90 €",
          "desc": "",
          "meta": "130 g / 150 g, alergény 1, 3, 7, 9"
-        },
-        {
-         "name": ".",
-         "price": "7,90 €",
-         "desc": "",
-         "meta": "130 g / 150 g, alergény 1, 3, 7, 9, 10"
         }
        ]
       }
@@ -2974,12 +2934,6 @@
          "price": "7,90 €",
          "desc": "",
          "meta": "130 g / 150 g, alergény 1, 3, 7"
-        },
-        {
-         "name": ".",
-         "price": "7,90 €",
-         "desc": "",
-         "meta": "130 g / 150 g, alergény 1, 3, 7, 9, 10"
         }
        ]
       }
@@ -3014,12 +2968,6 @@
          "price": "7,90 €",
          "desc": "",
          "meta": "300 g, alergény 1, 9"
-        },
-        {
-         "name": ".",
-         "price": "7,90 €",
-         "desc": "",
-         "meta": "130 g / 150 g, alergény 1, 3, 7, 9, 10"
         }
        ]
       }
@@ -3054,12 +3002,6 @@
          "price": "7,90 €",
          "desc": "",
          "meta": "300 g, alergény 1, 3, 7"
-        },
-        {
-         "name": ".",
-         "price": "7,90 €",
-         "desc": "",
-         "meta": "130 g / 150 g, alergény 1, 3, 7, 9, 10"
         }
        ]
       }
@@ -3085,18 +3027,6 @@
        "dishes": [
         {
          "name": "Fašírka, varené zemiaky",
-         "price": "7,90 €",
-         "desc": "",
-         "meta": "130 g / 150 g, alergény 1, 3, 7, 9, 10"
-        },
-        {
-         "name": ".",
-         "price": "7,90 €",
-         "desc": "",
-         "meta": "300 g, alergény 1, 3, 4"
-        },
-        {
-         "name": ".",
          "price": "7,90 €",
          "desc": "",
          "meta": "130 g / 150 g, alergény 1, 3, 7, 9, 10"
@@ -3890,21 +3820,10 @@
      "label": "Štvrtok",
      "groups": [
       {
-       "title": "Polievky",
-       "dishes": [
-        {
-         "name": "VESELÉ VIANOCE PRAJEME",
-         "price": "EUR",
-         "desc": "",
-         "meta": ""
-        }
-       ]
-      },
-      {
        "title": "Hlavné jedlá",
        "dishes": [
         {
-         "name": "24.12.2026 / ZATVORENÉ /",
+         "name": "12.2026 / ZATVORENÉ /",
          "price": "EUR",
          "desc": "",
          "meta": ""
@@ -4082,12 +4001,6 @@
          "price": "8,00€",
          "desc": "",
          "meta": "150g/255g/100g A:1"
-        },
-        {
-         "name": "350g/0,20L Bryndzové halušky, mlieko € Prajeme príjemný sviatočný čas a do nového roka všetko len to najlepšie a tešíme sa na Vašu návštevu aj v novom roku 2027 Dobrú chuť Balenie jedál Zistiť viac Čermeľská 1, 040 01 Košice",
-         "price": "",
-         "desc": "",
-         "meta": "A:1,3,7 7,80"
         }
        ]
       }
@@ -4115,16 +4028,18 @@
        "title": "Polievky",
        "dishes": [
         {
-         "name": "Slepačí vývar so zeleninou a cestovinou (1,3,7,9)",
+         "name": "Slepačí vývar so zeleninou a cestovinou",
          "price": "2,50€",
          "desc": "",
-         "meta": "0,33l"
+         "meta": "0,33l",
+         "allergens": "1,3,7,9"
         },
         {
-         "name": "Zemiakový krém s bryndzou a slaninovým chipsom (1,7)",
+         "name": "Zemiakový krém s bryndzou a slaninovým chipsom",
          "price": "2,50€",
          "desc": "",
-         "meta": "0,33l"
+         "meta": "0,33l",
+         "allergens": "1,7"
         }
        ]
       },
@@ -4132,16 +4047,18 @@
        "title": "Hlavné jedlá",
        "dishes": [
         {
-         "name": "Kurací plátok \"Diana\" (broskyňa, syr, šunka) podávaný s ryžou a hranolkami (7)",
+         "name": "Kurací plátok \"Diana\" (broskyňa, syr, šunka) podávaný s ryžou a hranolkami",
          "price": "8,40€",
          "desc": "",
-         "meta": "150g"
+         "meta": "150g",
+         "allergens": "7"
         },
         {
-         "name": "Bravčové pečené na dubákovom ragú s tarhoňou (1,3,7)",
+         "name": "Bravčové pečené na dubákovom ragú s tarhoňou",
          "price": "8,40€",
          "desc": "",
-         "meta": "150g"
+         "meta": "150g",
+         "allergens": "1,3,7"
         }
        ]
       }
@@ -4155,16 +4072,18 @@
        "title": "Polievky",
        "dishes": [
         {
-         "name": "Slepačí vývar so zeleninou a cestovinou (1,3,7,9)",
+         "name": "Slepačí vývar so zeleninou a cestovinou",
          "price": "2,50€",
          "desc": "",
-         "meta": "0,33l"
+         "meta": "0,33l",
+         "allergens": "1,3,7,9"
         },
         {
-         "name": "Ostrokyslá polievka s vajcom (3,4,6)",
+         "name": "Ostrokyslá polievka s vajcom",
          "price": "2,50€",
          "desc": "",
-         "meta": "0,33l"
+         "meta": "0,33l",
+         "allergens": "3,4,6"
         }
        ]
       },
@@ -4172,16 +4091,18 @@
        "title": "Hlavné jedlá",
        "dishes": [
         {
-         "name": "Hovädzie varené s kôprovou omáčkou a domácou parenou buchtou (1,7,10)",
+         "name": "Hovädzie varené s kôprovou omáčkou a domácou parenou buchtou",
          "price": "8,40€",
          "desc": "",
-         "meta": "150g"
+         "meta": "150g",
+         "allergens": "1,7,10"
         },
         {
-         "name": "Encián na grile s batátovými hranolkami a brusnicovým džemom (7)",
+         "name": "Encián na grile s batátovými hranolkami a brusnicovým džemom",
          "price": "8,40€",
          "desc": "",
-         "meta": "120g"
+         "meta": "120g",
+         "allergens": "7"
         }
        ]
       }
@@ -4326,7 +4247,8 @@
    "top": false,
    "lat": 48.7229253,
    "lon": 21.2589761,
-   "dist_km": 0.3
+   "dist_km": 0.3,
+   "hours": "Po–Pi 10:00–22:00; So–Ne 11:00–22:00"
   },
   {
    "id": "wolt:the-punjab",
@@ -4580,16 +4502,18 @@
          "meta": ""
         },
         {
-         "name": "350 g Wok rezance s kuracím mäsom podávané s farebnou zeleninou a lahodnou sójovo-ustricovou omáčkou",
+         "name": "Wok rezance s kuracím mäsom podávané s farebnou zeleninou a lahodnou sójovo-ustricovou omáčkou",
          "price": "9.80 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "weight": "350 g"
         },
         {
-         "name": "350 g Krémové hráškové rizoto s chrumkavými parmezánovými kroketami, citrónovou kôrou a čerstvou mätou",
+         "name": "Krémové hráškové rizoto s chrumkavými parmezánovými kroketami, citrónovou kôrou a čerstvou mätou",
          "price": "9.80 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "weight": "350 g"
         }
        ]
       }
@@ -4624,40 +4548,46 @@
          "meta": ""
         },
         {
-         "name": "100 g Prírodný hovädzí rezeň na srbský spôsob, príloha 1,7",
+         "name": "Prírodný hovädzí rezeň na srbský spôsob, príloha 1,7",
          "price": "7.00 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "weight": "100 g"
         },
         {
-         "name": "100 g Falafel - cícerové guľky s prílohou, zeleninová obloha 7",
+         "name": "Falafel - cícerové guľky s prílohou, zeleninová obloha 7",
          "price": "6.50 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "weight": "100 g"
         },
         {
-         "name": "100 g Kurací rezeň zapekaný s broskyňou, príloha, zeleninová obloha 1,3,7",
+         "name": "Kurací rezeň zapekaný s broskyňou, príloha, zeleninová obloha 1,3,7",
          "price": "6.50 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "weight": "100 g"
         },
         {
-         "name": "100 g Kurací stroganoff, príloha, zeleninová obloha 1,3",
+         "name": "Kurací stroganoff, príloha, zeleninová obloha 1,3",
          "price": "6.50 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "weight": "100 g"
         },
         {
-         "name": "100 g Čiernohorský kurací rezeň, príloha, zeleninová obloha 1,3",
+         "name": "Čiernohorský kurací rezeň, príloha, zeleninová obloha 1,3",
          "price": "6.50 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "weight": "100 g"
         },
         {
-         "name": "100 g Pečené plnené kuracie stehno, príloha, zeleninová obloha 7",
+         "name": "Pečené plnené kuracie stehno, príloha, zeleninová obloha 7",
          "price": "6.50 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "weight": "100 g"
         }
        ]
       }
@@ -4691,16 +4621,18 @@
          "meta": ""
         },
         {
-         "name": "400 g PIZZA RUSTICA s mozzarellou, klobásou, cibuľou, olivami, cesnakom, slaninou a chilli papričkami",
+         "name": "PIZZA RUSTICA s mozzarellou, klobásou, cibuľou, olivami, cesnakom, slaninou a chilli papričkami",
          "price": "8.90 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "weight": "400 g"
         },
         {
-         "name": "400 g TAGLIATELLE S BRAV. SVIEČKOVICOU na smotanovej omáčke s čerstvou bazalkou, restovanými šampiňónmi, hoblinami parmezánu a rukolou",
+         "name": "TAGLIATELLE S BRAV. SVIEČKOVICOU na smotanovej omáčke s čerstvou bazalkou, restovanými šampiňónmi, hoblinami parmezánu a rukolou",
          "price": "8.90 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "weight": "400 g"
         },
         {
          "name": "150/180 g VYPRÁŽANÉ KURACIE REZNE V PANKO STRÚHANKE SO SLNEČNICOU podávané so zemiakovou kašou s parmezánom, bazalková mayo",
@@ -4948,16 +4880,11 @@
        "title": "Polievky",
        "dishes": [
         {
-         "name": "Slepačí vývar s petržlenovými haluškami (1,3,7)",
+         "name": "Slepačí vývar s petržlenovými haluškami",
          "price": "",
          "desc": "",
-         "meta": "0,33l"
-        },
-        {
-         "name": "www.hokejkapub.sk Prajeme Vám dobrú chuť...",
-         "price": "",
-         "desc": "",
-         "meta": ""
+         "meta": "0,33l",
+         "allergens": "1,3,7"
         }
        ]
       },
@@ -4965,22 +4892,28 @@
        "title": "Hlavné jedlá",
        "dishes": [
         {
-         "name": "1)150g Bravčová kapsa plnená oštiepkom a šunkou, domáce americké zemiaky (1,3,7)",
+         "name": "Bravčová kapsa plnená oštiepkom a šunkou, domáce americké zemiaky",
          "price": "7,50 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "weight": "150 g",
+         "allergens": "1,3,7"
         },
         {
-         "name": "5) 200g Bravčová panenka na jemnej pfeffer omáčke, hranolky (7)",
+         "name": "Bravčová panenka na jemnej pfeffer omáčke, hranolky",
          "price": "8,40 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "weight": "200 g",
+         "allergens": "7"
         },
         {
-         "name": "6) 200g Grilované kuracie prsia na maslovej zelenine, dusená ryža (1,3,7)",
+         "name": "Grilované kuracie prsia na maslovej zelenine, dusená ryža",
          "price": "9,00 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "weight": "200 g",
+         "allergens": "1,3,7"
         }
        ]
       }
@@ -4994,10 +4927,11 @@
        "title": "Polievky",
        "dishes": [
         {
-         "name": "Hrachová s párkom (1,3,7)",
+         "name": "Hrachová s párkom",
          "price": "",
          "desc": "",
-         "meta": "0,33l"
+         "meta": "0,33l",
+         "allergens": "1,3,7"
         }
        ]
       },
@@ -5005,22 +4939,28 @@
        "title": "Hlavné jedlá",
        "dishes": [
         {
-         "name": "1) 150g Kurací stroganoff, dusená ryža (1,3,7)",
+         "name": "Kurací stroganoff, dusená ryža",
          "price": "7,50 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "weight": "150 g",
+         "allergens": "1,3,7"
         },
         {
-         "name": "5)200g Bravčová panenka na grile so slaninovým dressingom, hranolky (7)",
+         "name": "Bravčová panenka na grile so slaninovým dressingom, hranolky",
          "price": "8,40 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "weight": "200 g",
+         "allergens": "7"
         },
         {
-         "name": "6)200g Bravčový steak na horčicovo medovej omáčke, chrumkavé véčka (7)",
+         "name": "Bravčový steak na horčicovo medovej omáčke, chrumkavé véčka",
          "price": "9,00 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "weight": "200 g",
+         "allergens": "7"
         }
        ]
       }
@@ -5034,10 +4974,11 @@
        "title": "Polievky",
        "dishes": [
         {
-         "name": "Richtárska guľášová (1,3,7)",
+         "name": "Richtárska guľášová",
          "price": "",
          "desc": "",
-         "meta": "0,33l"
+         "meta": "0,33l",
+         "allergens": "1,3,7"
         }
        ]
       },
@@ -5045,22 +4986,27 @@
        "title": "Hlavné jedlá",
        "dishes": [
         {
-         "name": "1)150g Bravčový čiernohorský rezeň, tlačené zemiaky (1,3,7,)",
+         "name": "Bravčový čiernohorský rezeň, tlačené zemiaky (1,3,7,)",
          "price": "7,50 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "weight": "150 g"
         },
         {
-         "name": "5) 200g Kuracie plátky s grilovaným enciánom, sweet chilli a americké zemiaky (7)",
+         "name": "Kuracie plátky s grilovaným enciánom, sweet chilli a americké zemiaky",
          "price": "8,40 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "weight": "200 g",
+         "allergens": "7"
         },
         {
-         "name": "6) 200g Hovädzí maďarský guláš, parené knedle (1,3,7)",
+         "name": "Hovädzí maďarský guláš, parené knedle",
          "price": "9,00 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "weight": "200 g",
+         "allergens": "1,3,7"
         }
        ]
       }
@@ -5085,22 +5031,28 @@
        "title": "Hlavné jedlá",
        "dishes": [
         {
-         "name": "1)150g Kuracia kapsa plnená šunkou a údeným syrom, hranolky (1,3,7)",
+         "name": "Kuracia kapsa plnená šunkou a údeným syrom, hranolky",
          "price": "7,50 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "weight": "150 g",
+         "allergens": "1,3,7"
         },
         {
-         "name": "5) 200g Bravčový steak špikovaný slaninou na šampiňónovej omáčke, zemiakové dukáty (1,7)",
+         "name": "Bravčový steak špikovaný slaninou na šampiňónovej omáčke, zemiakové dukáty",
          "price": "8,40 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "weight": "200 g",
+         "allergens": "1,7"
         },
         {
-         "name": "6) 200g Grilované kuracie prsia na cheddarovej omáčke, krokety (7)",
+         "name": "Grilované kuracie prsia na cheddarovej omáčke, krokety",
          "price": "9,00 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "weight": "200 g",
+         "allergens": "7"
         }
        ]
       }
@@ -5154,10 +5106,11 @@
          "meta": "0,33l"
         },
         {
-         "name": "6) 200g Kurací steak na omáčke z choríza, domáce korenisté americké zemiaky",
+         "name": "Kurací steak na omáčke z choríza, domáce korenisté americké zemiaky",
          "price": "",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "weight": "200 g"
         }
        ]
       },
@@ -5165,16 +5118,20 @@
        "title": "Hlavné jedlá",
        "dishes": [
         {
-         "name": "1) 170g Bravčový gordon blue, zemiaková kaša (1,3,7)",
+         "name": "Bravčový gordon blue, zemiaková kaša",
          "price": "7,50 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "weight": "170 g",
+         "allergens": "1,3,7"
         },
         {
-         "name": "5) 200g Pečené mäso na moravský Spôsob, dusená červená kapusta a parené knedle (1,3,7)",
+         "name": "Pečené mäso na moravský Spôsob, dusená červená kapusta a parené knedle",
          "price": "8,40 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "weight": "200 g",
+         "allergens": "1,3,7"
         }
        ]
       }
@@ -5188,16 +5145,11 @@
        "title": "Polievky",
        "dishes": [
         {
-         "name": "Hovädzí vývar s petržlenovými haluškami (1,3,7)",
+         "name": "Hovädzí vývar s petržlenovými haluškami",
          "price": "",
          "desc": "",
-         "meta": "0,33l"
-        },
-        {
-         "name": "www.hokejkapub.sk Prajeme Vám dobrú chuť...",
-         "price": "",
-         "desc": "",
-         "meta": ""
+         "meta": "0,33l",
+         "allergens": "1,3,7"
         }
        ]
       },
@@ -5205,22 +5157,28 @@
        "title": "Hlavné jedlá",
        "dishes": [
         {
-         "name": "1)150g Kuracia kapsa hokejka, pečené zemiaky (1,3,7)",
+         "name": "Kuracia kapsa hokejka, pečené zemiaky",
          "price": "7,50 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "weight": "150 g",
+         "allergens": "1,3,7"
         },
         {
-         "name": "5) 200g Losos na citrónovom veloute, varené maslové zemiaky (1,7)",
+         "name": "Losos na citrónovom veloute, varené maslové zemiaky",
          "price": "8,40 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "weight": "200 g",
+         "allergens": "1,7"
         },
         {
-         "name": "6) 200g Bravčová panenka na omáčke z pečeného cesnaku, hranolky (7)",
+         "name": "Bravčová panenka na omáčke z pečeného cesnaku, hranolky",
          "price": "9,00 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "weight": "200 g",
+         "allergens": "7"
         }
        ]
       }
@@ -5254,12 +5212,6 @@
        "dishes": [
         {
          "name": "ZATVORENÉ",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "V mene celého kolektívu Vám prajeme Šťastné a veselé prežitie vianočných sviatkov.",
          "price": "",
          "desc": "",
          "meta": ""
@@ -5316,130 +5268,137 @@
        "title": "Hlavné jedlá",
        "dishes": [
         {
-         "name": "Boršč (1,7), 0,40l Držková (1,7,9) alebo 0,40l Kapustnica (1,12)",
+         "name": "Boršč (1,7), 0,40l Držková (1,7,9) alebo 0,40l Kapustnica",
          "price": "4,90 €",
          "desc": "",
-         "meta": "0,40l"
+         "meta": "0,40l",
+         "allergens": "1,12"
         },
         {
-         "name": "Zemiaková na kyslo (1,7)",
+         "name": "Zemiaková na kyslo",
          "price": "1,50 €",
          "desc": "",
-         "meta": "0,33l"
+         "meta": "0,33l",
+         "allergens": "1,7"
         },
         {
-         "name": "Vývar s mäsom a rezancami (1,3,9)",
+         "name": "Vývar s mäsom a rezancami",
          "price": "2,90 €",
          "desc": "",
-         "meta": "0,33l"
+         "meta": "0,33l",
+         "allergens": "1,3,9"
         },
         {
-         "name": "MENU 1. 150g Kurací debrecen, zemiaková kaša (1,3,7)",
+         "name": "MENU 1. 150g Kurací debrecen, zemiaková kaša",
          "price": "6,50 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7"
         },
         {
-         "name": "MENU 2. 150g Bravčový čiernohorský rezeň, mastené zemiaky (1,3,7)",
+         "name": "MENU 2. 150g Bravčový čiernohorský rezeň, mastené zemiaky",
          "price": "6,50 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7"
         },
         {
-         "name": "MENU 3. 250g Koložvárska kapusta, kyslá smotana, chlieb (1,3,7)",
+         "name": "MENU 3. 250g Koložvárska kapusta, kyslá smotana, chlieb",
          "price": "6,50 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7"
         },
         {
-         "name": "MENU 4. 150g Kurací steak na grilovanej zelenine, pečené zemiačky (7)",
+         "name": "MENU 4. 150g Kurací steak na grilovanej zelenine, pečené zemiačky",
          "price": "7,90 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "7"
         },
         {
-         "name": "(1,3,7)",
+         "name": "MENU 6. 150g Vyprážaný kurací rezeň, zemiaková kaša, domáca cvikla",
          "price": "9,90 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7"
         },
         {
-         "name": "MENU 6. 150g Vyprážaný kurací rezeň, zemiaková kaša, domáca cvikla (1,3,7)",
+         "name": "MENU 7. 150g Čiernohorský kurací rezeň, opekané zemiaky, šalát",
+         "price": "10,70 €",
+         "desc": "",
+         "meta": "",
+         "allergens": "1,3,7"
+        },
+        {
+         "name": "MENU 8. 150g Plnená paprika v paradajkovej omáčke, zemiaková kaša",
          "price": "9,90 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7"
         },
         {
-         "name": "MENU 7. 150g Čiernohorský kurací rezeň, opekané zemiaky, šalát (1,3,7)",
+         "name": "MENU 9. 250g Bravčová panenka sou-vide, podávaná na varených zemiakoch s maslom, slaninkou, fazuľovými lúskami a cesnakom, prírodná omáčka",
          "price": "10,70 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "7"
         },
         {
-         "name": "MENU 8. 150g Plnená paprika v paradajkovej omáčke, zemiaková kaša (1,3,7)",
-         "price": "9,90 €",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "MENU 9. 250g Bravčová panenka sou-vide, podávaná na varených zemiakoch s maslom, slaninkou, fazuľovými lúskami a cesnakom, prírodná omáčka (7)",
+         "name": "MENU 10. 150g Hovädzí maďarský guláš, domáca parená knedľa",
          "price": "10,70 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7"
         },
         {
-         "name": "MENU 10. 150g Hovädzí maďarský guláš, domáca parená knedľa (1,3,7)",
-         "price": "10,70 €",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "(1,3,7,10)",
+         "name": "MENU 12. 150g Sviečková na smotane, domáca parená knedľa",
          "price": "11,70 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7,9"
         },
         {
-         "name": "MENU 12. 150g Sviečková na smotane, domáca parená knedľa (1,3,7,9)",
-         "price": "11,70 €",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "MENU 13. 100g Vyprážaný syr, hranolky, tatárska omáčka (1,3,7,10)",
+         "name": "MENU 13. 100g Vyprážaný syr, hranolky, tatárska omáčka",
          "price": "9,90 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7,10"
         },
         {
-         "name": "MENU 14. 150g Knedlo, vepřo, zelo (1,3,7,12)",
+         "name": "MENU 14. 150g Knedlo, vepřo, zelo",
          "price": "9,90 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7,12"
         },
         {
-         "name": "MENU 15. 250g Vyprážaný karfiol, varené zemiačky, tatárska omáčka (1,3,7,10)",
+         "name": "MENU 15. 250g Vyprážaný karfiol, varené zemiačky, tatárska omáčka",
          "price": "5,00 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7,10"
         },
         {
-         "name": "MENU 16. 250g Strapačky s kyslou kapustou a slaninkou (1,3,7)",
+         "name": "MENU 16. 250g Strapačky s kyslou kapustou a slaninkou",
          "price": "5,00 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7"
         },
         {
-         "name": "MENU 17. 250g Bryndzové halušky s kyslou smotanou a slaninkou (1,3,7)",
+         "name": "MENU 17. 250g Bryndzové halušky s kyslou smotanou a slaninkou",
          "price": "9,90 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7"
         },
         {
-         "name": "MENU 18. 250g Žemľovka s tvarohom a jablkami (1,3,7)",
+         "name": "MENU 18. 250g Žemľovka s tvarohom a jablkami",
          "price": "5,50 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7"
         }
        ]
       }
@@ -5476,124 +5435,130 @@
        "title": "Hlavné jedlá",
        "dishes": [
         {
-         "name": "Boršč (1,7), 0,40l Držková (1,7,9) alebo 0,40l Kapustnica (1,12)",
+         "name": "Boršč (1,7), 0,40l Držková (1,7,9) alebo 0,40l Kapustnica",
          "price": "4,90 €",
          "desc": "",
-         "meta": "0,40l"
+         "meta": "0,40l",
+         "allergens": "1,12"
         },
         {
-         "name": "Vývar s mäsom a rezancami (1,3,9)",
+         "name": "Vývar s mäsom a rezancami",
          "price": "2,90 €",
          "desc": "",
-         "meta": "0,33l"
+         "meta": "0,33l",
+         "allergens": "1,3,9"
         },
         {
-         "name": "MENU 1. 150g Kuracie na smotane, noky (1,3,7)",
+         "name": "MENU 1. 150g Kuracie na smotane, noky",
          "price": "6,50 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7"
         },
         {
-         "name": "MENU 2. 150g Bravčové soté so zeleninkou, dusená ryža, hranolky (1,3,7)",
+         "name": "MENU 2. 150g Bravčové soté so zeleninkou, dusená ryža, hranolky",
          "price": "6,50 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7"
         },
         {
-         "name": "MENU 3. 250g Koložvárska kapusta, kyslá smotana, chlieb (1,3,7)",
+         "name": "MENU 3. 250g Koložvárska kapusta, kyslá smotana, chlieb",
          "price": "6,50 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7"
         },
         {
-         "name": "MENU 4. 150g Kurací steak na grilovanej zelenine, pečené zemiačky (7)",
+         "name": "MENU 4. 150g Kurací steak na grilovanej zelenine, pečené zemiačky",
          "price": "7,90 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "7"
         },
         {
-         "name": "(1,3,7)",
+         "name": "MENU 6. 150g Vyprážaný kurací rezeň, zemiaková kaša, domáca cvikla",
          "price": "9,90 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7"
         },
         {
-         "name": "MENU 6. 150g Vyprážaný kurací rezeň, zemiaková kaša, domáca cvikla (1,3,7)",
+         "name": "MENU 7. 150g Čiernohorský kurací rezeň, opekané zemiaky, šalát",
+         "price": "10,70 €",
+         "desc": "",
+         "meta": "",
+         "allergens": "1,3,7"
+        },
+        {
+         "name": "MENU 8. 150g Plnená paprika v paradajkovej omáčke, zemiaková kaša",
          "price": "9,90 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7"
         },
         {
-         "name": "MENU 7. 150g Čiernohorský kurací rezeň, opekané zemiaky, šalát (1,3,7)",
+         "name": "MENU 9. 250g Bravčová panenka sou-vide, podávaná na varených zemiakoch s maslom, slaninkou, fazuľovými lúskami a cesnakom, prírodná omáčka",
          "price": "10,70 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "7"
         },
         {
-         "name": "MENU 8. 150g Plnená paprika v paradajkovej omáčke, zemiaková kaša (1,3,7)",
-         "price": "9,90 €",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "MENU 9. 250g Bravčová panenka sou-vide, podávaná na varených zemiakoch s maslom, slaninkou, fazuľovými lúskami a cesnakom, prírodná omáčka (7)",
+         "name": "MENU 10. 150g Hovädzí maďarský guláš, domáca parená knedľa",
          "price": "10,70 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7"
         },
         {
-         "name": "MENU 10. 150g Hovädzí maďarský guláš, domáca parená knedľa (1,3,7)",
-         "price": "10,70 €",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "(1,3,7,10)",
+         "name": "MENU 12. 150g Sviečková na smotane, domáca parená knedľa",
          "price": "11,70 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7,9"
         },
         {
-         "name": "MENU 12. 150g Sviečková na smotane, domáca parená knedľa (1,3,7,9)",
-         "price": "11,70 €",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "MENU 13. 100g Vyprážaný syr, hranolky, tatárska omáčka (1,3,7,10)",
+         "name": "MENU 13. 100g Vyprážaný syr, hranolky, tatárska omáčka",
          "price": "9,90 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7,10"
         },
         {
-         "name": "MENU 14. 150g Knedlo, vepřo, zelo (1,3,7,12)",
+         "name": "MENU 14. 150g Knedlo, vepřo, zelo",
          "price": "9,90 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7,12"
         },
         {
-         "name": "MENU 15. 250g Vyprážaný karfiol, varené zemiačky, tatárska omáčka (1,3,7,10)",
+         "name": "MENU 15. 250g Vyprážaný karfiol, varené zemiačky, tatárska omáčka",
          "price": "5,00 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7,10"
         },
         {
-         "name": "MENU 16. 250g Strapačky s kyslou kapustou a slaninkou (1,3,7)",
+         "name": "MENU 16. 250g Strapačky s kyslou kapustou a slaninkou",
          "price": "5,00 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7"
         },
         {
-         "name": "MENU 17. 250g Bryndzové halušky s kyslou smotanou a slaninkou (1,3,7)",
+         "name": "MENU 17. 250g Bryndzové halušky s kyslou smotanou a slaninkou",
          "price": "9,90 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7"
         },
         {
-         "name": "MENU 18. 250g Žemľovka s tvarohom a jablkami (1,3,7)",
+         "name": "MENU 18. 250g Žemľovka s tvarohom a jablkami",
          "price": "5,50 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7"
         }
        ]
       }
@@ -5642,112 +5607,116 @@
        "title": "Hlavné jedlá",
        "dishes": [
         {
-         "name": "Boršč (1,7), 0,40l Držková (1,7,9) alebo 0,40l Kapustnica (1,12)",
+         "name": "Boršč (1,7), 0,40l Držková (1,7,9) alebo 0,40l Kapustnica",
          "price": "4,90 €",
          "desc": "",
-         "meta": "0,40l"
+         "meta": "0,40l",
+         "allergens": "1,12"
         },
         {
-         "name": "Vývar s mäsom a rezancami (1,3,9)",
+         "name": "Vývar s mäsom a rezancami",
          "price": "2,90 €",
          "desc": "",
-         "meta": "0,33l"
+         "meta": "0,33l",
+         "allergens": "1,3,9"
         },
         {
-         "name": "MENU 3. 250g Koložvárska kapusta, kyslá smotana, chlieb (1,3,7)",
+         "name": "MENU 3. 250g Koložvárska kapusta, kyslá smotana, chlieb",
          "price": "6,50 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7"
         },
         {
-         "name": "MENU 4. 150g Kurací steak na grilovanej zelenine, pečené zemiačky (7)",
+         "name": "MENU 4. 150g Kurací steak na grilovanej zelenine, pečené zemiačky",
          "price": "7,90 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "7"
         },
         {
-         "name": "(1,3,7)",
+         "name": "MENU 6. 150g Vyprážaný kurací rezeň, zemiaková kaša, domáca cvikla",
          "price": "9,90 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7"
         },
         {
-         "name": "MENU 6. 150g Vyprážaný kurací rezeň, zemiaková kaša, domáca cvikla (1,3,7)",
+         "name": "MENU 7. 150g Čiernohorský kurací rezeň, opekané zemiaky, šalát",
+         "price": "10,70 €",
+         "desc": "",
+         "meta": "",
+         "allergens": "1,3,7"
+        },
+        {
+         "name": "MENU 8. 150g Plnená paprika v paradajkovej omáčke, zemiaková kaša",
          "price": "9,90 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7"
         },
         {
-         "name": "MENU 7. 150g Čiernohorský kurací rezeň, opekané zemiaky, šalát (1,3,7)",
+         "name": "MENU 9. 250g Bravčová panenka sou-vide, podávaná na varených zemiakoch s maslom, slaninkou, fazuľovými lúskami a cesnakom, prírodná omáčka",
          "price": "10,70 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "7"
         },
         {
-         "name": "MENU 8. 150g Plnená paprika v paradajkovej omáčke, zemiaková kaša (1,3,7)",
-         "price": "9,90 €",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "MENU 9. 250g Bravčová panenka sou-vide, podávaná na varených zemiakoch s maslom, slaninkou, fazuľovými lúskami a cesnakom, prírodná omáčka (7)",
+         "name": "MENU 10. 150g Hovädzí maďarský guláš, domáca parená knedľa",
          "price": "10,70 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7"
         },
         {
-         "name": "MENU 10. 150g Hovädzí maďarský guláš, domáca parená knedľa (1,3,7)",
-         "price": "10,70 €",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "(1,3,7,10)",
+         "name": "MENU 12. 150g Sviečková na smotane, domáca parená knedľa",
          "price": "11,70 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7,9"
         },
         {
-         "name": "MENU 12. 150g Sviečková na smotane, domáca parená knedľa (1,3,7,9)",
-         "price": "11,70 €",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "MENU 13. 100g Vyprážaný syr, hranolky, tatárska omáčka (1,3,7,10)",
+         "name": "MENU 13. 100g Vyprážaný syr, hranolky, tatárska omáčka",
          "price": "9,90 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7,10"
         },
         {
-         "name": "MENU 14. 150g Knedlo, vepřo, zelo (1,3,7,12)",
+         "name": "MENU 14. 150g Knedlo, vepřo, zelo",
          "price": "9,90 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7,12"
         },
         {
-         "name": "MENU 15. 250g Vyprážaný karfiol, varené zemiačky, tatárska omáčka (1,3,7,10)",
+         "name": "MENU 15. 250g Vyprážaný karfiol, varené zemiačky, tatárska omáčka",
          "price": "5,00 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7,10"
         },
         {
-         "name": "MENU 16. 250g Strapačky s kyslou kapustou a slaninkou (1,3,7)",
+         "name": "MENU 16. 250g Strapačky s kyslou kapustou a slaninkou",
          "price": "5,00 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7"
         },
         {
-         "name": "MENU 17. 250g Bryndzové halušky s kyslou smotanou a slaninkou (1,3,7)",
+         "name": "MENU 17. 250g Bryndzové halušky s kyslou smotanou a slaninkou",
          "price": "9,90 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7"
         },
         {
-         "name": "MENU 18. 250g Žemľovka s tvarohom a jablkami (1,3,7)",
+         "name": "MENU 18. 250g Žemľovka s tvarohom a jablkami",
          "price": "5,50 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7"
         }
        ]
       }
@@ -5762,12 +5731,6 @@
        "dishes": [
         {
          "name": "ZATVORENÉ",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "Prajeme Vám Šťastný Nový rok 2027 v mene celého našeho kolektívu Reštaurácie u Katky",
          "price": "",
          "desc": "",
          "meta": ""
@@ -5819,112 +5782,116 @@
        "title": "Hlavné jedlá",
        "dishes": [
         {
-         "name": "Boršč (1,7), 0,40l Držková (1,7,9) alebo 0,40l Kapustnica (1,12)",
+         "name": "Boršč (1,7), 0,40l Držková (1,7,9) alebo 0,40l Kapustnica",
          "price": "4,90 €",
          "desc": "",
-         "meta": "0,40l"
+         "meta": "0,40l",
+         "allergens": "1,12"
         },
         {
-         "name": "Vývar s mäsom a rezancami (1,3,9)",
+         "name": "Vývar s mäsom a rezancami",
          "price": "2,90 €",
          "desc": "",
-         "meta": "0,33l"
+         "meta": "0,33l",
+         "allergens": "1,3,9"
         },
         {
-         "name": "MENU 3. 250g Koložvárska kapusta, kyslá smotana, chlieb (1,3,7)",
+         "name": "MENU 3. 250g Koložvárska kapusta, kyslá smotana, chlieb",
          "price": "6,50 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7"
         },
         {
-         "name": "MENU 4. 150g Kurací steak na grilovanej zelenine, pečené zemiačky (7)",
+         "name": "MENU 4. 150g Kurací steak na grilovanej zelenine, pečené zemiačky",
          "price": "7,90 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "7"
         },
         {
-         "name": "(1,3,7)",
+         "name": "MENU 6. 150g Vyprážaný kurací rezeň, zemiaková kaša, domáca cvikla",
          "price": "9,90 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7"
         },
         {
-         "name": "MENU 6. 150g Vyprážaný kurací rezeň, zemiaková kaša, domáca cvikla (1,3,7)",
+         "name": "MENU 7. 150g Čiernohorský kurací rezeň, opekané zemiaky, šalát",
+         "price": "10,70 €",
+         "desc": "",
+         "meta": "",
+         "allergens": "1,3,7"
+        },
+        {
+         "name": "MENU 8. 150g Plnená paprika v paradajkovej omáčke, zemiaková kaša",
          "price": "9,90 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7"
         },
         {
-         "name": "MENU 7. 150g Čiernohorský kurací rezeň, opekané zemiaky, šalát (1,3,7)",
+         "name": "MENU 9. 250g Bravčová panenka sou-vide, podávaná na varených zemiakoch s maslom, slaninkou, fazuľovými lúskami a cesnakom, prírodná omáčka",
          "price": "10,70 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "7"
         },
         {
-         "name": "MENU 8. 150g Plnená paprika v paradajkovej omáčke, zemiaková kaša (1,3,7)",
-         "price": "9,90 €",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "MENU 9. 250g Bravčová panenka sou-vide, podávaná na varených zemiakoch s maslom, slaninkou, fazuľovými lúskami a cesnakom, prírodná omáčka (7)",
+         "name": "MENU 10. 150g Hovädzí maďarský guláš, domáca parená knedľa",
          "price": "10,70 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7"
         },
         {
-         "name": "MENU 10. 150g Hovädzí maďarský guláš, domáca parená knedľa (1,3,7)",
-         "price": "10,70 €",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "(1,3,7,10)",
+         "name": "MENU 12. 150g Sviečková na smotane, domáca parená knedľa",
          "price": "11,70 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7,9"
         },
         {
-         "name": "MENU 12. 150g Sviečková na smotane, domáca parená knedľa (1,3,7,9)",
-         "price": "11,70 €",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "MENU 13. 100g Vyprážaný syr, hranolky, tatárska omáčka (1,3,7,10)",
+         "name": "MENU 13. 100g Vyprážaný syr, hranolky, tatárska omáčka",
          "price": "9,90 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7,10"
         },
         {
-         "name": "MENU 14. 150g Knedlo, vepřo, zelo (1,3,7,12)",
+         "name": "MENU 14. 150g Knedlo, vepřo, zelo",
          "price": "9,90 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7,12"
         },
         {
-         "name": "MENU 15. 250g Vyprážaný karfiol, varené zemiačky, tatárska omáčka (1,3,7,10)",
+         "name": "MENU 15. 250g Vyprážaný karfiol, varené zemiačky, tatárska omáčka",
          "price": "5,00 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7,10"
         },
         {
-         "name": "MENU 16. 250g Strapačky s kyslou kapustou a slaninkou (1,3,7)",
+         "name": "MENU 16. 250g Strapačky s kyslou kapustou a slaninkou",
          "price": "5,00 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7"
         },
         {
-         "name": "MENU 17. 250g Bryndzové halušky s kyslou smotanou a slaninkou (1,3,7)",
+         "name": "MENU 17. 250g Bryndzové halušky s kyslou smotanou a slaninkou",
          "price": "9,90 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7"
         },
         {
-         "name": "MENU 18. 250g Žemľovka s tvarohom a jablkami (1,3,7)",
+         "name": "MENU 18. 250g Žemľovka s tvarohom a jablkami",
          "price": "5,50 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7"
         }
        ]
       }
@@ -5973,112 +5940,116 @@
        "title": "Hlavné jedlá",
        "dishes": [
         {
-         "name": "Boršč (1,7), 0,40l Držková (1,7,9) alebo 0,40l Kapustnica (1,12)",
+         "name": "Boršč (1,7), 0,40l Držková (1,7,9) alebo 0,40l Kapustnica",
          "price": "4,90 €",
          "desc": "",
-         "meta": "0,40l"
+         "meta": "0,40l",
+         "allergens": "1,12"
         },
         {
-         "name": "Vývar s mäsom a rezancami (1,3,9)",
+         "name": "Vývar s mäsom a rezancami",
          "price": "2,90 €",
          "desc": "",
-         "meta": "0,33l"
+         "meta": "0,33l",
+         "allergens": "1,3,9"
         },
         {
-         "name": "MENU 3. 250g Koložvárska kapusta, kyslá smotana, chlieb (1,3,7)",
+         "name": "MENU 3. 250g Koložvárska kapusta, kyslá smotana, chlieb",
          "price": "6,50 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7"
         },
         {
-         "name": "MENU 4. 150g Kurací steak na grilovanej zelenine, pečené zemiačky (7)",
+         "name": "MENU 4. 150g Kurací steak na grilovanej zelenine, pečené zemiačky",
          "price": "7,90 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "7"
         },
         {
-         "name": "(1,3,7)",
+         "name": "MENU 6. 150g Vyprážaný kurací rezeň, zemiaková kaša, domáca cvikla",
          "price": "9,90 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7"
         },
         {
-         "name": "MENU 6. 150g Vyprážaný kurací rezeň, zemiaková kaša, domáca cvikla (1,3,7)",
+         "name": "MENU 7. 150g Čiernohorský kurací rezeň, opekané zemiaky, šalát",
+         "price": "10,70 €",
+         "desc": "",
+         "meta": "",
+         "allergens": "1,3,7"
+        },
+        {
+         "name": "MENU 8. 150g Plnená paprika v paradajkovej omáčke, zemiaková kaša",
          "price": "9,90 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7"
         },
         {
-         "name": "MENU 7. 150g Čiernohorský kurací rezeň, opekané zemiaky, šalát (1,3,7)",
+         "name": "MENU 9. 250g Bravčová panenka sou-vide, podávaná na varených zemiakoch s maslom, slaninkou, fazuľovými lúskami a cesnakom, prírodná omáčka",
          "price": "10,70 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "7"
         },
         {
-         "name": "MENU 8. 150g Plnená paprika v paradajkovej omáčke, zemiaková kaša (1,3,7)",
-         "price": "9,90 €",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "MENU 9. 250g Bravčová panenka sou-vide, podávaná na varených zemiakoch s maslom, slaninkou, fazuľovými lúskami a cesnakom, prírodná omáčka (7)",
+         "name": "MENU 10. 150g Hovädzí maďarský guláš, domáca parená knedľa",
          "price": "10,70 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7"
         },
         {
-         "name": "MENU 10. 150g Hovädzí maďarský guláš, domáca parená knedľa (1,3,7)",
-         "price": "10,70 €",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "(1,3,7,10)",
+         "name": "MENU 12. 150g Sviečková na smotane, domáca parená knedľa",
          "price": "11,70 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7,9"
         },
         {
-         "name": "MENU 12. 150g Sviečková na smotane, domáca parená knedľa (1,3,7,9)",
-         "price": "11,70 €",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "MENU 13. 100g Vyprážaný syr, hranolky, tatárska omáčka (1,3,7,10)",
+         "name": "MENU 13. 100g Vyprážaný syr, hranolky, tatárska omáčka",
          "price": "9,90 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7,10"
         },
         {
-         "name": "MENU 14. 150g Knedlo, vepřo, zelo (1,3,7,12)",
+         "name": "MENU 14. 150g Knedlo, vepřo, zelo",
          "price": "9,90 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7,12"
         },
         {
-         "name": "MENU 15. 250g Vyprážaný karfiol, varené zemiačky, tatárska omáčka (1,3,7,10)",
+         "name": "MENU 15. 250g Vyprážaný karfiol, varené zemiačky, tatárska omáčka",
          "price": "5,00 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7,10"
         },
         {
-         "name": "MENU 16. 250g Strapačky s kyslou kapustou a slaninkou (1,3,7)",
+         "name": "MENU 16. 250g Strapačky s kyslou kapustou a slaninkou",
          "price": "5,00 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7"
         },
         {
-         "name": "MENU 17. 250g Bryndzové halušky s kyslou smotanou a slaninkou (1,3,7)",
+         "name": "MENU 17. 250g Bryndzové halušky s kyslou smotanou a slaninkou",
          "price": "9,90 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7"
         },
         {
-         "name": "MENU 18. 250g Žemľovka s tvarohom a jablkami (1,3,7)",
+         "name": "MENU 18. 250g Žemľovka s tvarohom a jablkami",
          "price": "5,50 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7"
         }
        ]
       }
@@ -6128,7 +6099,7 @@
          "meta": "2. 120g"
         },
         {
-         "name": "Ovocné pirohy, posýpka, maslo, cukor ,",
+         "name": "Ovocné pirohy, posýpka, maslo, cukor",
          "price": "",
          "desc": "",
          "meta": "3. 350g"
@@ -6352,58 +6323,10 @@
          "meta": "A:"
         },
         {
-         "name": "120g",
-         "price": "",
-         "desc": "",
-         "meta": "1."
-        },
-        {
-         "name": "120g",
-         "price": "",
-         "desc": "",
-         "meta": "2."
-        },
-        {
          "name": "N O V Ý R O K",
          "price": "",
          "desc": "",
          "meta": "3. 350g"
-        },
-        {
-         "name": "120g",
-         "price": "",
-         "desc": "",
-         "meta": "4."
-        },
-        {
-         "name": "280g",
-         "price": "",
-         "desc": "",
-         "meta": "5."
-        },
-        {
-         "name": "350g",
-         "price": "",
-         "desc": "",
-         "meta": "6."
-        },
-        {
-         "name": "500g",
-         "price": "",
-         "desc": "",
-         "meta": "7."
-        },
-        {
-         "name": "120g",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "Podľa potr. kódexu je povinnosť uvádzať alergény: 1 - obilniny, 2 - lepok, 3 - vajcia, 4 - ryby, 5 - arašidy, 6 - sója, 7 - mlieko, 8 - orechy, 9 - zeler, 10 - horčica",
-         "price": "",
-         "desc": "",
-         "meta": ""
         }
        ]
       }

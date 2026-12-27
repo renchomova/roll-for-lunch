@@ -7,6 +7,7 @@
   <meta name="theme-color" content="#f2f4f0">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
+  <link rel="canonical" href="https://renchomova.github.io/obedy-kosice/">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Roll4Lunch">
   <meta name="application-name" content="Roll4Lunch">
@@ -42,7 +43,7 @@
         <button type="button" class="icon-btn" id="shareBtn" title="Zdieľať / QR kód" aria-label="Zdieľať">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"></path></svg>
         </button>
-        <button type="button" class="icon-btn" id="themeBtn" title="Prepnúť svetlú / tmavú tému" aria-label="Prepnúť tému">☀</button>
+        <button type="button" class="icon-btn" id="themeBtn" title="Prepnúť svetlú / tmavú tému" aria-label="Prepnúť tému"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"></path></svg></button>
       </div>
     </div>
   </header>
@@ -73,7 +74,7 @@
         </div>
       </div>
 
-      <div class="daybar" id="daybar" role="tablist" aria-label="Deň"></div>
+      <div class="daybar" id="daybar" role="group" aria-label="Deň"></div>
     </div>
   </section>
 
@@ -98,13 +99,14 @@
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
           <input id="locInput" type="text" placeholder="Poloha – adresa alebo GPS" autocomplete="off" aria-label="Poloha – adresa alebo GPS" aria-autocomplete="list" aria-controls="locList">
           <button type="button" class="loc-x loc-geo" id="locGeo" title="Použiť moju polohu" aria-label="Použiť moju polohu"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"></circle></svg></button>
-          <button type="button" class="loc-x" id="locClear" hidden title="Zrušiť polohu" aria-label="Zrušiť polohu">✕</button>
+          <button type="button" class="loc-x" id="locClear" hidden title="Zrušiť polohu" aria-label="Zrušiť polohu"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
         </label>
         <div class="loc-list" id="locList" role="listbox" hidden></div>
       </div>
     </div>
     <div class="wrap quickfilters" id="quickFilters">
       <div class="chips" id="dietChips" role="group" aria-label="Typ jedla">
+        <button type="button" data-open="1">Otvorené teraz</button>
         <button type="button" data-veg="1">Vegetariánske</button>
         <button type="button" data-salad="1">Šalátové menu</button>
         <button type="button" data-sun="1">Otvorené v nedeľu</button>
@@ -117,12 +119,13 @@
         <option value="7">bez mlieka (7)</option>
         <option value="8">bez orechov (8)</option>
       </select>
-      <button type="button" class="qf-clear" id="filtersClear" hidden>Zrušiť filtre ✕</button>
+      <button type="button" class="qf-clear" id="filtersClear" hidden>Zrušiť filtre <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="vertical-align:-1px"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
     </div>
   </div>
 
   <main class="wrap">
-    <section class="grid" id="list" aria-live="polite"></section>
+    <p class="sr-only" id="liveStatus" role="status" aria-live="polite" aria-atomic="true"></p>
+    <section class="grid" id="list"></section>
     <p class="empty" id="empty" hidden>Na tento deň zatiaľ nemáme žiadne menu. Skús iný deň alebo prepni na „Všetky“.</p>
   </main>
 
@@ -176,7 +179,6 @@
   </button>
 
 
-  <script src="qrcode.min.js"></script>
   <script>
     (function () {
       var m = (new URLSearchParams(location.search).get('mesto') || '').toLowerCase();

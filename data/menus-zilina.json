@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T22:12:14",
+ "generated_at": "2026-12-27T23:41:13",
  "city": "zilina",
  "city_name": "Žilina",
  "center": {
@@ -468,7 +468,8 @@
    "city": "zilina",
    "lat": 49.2228378,
    "lon": 18.7406216,
-   "dist_km": 0.1
+   "dist_km": 0.1,
+   "hours": "Po–Pi 11:00–14:00"
   },
   {
    "id": "mo:cierny-kohut",
@@ -600,7 +601,10 @@
    "weekly": false,
    "phone": "+421 910 621 215",
    "website": "https://www.ciernykohut.sk/",
-   "city": "zilina"
+   "city": "zilina",
+   "lat": 49.2099959,
+   "lon": 18.7351271,
+   "dist_km": 1.5
   },
   {
    "id": "mo:restaurant-skala",
@@ -663,7 +667,8 @@
    "city": "zilina",
    "lat": 49.2028984,
    "lon": 18.7428687,
-   "dist_km": 2.27
+   "dist_km": 2.27,
+   "hours": "Po–Pi 10:00–21:30; So 12:00–21:30; PH zatvorené"
   },
   {
    "id": "mo:central-park-zilina",
@@ -756,10 +761,11 @@
          "meta": ""
         },
         {
-         "name": "Slepačí vývar s mäsom, zeleninou a rezancami 0,25 (1,3,9)",
+         "name": "Slepačí vývar s mäsom, zeleninou a rezancami 0,25",
          "price": "",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,9"
         },
         {
          "name": "Hlavné jedlá:",
@@ -768,22 +774,25 @@
          "meta": ""
         },
         {
-         "name": "Hovädzí plátok so šunkou a vajíčkom, ryža 12,00 € 150/400 (3,10)",
+         "name": "Hovädzí plátok so šunkou a vajíčkom, ryža 12,00 € 150/400",
          "price": "",
          "desc": "",
-         "meta": "1."
+         "meta": "1.",
+         "allergens": "3,10"
         },
         {
-         "name": "Kurací gyros, hranolky a tzatziky dressing 11,50 € 150/400 (3,7)",
+         "name": "Kurací gyros, hranolky a tzatziky dressing 11,50 € 150/400",
          "price": "",
          "desc": "",
-         "meta": "2."
+         "meta": "2.",
+         "allergens": "3,7"
         },
         {
-         "name": "Listový šalát s kuracím mäsom, cherry paradajkami, mozzarellou, bruschetta 10,50 € 350 (1,7)",
+         "name": "Listový šalát s kuracím mäsom, cherry paradajkami, mozzarellou, bruschetta 10,50 € 350",
          "price": "",
          "desc": "",
-         "meta": "3."
+         "meta": "3.",
+         "allergens": "1,7"
         },
         {
          "name": "Dezert: podľa dennej ponuky",
@@ -809,10 +818,11 @@
          "meta": ""
         },
         {
-         "name": "Slepačí vývar s mäsom, zeleninou a rezancami 0,25 (1,3,9)",
+         "name": "Slepačí vývar s mäsom, zeleninou a rezancami 0,25",
          "price": "",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,9"
         },
         {
          "name": "Hlavné jedlá:",
@@ -821,10 +831,11 @@
          "meta": ""
         },
         {
-         "name": "Hovädzie medajlónky, dijon omáčka, pečené zemiaky 11,50 € 150/400 (7,10)",
+         "name": "Hovädzie medajlónky, dijon omáčka, pečené zemiaky 11,50 € 150/400",
          "price": "",
          "desc": "",
-         "meta": "1."
+         "meta": "1.",
+         "allergens": "7,10"
         },
         {
          "name": "Bravčové soté z panenky s wok zeleninou, ryža 12,00 € 130/400",
@@ -833,10 +844,11 @@
          "meta": "2."
         },
         {
-         "name": "Pestrý zeleninový šalát s grilovaným syrom halloumi, bylinkový dip 11,00 € 350 (1,7)",
+         "name": "Pestrý zeleninový šalát s grilovaným syrom halloumi, bylinkový dip 11,00 € 350",
          "price": "",
          "desc": "",
-         "meta": "3."
+         "meta": "3.",
+         "allergens": "1,7"
         },
         {
          "name": "Dezert: podľa dennej ponuky",
@@ -862,10 +874,11 @@
          "meta": ""
         },
         {
-         "name": "Slepačí vývar s mäsom, zeleninou a rezancami 0,25 (1,3,9)",
+         "name": "Slepačí vývar s mäsom, zeleninou a rezancami 0,25",
          "price": "",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,9"
         },
         {
          "name": "Hlavné jedlá:",
@@ -874,10 +887,11 @@
          "meta": ""
         },
         {
-         "name": "Hovädzí Stroganov podávaný s ryžou 11,50 € 150/400 (7)",
+         "name": "Hovädzí Stroganov podávaný s ryžou 11,50 € 150/400",
          "price": "",
          "desc": "",
-         "meta": "1."
+         "meta": "1.",
+         "allergens": "7"
         },
         {
          "name": "Kuracie prsia, fazuľka, slanina, americké zemiaky 11,50 € 150/400",
@@ -886,10 +900,11 @@
          "meta": "2."
         },
         {
-         "name": "Zeleninový šalát s vyprážanými šampiňónmi, jogurtový dip 10,50 € 350 (1,3,7)",
+         "name": "Zeleninový šalát s vyprážanými šampiňónmi, jogurtový dip 10,50 € 350",
          "price": "",
          "desc": "",
-         "meta": "3."
+         "meta": "3.",
+         "allergens": "1,3,7"
         },
         {
          "name": "Dezert: podľa dennej ponuky",
@@ -915,10 +930,11 @@
          "meta": ""
         },
         {
-         "name": "Slepačí vývar s mäsom, zeleninou a rezancami 0,25 (1,3,9)",
+         "name": "Slepačí vývar s mäsom, zeleninou a rezancami 0,25",
          "price": "",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,9"
         },
         {
          "name": "Hlavné jedlá:",
@@ -927,10 +943,11 @@
          "meta": ""
         },
         {
-         "name": "Hovädzie pečené v celku, čierna šošovica, pečené zemiaky 12,00 € 150/400 (7)",
+         "name": "Hovädzie pečené v celku, čierna šošovica, pečené zemiaky 12,00 € 150/400",
          "price": "",
          "desc": "",
-         "meta": "1."
+         "meta": "1.",
+         "allergens": "7"
         },
         {
          "name": "Morčacie prsia s cisárskou zeleninou, ryža 11,50 € 150/400",
@@ -939,10 +956,11 @@
          "meta": "2."
         },
         {
-         "name": "Šalát pasta s kukuricou a kuracím mäsom 11,00 € 350 (1,3,7)",
+         "name": "Šalát pasta s kukuricou a kuracím mäsom 11,00 € 350",
          "price": "",
          "desc": "",
-         "meta": "3."
+         "meta": "3.",
+         "allergens": "1,3,7"
         },
         {
          "name": "Dezert: podľa dennej ponuky",
@@ -981,7 +999,8 @@
    "email": "recepcia@central-park.sk",
    "lat": 49.227016,
    "lon": 18.742252,
-   "dist_km": 0.47
+   "dist_km": 0.47,
+   "hours": "Po–Pi 06:30–21:00; So,Ne,PH 07:30–21:00"
   },
   {
    "id": "mo:plznicka",
@@ -1152,7 +1171,8 @@
    "city": "zilina",
    "lat": 49.2234763,
    "lon": 18.7403835,
-   "dist_km": 0.08
+   "dist_km": 0.08,
+   "hours": "Po–Št 11:00–23:00, Pi 11:00–01:00, So 11:30–24:00, Ne 11:30–22:00"
   },
   {
    "id": "mo:radnicna-zilina",
@@ -1263,7 +1283,8 @@
    "city": "zilina",
    "lat": 49.2238125,
    "lon": 18.7390725,
-   "dist_km": 0.07
+   "dist_km": 0.07,
+   "hours": "Po–Št 10:00–22:00, Pi 10:00–24:00, So 11:00–24:00, Ne 11:00–22:00"
   },
   {
    "id": "mo:blackdog-zilina",
@@ -1387,12 +1408,6 @@
          "meta": "(1, 3, 9, 10)"
         },
         {
-         "name": "“Toscana lasagne” z bravčového mäsa s paradajkami, duseným baby špenátom na cesnaku, so syrom mozzarella a zapečené bešamelom so žltými paradajkami, čiernymi olivami a rozmarínom",
-         "price": "7,00€",
-         "desc": "",
-         "meta": "(1, 3, 7)"
-        },
-        {
          "name": "Pečené kuracie stehno s pečienkovo- žemľovou plnkou s bylinkami, ryža, nakladané ovocie",
          "price": "7,50€",
          "desc": "",
@@ -1403,12 +1418,6 @@
          "price": "7,50€",
          "desc": "",
          "meta": "(7)"
-        },
-        {
-         "name": "“Pivársky Burger” grilované hovädzie mäso chuck roll, so syrom cheddar s dochrumkava pečenou slaninkou, rukolou, pečenou cibuľou, BBQ omáčkou, hranolky, slaninkový dressing",
-         "price": "8,50€",
-         "desc": "",
-         "meta": "(1, 3, 7, 10)"
         },
         {
          "name": "Jablkový koláč s karamelom a šľahačkou, karamelový toping",
@@ -1434,7 +1443,8 @@
    "city": "zilina",
    "lat": 49.2239496,
    "lon": 18.7390619,
-   "dist_km": 0.09
+   "dist_km": 0.09,
+   "hours": "Po–Št 11:00–23:00, Pi 11:00–01:00, So 11:00–24:00, Ne 11:00–22:00"
   },
   {
    "id": "mo:habibi-zilina",
@@ -1533,7 +1543,8 @@
    "city": "zilina",
    "lat": 49.2249289,
    "lon": 18.7402514,
-   "dist_km": 0.2
+   "dist_km": 0.2,
+   "hours": "Ne–Št 09:00–21:00; Pi 09:00–01:00"
   },
   {
    "id": "mo:focus-zilina",
@@ -1656,7 +1667,8 @@
    "city": "zilina",
    "lat": 49.2226286,
    "lon": 18.7410397,
-   "dist_km": 0.13
+   "dist_km": 0.13,
+   "hours": "Po–St 11:00–15:00; Št–So 11:00–21:00; Ne, PH zatvorené"
   },
   {
    "id": "mo:slovtrend",
@@ -1825,13 +1837,14 @@
          "meta": ""
         },
         {
-         "name": "120g/250g krajina pôvodu: Slovensko",
+         "name": "/250g krajina pôvodu: Slovensko",
          "price": "",
          "desc": "",
-         "meta": "A: 1,3,7,8,12"
+         "meta": "A: 1,3,7,8,12",
+         "weight": "120 g"
         },
         {
-         "name": "FARFALLE ALFREDO S FILETOVANOU BRAVČOVOU PANENKOU,",
+         "name": "FARFALLE ALFREDO S FILETOVANOU BRAVČOVOU PANENKOU",
          "price": "",
          "desc": "",
          "meta": ""
@@ -1843,10 +1856,11 @@
          "meta": ""
         },
         {
-         "name": "160g/180g krajina pôvodu: Slovensko",
+         "name": "/180g krajina pôvodu: Slovensko",
          "price": "",
          "desc": "",
-         "meta": "A: 7,9,10,12"
+         "meta": "A: 7,9,10,12",
+         "weight": "160 g"
         },
         {
          "name": "KURACIE PLÁTKY ZAPEKANÉ S BROSKYŇOU",
@@ -1867,13 +1881,14 @@
          "meta": ""
         },
         {
-         "name": "160g/200g krajina pôvodu: Slovensko",
+         "name": "/200g krajina pôvodu: Slovensko",
          "price": "",
          "desc": "",
-         "meta": "A: 7,10,12"
+         "meta": "A: 7,10,12",
+         "weight": "160 g"
         },
         {
-         "name": "BRAVČOVÁ KRKOVIČKA NA HUBOVOM RAGÚ,",
+         "name": "BRAVČOVÁ KRKOVIČKA NA HUBOVOM RAGÚ",
          "price": "",
          "desc": "",
          "meta": ""
@@ -1960,16 +1975,18 @@
        "title": "Polievky",
        "dishes": [
         {
-         "name": "Polievka: Paradajková polievka so syrom (0,25 l) (7)",
+         "name": "Polievka: Paradajková polievka so syrom (0,25 l)",
          "price": "",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "7"
         },
         {
-         "name": "Polievka: Slepačí vývar s domácimi rezancami, mäsom a zeleninou (0,25 l) (1,3,9)",
+         "name": "Polievka: Slepačí vývar s domácimi rezancami, mäsom a zeleninou (0,25 l)",
          "price": "",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,9"
         },
         {
          "name": "Dezert: Malý koláčik podľa ponuky",
@@ -1983,16 +2000,18 @@
        "title": "Hlavné jedlá",
        "dishes": [
         {
-         "name": "M1: Grilovaná bravčová panenka v slaninke s hubovou omáčkou a zemiakovými röstami (300 g) (1,3,7)",
+         "name": "M1: Grilovaná bravčová panenka v slaninke s hubovou omáčkou a zemiakovými röstami (300 g)",
          "price": "9,90 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7"
         },
         {
-         "name": "M2: Vyprážané vykostené kuracie stehno so zemiakovou kašou a slivkovým kompótom (300 g) (1,3,7)",
+         "name": "M2: Vyprážané vykostené kuracie stehno so zemiakovou kašou a slivkovým kompótom (300 g)",
          "price": "9,90 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7"
         }
        ]
       }
@@ -2006,16 +2025,18 @@
        "title": "Polievky",
        "dishes": [
         {
-         "name": "Polievka: Bryndzový Demikát so slaninkou (0,25 l) (7)",
+         "name": "Polievka: Bryndzový Demikát so slaninkou (0,25 l)",
          "price": "",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "7"
         },
         {
-         "name": "Polievka: Slepačí vývar s domácimi rezancami, mäsom a zeleninou (0,25 l) (1,3,9)",
+         "name": "Polievka: Slepačí vývar s domácimi rezancami, mäsom a zeleninou (0,25 l)",
          "price": "",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,9"
         },
         {
          "name": "Dezert: Malý koláčik podľa ponuky",
@@ -2029,22 +2050,25 @@
        "title": "Hlavné jedlá",
        "dishes": [
         {
-         "name": "M1: Grilovaná bravčová panenka plnená sušenými slivkami s nivovou omáčkou a pučenými zemiakmi so slaninkou a pórom (300 g) (7)",
+         "name": "M1: Grilovaná bravčová panenka plnená sušenými slivkami s nivovou omáčkou a pučenými zemiakmi so slaninkou a pórom (300 g)",
          "price": "8,90 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "7"
         },
         {
-         "name": "M2: Bowl s trhanou bravčovou krkovičkou, ryžou, uhorkou, paradajkou, fazuľou, jemne pikantnou omáčkou, limetkou a sezamom (300 g) (3,7,11)",
+         "name": "M2: Bowl s trhanou bravčovou krkovičkou, ryžou, uhorkou, paradajkou, fazuľou, jemne pikantnou omáčkou, limetkou a sezamom (300 g)",
          "price": "8,40 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "3,7,11"
         },
         {
-         "name": "M3: Pizza s paradajkovým základom, mozzarellou, šunkou, chorizom, cherry paradajkami a olivami (630 g) (1,7)",
+         "name": "M3: Pizza s paradajkovým základom, mozzarellou, šunkou, chorizom, cherry paradajkami a olivami (630 g)",
          "price": "8,90 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,7"
         }
        ]
       }
@@ -2058,16 +2082,18 @@
        "title": "Polievky",
        "dishes": [
         {
-         "name": "Polievka: Krémová brokolicová polievka s nivou (0,25 l) (7)",
+         "name": "Polievka: Krémová brokolicová polievka s nivou (0,25 l)",
          "price": "",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "7"
         },
         {
-         "name": "Polievka: Slepačí vývar s domácimi rezancami, mäsom a zeleninou (0,25 l) (1,3,9)",
+         "name": "Polievka: Slepačí vývar s domácimi rezancami, mäsom a zeleninou (0,25 l)",
          "price": "",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,9"
         },
         {
          "name": "Dezert: Malý koláčik podľa ponuky",
@@ -2081,22 +2107,25 @@
        "title": "Hlavné jedlá",
        "dishes": [
         {
-         "name": "M1: Vyprážaný cesnakový kurací rezeň so zemiakovou kašou a uhorkovým šalátom (300 g) (1,3,7)",
+         "name": "M1: Vyprážaný cesnakový kurací rezeň so zemiakovou kašou a uhorkovým šalátom (300 g)",
          "price": "8,90 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7"
         },
         {
-         "name": "M2: Bowl s trhanou bravčovou krkovičkou, ryžou, uhorkou, paradajkou, fazuľou, jemne pikantnou omáčkou, limetkou a sezamom (300 g) (3,7,11)",
+         "name": "M2: Bowl s trhanou bravčovou krkovičkou, ryžou, uhorkou, paradajkou, fazuľou, jemne pikantnou omáčkou, limetkou a sezamom (300 g)",
          "price": "8,40 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "3,7,11"
         },
         {
-         "name": "M3: Pizza s paradajkovým základom, mozzarellou, šunkou, chorizom, cherry paradajkami a olivami (630 g) (1,7)",
+         "name": "M3: Pizza s paradajkovým základom, mozzarellou, šunkou, chorizom, cherry paradajkami a olivami (630 g)",
          "price": "8,90 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,7"
         }
        ]
       }
@@ -2110,16 +2139,18 @@
        "title": "Polievky",
        "dishes": [
         {
-         "name": "Polievka: Hovädzí vývar s mäsom, zeleninou a pečeňovými haluškami (0,25 l) (1,3,9)",
+         "name": "Polievka: Hovädzí vývar s mäsom, zeleninou a pečeňovými haluškami (0,25 l)",
          "price": "",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,9"
         },
         {
-         "name": "Polievka: Slepačí vývar s domácimi rezancami, mäsom a zeleninou (0,25 l) (1,3,9)",
+         "name": "Polievka: Slepačí vývar s domácimi rezancami, mäsom a zeleninou (0,25 l)",
          "price": "",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,9"
         },
         {
          "name": "Dezert: Malý koláčik podľa ponuky",
@@ -2133,22 +2164,25 @@
        "title": "Hlavné jedlá",
        "dishes": [
         {
-         "name": "M1: Pappardelle pomodoro s pancettou, riccottou a bazalkou (300 g) (1,3,7)",
+         "name": "M1: Pappardelle pomodoro s pancettou, riccottou a bazalkou (300 g)",
          "price": "8,90 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7"
         },
         {
-         "name": "M2: Bowl s trhanou bravčovou krkovičkou, ryžou, uhorkou, paradajkou, fazuľou, jemne pikantnou omáčkou, limetkou a sezamom (300 g) (3,7,11)",
+         "name": "M2: Bowl s trhanou bravčovou krkovičkou, ryžou, uhorkou, paradajkou, fazuľou, jemne pikantnou omáčkou, limetkou a sezamom (300 g)",
          "price": "8,40 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "3,7,11"
         },
         {
-         "name": "M3: Pizza s paradajkovým základom, mozzarellou, šunkou, chorizom, cherry paradajkami a olivami (630 g) (1,7)",
+         "name": "M3: Pizza s paradajkovým základom, mozzarellou, šunkou, chorizom, cherry paradajkami a olivami (630 g)",
          "price": "8,90 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,7"
         }
        ]
       }
@@ -2162,16 +2196,18 @@
        "title": "Polievky",
        "dishes": [
         {
-         "name": "Polievka: Krémová polievka z pečeného cesnaku s krutónmi (0,25 l) (1,7)",
+         "name": "Polievka: Krémová polievka z pečeného cesnaku s krutónmi (0,25 l)",
          "price": "",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,7"
         },
         {
-         "name": "Polievka: Slepačí vývar s domácimi rezancami, mäsom a zeleninou (0,25 l) (1,3,9)",
+         "name": "Polievka: Slepačí vývar s domácimi rezancami, mäsom a zeleninou (0,25 l)",
          "price": "",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,9"
         },
         {
          "name": "Dezert: Malý koláčik podľa ponuky",
@@ -2185,22 +2221,25 @@
        "title": "Hlavné jedlá",
        "dishes": [
         {
-         "name": "M1: Domáce belgické hranolky s chilli con carne, čedarom, nakladanou cibuľou a čerstvým koriandrom (300 g) (7,10)",
+         "name": "M1: Domáce belgické hranolky s chilli con carne, čedarom, nakladanou cibuľou a čerstvým koriandrom (300 g)",
          "price": "8,90 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "7,10"
         },
         {
-         "name": "M2: Bowl s trhanou bravčovou krkovičkou, ryžou, uhorkou, paradajkou, fazuľou, jemne pikantnou omáčkou, limetkou a sezamom (300 g) (3,7,11)",
+         "name": "M2: Bowl s trhanou bravčovou krkovičkou, ryžou, uhorkou, paradajkou, fazuľou, jemne pikantnou omáčkou, limetkou a sezamom (300 g)",
          "price": "8,40 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "3,7,11"
         },
         {
-         "name": "M3: Pizza s paradajkovým základom, mozzarellou, šunkou, chorizom, cherry paradajkami a olivami (630 g) (1,7)",
+         "name": "M3: Pizza s paradajkovým základom, mozzarellou, šunkou, chorizom, cherry paradajkami a olivami (630 g)",
          "price": "8,90 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,7"
         }
        ]
       }
@@ -2214,16 +2253,18 @@
        "title": "Hlavné jedlá",
        "dishes": [
         {
-         "name": "M2: Bowl s trhanou bravčovou krkovičkou, ryžou, uhorkou, paradajkou, fazuľou, jemne pikantnou omáčkou, limetkou a sezamom (300 g) (3,7,11)",
+         "name": "M2: Bowl s trhanou bravčovou krkovičkou, ryžou, uhorkou, paradajkou, fazuľou, jemne pikantnou omáčkou, limetkou a sezamom (300 g)",
          "price": "8,40 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "3,7,11"
         },
         {
-         "name": "M3: Pizza s paradajkovým základom, mozzarellou, šunkou, chorizom, cherry paradajkami a olivami (630 g) (1,7)",
+         "name": "M3: Pizza s paradajkovým základom, mozzarellou, šunkou, chorizom, cherry paradajkami a olivami (630 g)",
          "price": "8,90 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,7"
         }
        ]
       }
@@ -2237,16 +2278,18 @@
        "title": "Polievky",
        "dishes": [
         {
-         "name": "Polievka: Hubová polievka so zemiakmi na sladko-kyslo s kôprovým olejom (0,25 l) (7)",
+         "name": "Polievka: Hubová polievka so zemiakmi na sladko-kyslo s kôprovým olejom (0,25 l)",
          "price": "",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "7"
         },
         {
-         "name": "Polievka: Slepačí vývar s domácimi rezancami, mäsom a zeleninou (0,25 l) (1,3,9)",
+         "name": "Polievka: Slepačí vývar s domácimi rezancami, mäsom a zeleninou (0,25 l)",
          "price": "",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,9"
         },
         {
          "name": "Dezert: Malý koláčik podľa ponuky",
@@ -2260,16 +2303,18 @@
        "title": "Hlavné jedlá",
        "dishes": [
         {
-         "name": "M1: Hovädzia sviečková na smotane s domácou parenou knedľou a brusnicami (300 g) (1,3,7,9,10)",
+         "name": "M1: Hovädzia sviečková na smotane s domácou parenou knedľou a brusnicami (300 g)",
          "price": "9,90 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7,9,10"
         },
         {
-         "name": "M2: Kurací steak na krémovom paradajkovom rizote s pancettou a čerstvou rukolou (300 g) (7)",
+         "name": "M2: Kurací steak na krémovom paradajkovom rizote s pancettou a čerstvou rukolou (300 g)",
          "price": "9,90 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "7"
         }
        ]
       }
@@ -2283,16 +2328,18 @@
        "title": "Polievky",
        "dishes": [
         {
-         "name": "Polievka: Hubová polievka so zemiakmi na sladko-kyslo s kôprovým olejom (0,25 l) (7)",
+         "name": "Polievka: Hubová polievka so zemiakmi na sladko-kyslo s kôprovým olejom (0,25 l)",
          "price": "",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "7"
         },
         {
-         "name": "Polievka: Slepačí vývar s domácimi rezancami, mäsom a zeleninou (0,25 l) (1,3,9)",
+         "name": "Polievka: Slepačí vývar s domácimi rezancami, mäsom a zeleninou (0,25 l)",
          "price": "",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,9"
         },
         {
          "name": "Dezert: Malý koláčik podľa ponuky",
@@ -2306,16 +2353,18 @@
        "title": "Hlavné jedlá",
        "dishes": [
         {
-         "name": "M1: Hovädzia sviečková na smotane s domácou parenou knedľou a brusnicami (300 g) (1,3,7,9,10)",
+         "name": "M1: Hovädzia sviečková na smotane s domácou parenou knedľou a brusnicami (300 g)",
          "price": "9,90 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "1,3,7,9,10"
         },
         {
-         "name": "M2: Kurací steak na krémovom paradajkovom rizote s pancettou a čerstvou rukolou (300 g) (7)",
+         "name": "M2: Kurací steak na krémovom paradajkovom rizote s pancettou a čerstvou rukolou (300 g)",
          "price": "9,90 €",
          "desc": "",
-         "meta": ""
+         "meta": "",
+         "allergens": "7"
         }
        ]
       }
@@ -2330,7 +2379,8 @@
    "city": "zilina",
    "lat": 49.2134744,
    "lon": 18.7737961,
-   "dist_km": 2.72
+   "dist_km": 2.72,
+   "hours": "Po–Ne 10:00–22:00"
   },
   {
    "id": "menucka:pivaren-lux",
@@ -2415,12 +2465,6 @@
          "price": "9,49 €",
          "desc": "",
          "meta": "5."
-        },
-        {
-         "name": "Teriyaki chicken poké miska – marinované kuracie prsia podávané na ryži, červená kapusta, julienne mrkva, paradajky, mungo klíčky, edamame, sriratcha mayo, sezam*",
-         "price": "9,49 €",
-         "desc": "",
-         "meta": "7."
         },
         {
          "name": "Caesar šalát ( mix listových šalátov ), caesar dressing, kuracie mäsko, slanina, parmezán, toasty*",
@@ -2533,12 +2577,6 @@
          "price": "9,49 €",
          "desc": "",
          "meta": "5."
-        },
-        {
-         "name": "Fried chicken poké miska – vyprážané kuracie prsia podávané na ryži, červená kapusta, julienne mrkva, paradajky, mungo klíčky, edamame, sweet chilli mayo, sezam*",
-         "price": "9,49 €",
-         "desc": "",
-         "meta": "7."
         },
         {
          "name": "Caesar šalát ( mix listových šalátov ), caesar dressing, kuracie mäsko, slanina, parmezán, toasty*",
@@ -2788,12 +2826,6 @@
          "meta": "5."
         },
         {
-         "name": "Teriyaki chicken poké miska – marinované kuracie prsia podávané na ryži, červená kapusta, julienne mrkva, paradajky, mungo klíčky, edamame, sriratcha mayo, sezam*",
-         "price": "9,49 €",
-         "desc": "",
-         "meta": "7."
-        },
-        {
          "name": "Caesar šalát ( mix listových šalátov ), caesar dressing, kuracie mäsko, slanina, parmezán, toasty*",
          "price": "8,49 €",
          "desc": "",
@@ -2904,12 +2936,6 @@
          "price": "9,49 €",
          "desc": "",
          "meta": "5."
-        },
-        {
-         "name": "Fried chicken poké miska – vyprážané kuracie prsia podávané na ryži, červená kapusta, julienne mrkva, paradajky, mungo klíčky, edamame, sweet chilli mayo, sezam*",
-         "price": "9,49 €",
-         "desc": "",
-         "meta": "7."
         },
         {
          "name": "Caesar šalát ( mix listových šalátov ), caesar dressing, kuracie mäsko, slanina, parmezán, toasty*",
@@ -3072,7 +3098,8 @@
    "city": "zilina",
    "lat": 49.1971825,
    "lon": 18.7367267,
-   "dist_km": 2.9
+   "dist_km": 2.9,
+   "hours": "Po–Ne 10:00–24:00"
   }
  ]
 }
