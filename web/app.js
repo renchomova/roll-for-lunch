@@ -164,7 +164,8 @@
     citySel = $('#citySel'), dietChips = $('#dietChips'), allergenSel = $('#allergenSel'),
     filtersClear = $('#filtersClear'),
     locInput = $('#locInput'), locClear = $('#locClear'), locGeo = $('#locGeo'), h1when = $('#h1when'),
-    againBtn = $('#againBtn'), pickerShare = $('#pickerShare'), closeBtn = $('#closeBtn');
+    againBtn = $('#againBtn'), pickerShare = $('#pickerShare'), closeBtn = $('#closeBtn'),
+    rollFab = $('#rollFab'), rollAnim = $('#rollAnim'), pickerStats = $('#pickerStats'), rollSub = $('#rollSub');
 
   // mesto (Košice / Prešov / Žilina / Bratislava)
   $('#kickerCity').textContent = CITY_NAME;
@@ -363,6 +364,10 @@
       return (da === null ? 999 : da) - (db === null ? 999 : db) || a.name.localeCompare(b.name, 'sk');
     });
     randomBtn.disabled = eligible.length === 0;
+    rollFab.disabled = eligible.length === 0;
+    rollSub.innerHTML = eligible.length
+      ? `Nevieš, čo na obed? Z <b>${eligible.length}</b> ${eligible.length === 1 ? 'miesta' : 'miest'} s menu ti vyberiem za sekundu.`
+      : 'Dnes zatiaľ nie je z čoho vyberať — skús iný deň.';
 
     statCount.textContent = String(eligible.length);
     const dists = eligible.map(distOf).filter(v => typeof v === 'number');
@@ -378,7 +383,7 @@
       if (state.mode === 'fav') {
         empty.textContent = 'Zatiaľ nemáš žiadne obľúbené – klikni na ♥ na karte reštaurácie.';
       } else if (state.maxPrice || state.query || state.veg || state.salad || state.sun || state.allergen) {
-        empty.textContent = 'Pri týchto filtroch nič nemáme. Skús zrušiť filter alebo iný deň.';
+        empty.textContent = 'Pri týchto filtroch nič nemáme. Zruš filtre ✕ alebo skús iný deň.';
       } else if (!future.length && past.length) {
         const last = past[past.length - 1];
         empty.innerHTML = `Pre ${esc(CITY_NAME)} zatiaľ nie sú zverejnené menu na dnes ani na ďalšie dni.<br>Naposledy publikované: <b>${esc(dateShort(last))}</b> · <button type="button" class="link-btn" id="showOldBtn">Zobraziť staršie menu</button>`;
@@ -436,7 +441,34 @@
     }
   }
 
-  /* ---------- random picker ---------- */
+  /* ---------- random picker (Roll) ---------- */
+
+  const ROLL_KEY = 'obedy-kosice-rolls';
+  let rollStats = (() => {
+    try {
+      const o = JSON.parse(localStorage.getItem(ROLL_KEY) || 'null');
+      if (o && typeof o.total === 'number' && Array.isArray(o.days)) return o;
+    } catch (e) { /* ignore */ }
+    return { total: 0, days: [] };
+  })();
+  function saveRollStats() {
+    try { localStorage.setItem(ROLL_KEY, JSON.stringify({ total: rollStats.total, days: rollStats.days.slice(-120) })); } catch (e) { /* ignore */ }
+  }
+  function isoOf(dt) { return `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())}`; }
+  function rollStreak() {
+    const set = new Set(rollStats.days);
+    const d = new Date(TODAY + 'T12:00:00');
+    if (!set.has(isoOf(d))) d.setDate(d.getDate() - 1);
+    let n = 0;
+    while (set.has(isoOf(d))) { n++; d.setDate(d.getDate() - 1); }
+    return n;
+  }
+  function buzz(ms) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) { /* ignore */ } }
+  function setRolling(on) {
+    randomBtn.classList.toggle('rolling', on);
+    rollFab.classList.toggle('rolling', on);
+    rollAnim.hidden = !on;
+  }
 
   function clearTimers() {
     clearInterval(rollTimer); rollTimer = null;
@@ -449,6 +481,8 @@
     clearTimers();
     resultEl.hidden = true;
     rollEl.hidden = false;
+    setRolling(true);
+    buzz(25);
     const winner = eligible[Math.floor(Math.random() * eligible.length)];
     let i = (eligible.indexOf(winner) + 1) % eligible.length;
     const DURATION = 1100;
@@ -469,10 +503,11 @@
   function openPicker() {
     if (!eligible.length) return;
     overlay.hidden = false;
-    pickerHint.hidden = eligible.length !== 1;
+    pickerHint.hidden = false;
     pickerHint.textContent = eligible.length === 1
       ? 'Na tento deň máme zatiaľ menu len od jednej reštaurácie.'
-      : '';
+      : `Vyberám z ${eligible.length} reštaurácií s menu.`;
+    pickerStats.hidden = true;
     startRoll();
   }
 
@@ -481,6 +516,8 @@
   function showWinner(r) {
     const day = r.days[state.date];
     currentWinner = r;
+    setRolling(false);
+    buzz(35);
     rollEl.hidden = true;
     resultEl.hidden = false;
     pickerTitle.textContent = r.name;
@@ -496,20 +533,41 @@
     pickerContact.hidden = contactBits.length === 0;
     pickerMenu.innerHTML = groupsHTML(day);
     pickerMap.href = mapsUrl(r);
+    rollStats.total += 1;
+    if (!rollStats.days.includes(TODAY)) rollStats.days.push(TODAY);
+    saveRollStats();
+    const streak = rollStreak();
+    const bits = [`Tvoj roll vybral už ${rollStats.total}×`];
+    if (streak >= 2) bits.push(`${streak} ${streak < 5 ? 'dni' : 'dní'} po sebe si nechal rozhodnúť`);
+    pickerStats.textContent = bits.join(' · ');
+    pickerStats.hidden = false;
   }
 
   function closePicker() {
     clearTimers();
+    setRolling(false);
+    rollEl.hidden = false;
+    resultEl.hidden = true;
     overlay.hidden = true;
   }
 
   randomBtn.addEventListener('click', openPicker);
+  rollFab.addEventListener('click', openPicker);
   againBtn.addEventListener('click', startRoll);
   pickerShare.addEventListener('click', () => { if (currentWinner) shareRestaurant(currentWinner, true); });
   closeBtn.addEventListener('click', closePicker);
   overlay.addEventListener('click', e => { if (e.target === overlay) closePicker(); });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && !overlay.hidden) closePicker();
+  });
+  // klávesnica: R = hoď kockou
+  document.addEventListener('keydown', e => {
+    if ((e.key || '').toLowerCase() !== 'r' || e.metaKey || e.ctrlKey || e.altKey) return;
+    const t = e.target, tag = t && t.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable)) return;
+    if (!overlay.hidden || !shareOverlay.hidden) return;
+    e.preventDefault();
+    openPicker();
   });
 
   modeEl.addEventListener('click', e => {

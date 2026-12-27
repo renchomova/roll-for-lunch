@@ -10,6 +10,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Roll4Lunch">
   <meta name="application-name" content="Roll4Lunch">
+  <meta name="description" content="Denné menu z kvalitných reštaurácií a náhodný výber. Hoď kockou a nechaj rozhodnúť – Kam dnes na obed?">
+  <meta property="og:title" content="Roll for Lunch – Kam dnes na obed?">
+  <meta property="og:description" content="Denné menu a náhodný výber. Hoď kockou a nechaj rozhodnúť, kam dnes na obed.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://renchomova.github.io/obedy-kosice/">
+  <meta property="og:image" content="https://renchomova.github.io/obedy-kosice/og.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,7 +29,7 @@
   <header class="top">
     <div class="wrap top-in">
       <div class="brand">
-        <span class="logo" aria-hidden="true">✦</span>
+        <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><g transform="rotate(-8 12 12)"><rect x="4" y="4" width="16" height="16" rx="4.5"></rect><circle cx="8.3" cy="8.3" r="1.3" fill="currentColor" stroke="none"></circle><circle cx="15.7" cy="8.3" r="1.3" fill="currentColor" stroke="none"></circle><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"></circle><circle cx="8.3" cy="15.7" r="1.3" fill="currentColor" stroke="none"></circle><circle cx="15.7" cy="15.7" r="1.3" fill="currentColor" stroke="none"></circle></g></svg></span>
         <span class="brand-name">Roll <b>for</b> Lunch</span>
       </div>
       <div class="top-actions">
@@ -36,7 +43,6 @@
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"></path></svg>
         </button>
         <button type="button" class="icon-btn" id="themeBtn" title="Prepnúť svetlú / tmavú tému" aria-label="Prepnúť tému">☀</button>
-        <button type="button" class="random-btn" id="randomBtn"><span>✦</span> Náhodne vyber</button>
       </div>
     </div>
   </header>
@@ -46,6 +52,14 @@
       <p class="kicker">Denné menu · <span id="kickerCity">Košice</span></p>
       <h1>Kam <span id="h1when">dnes</span> <span class="grad">na obed?</span></h1>
       <p class="hero-sub">Denné menu z kvalitných miest · vyber si zo zoznamu alebo nechaj rozhodnúť náhodu</p>
+
+      <div class="hero-cta">
+        <button type="button" class="roll-btn" id="randomBtn">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><g transform="rotate(-8 12 12)"><rect x="4" y="4" width="16" height="16" rx="4.5"></rect><circle cx="8.3" cy="8.3" r="1.25" fill="currentColor" stroke="none"></circle><circle cx="15.7" cy="8.3" r="1.25" fill="currentColor" stroke="none"></circle><circle cx="12" cy="12" r="1.25" fill="currentColor" stroke="none"></circle><circle cx="8.3" cy="15.7" r="1.25" fill="currentColor" stroke="none"></circle><circle cx="15.7" cy="15.7" r="1.25" fill="currentColor" stroke="none"></circle></g></svg>
+          <span>Hoď kockou</span>
+        </button>
+        <p class="roll-sub" id="rollSub">Nevieš, čo na obed? Nechám rozhodnúť náhodu.</p>
+      </div>
 
       <div class="stats" id="stats" aria-label="Súhrn dňa">
         <div class="stat"><span class="stat-num" id="statCount">–</span><span class="stat-lbl">reštaurácií</span></div>
@@ -130,23 +144,31 @@
 
   <div class="overlay" id="picker" hidden>
     <div class="picker-card" role="dialog" aria-modal="true" aria-labelledby="pickerTitle">
-      <div class="picker-kicker">Náhodný výber</div>
-      <p class="picker-hint" id="pickerHint" hidden></p>
+      <div class="picker-kicker">Roll</div>
+      <p class="picker-hint" id="pickerHint"></p>
+      <div class="roll-anim" id="rollAnim" aria-hidden="true"><svg viewBox="0 0 24 24" width="52" height="52" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><g transform="rotate(-8 12 12)"><rect x="4" y="4" width="16" height="16" rx="4.5"></rect><circle cx="8.3" cy="8.3" r="1.25" fill="currentColor" stroke="none"></circle><circle cx="15.7" cy="8.3" r="1.25" fill="currentColor" stroke="none"></circle><circle cx="12" cy="12" r="1.25" fill="currentColor" stroke="none"></circle><circle cx="8.3" cy="15.7" r="1.25" fill="currentColor" stroke="none"></circle><circle cx="15.7" cy="15.7" r="1.25" fill="currentColor" stroke="none"></circle></g></svg></div>
       <div class="picker-roll" id="pickerRoll">…</div>
-      <div class="picker-result" id="pickerResult" hidden>
+      <div class="picker-result" id="pickerResult" hidden aria-live="polite" aria-atomic="true">
+        <p class="picker-picked">Dnes ti padlo…</p>
         <h2 id="pickerTitle"></h2>
         <p class="picker-address" id="pickerAddress"></p>
         <p class="picker-contact" id="pickerContact" hidden></p>
         <div class="picker-menu" id="pickerMenu"></div>
         <a class="picker-map" id="pickerMap" target="_blank" rel="noopener">Otvoriť na mape ↗</a>
       </div>
+      <p class="picker-stats" id="pickerStats" hidden></p>
       <div class="picker-actions">
-        <button type="button" class="primary" id="againBtn">✦ Znova</button>
+        <button type="button" class="primary" id="againBtn"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><g transform="rotate(-8 12 12)"><rect x="4" y="4" width="16" height="16" rx="4.5"></rect><circle cx="8.3" cy="8.3" r="1.3" fill="currentColor" stroke="none"></circle><circle cx="15.7" cy="8.3" r="1.3" fill="currentColor" stroke="none"></circle><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"></circle><circle cx="8.3" cy="15.7" r="1.3" fill="currentColor" stroke="none"></circle><circle cx="15.7" cy="15.7" r="1.3" fill="currentColor" stroke="none"></circle></g></svg> Hoď znova</button>
         <button type="button" class="ghost" id="pickerShare">Zdieľať</button>
         <button type="button" class="ghost" id="closeBtn">Zavrieť</button>
       </div>
     </div>
   </div>
+
+  <button type="button" class="roll-fab" id="rollFab" aria-label="Hoď kockou – náhodný výber">
+    <svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><g transform="rotate(-8 12 12)"><rect x="4" y="4" width="16" height="16" rx="4.5"></rect><circle cx="8.3" cy="8.3" r="1.3" fill="currentColor" stroke="none"></circle><circle cx="15.7" cy="8.3" r="1.3" fill="currentColor" stroke="none"></circle><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"></circle><circle cx="8.3" cy="15.7" r="1.3" fill="currentColor" stroke="none"></circle><circle cx="15.7" cy="15.7" r="1.3" fill="currentColor" stroke="none"></circle></g></svg>
+  </button>
+
 
   <script src="qrcode.min.js"></script>
   <script>

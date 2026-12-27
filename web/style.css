@@ -93,6 +93,7 @@ a { color: var(--accent-text); }
   color: var(--on-accent); font-size: 15px; font-weight: 800;
   box-shadow: 0 8px 20px -8px var(--accent-b);
 }
+.logo svg { display: block; }
 .brand-name { font-family: "Space Grotesk", "Inter", sans-serif; font-weight: 600; font-size: 1.06rem; letter-spacing: -.01em; }
 .brand-name b { font-weight: 700; background: linear-gradient(120deg, var(--accent-a), var(--accent-b)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .top-actions { display: flex; align-items: center; gap: 8px; }
@@ -144,6 +145,23 @@ a { color: var(--accent-text); }
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .hero-sub { margin: 14px 0 0; max-width: 56ch; color: var(--ink-2); font-size: .95rem; }
+
+.hero-cta { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; margin-top: 20px; }
+.roll-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  height: 56px; padding: 0 28px; border: 0; border-radius: 16px; cursor: pointer;
+  background: linear-gradient(120deg, var(--accent-a), var(--accent-b));
+  color: var(--on-accent);
+  font-family: "Space Grotesk", "Inter", sans-serif; font-size: 1.08rem; font-weight: 700; letter-spacing: .005em;
+  box-shadow: 0 16px 34px -14px color-mix(in srgb, var(--accent-b) 85%, transparent), inset 0 1px 0 rgba(255, 255, 255, .32);
+  transition: transform .12s ease, box-shadow .16s ease, filter .16s ease;
+}
+.roll-btn:hover { transform: translateY(-1px); filter: brightness(1.04); box-shadow: 0 20px 40px -14px var(--accent-b); }
+.roll-btn:active { transform: translateY(0) scale(.99); }
+.roll-btn:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; transform: none; filter: none; }
+.roll-btn svg { flex: 0 0 auto; }
+.roll-sub { margin: 0; color: var(--ink-3); font-size: .84rem; max-width: 36ch; }
+.roll-sub b { color: var(--ink-2); font-weight: 700; }
 
 .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 150px)); gap: 10px; margin-top: 24px; }
 .stat {
@@ -463,14 +481,24 @@ button.pill { font-family: inherit; cursor: pointer; line-height: 1.2; }
 @keyframes pop { from { transform: scale(.96) translateY(6px); opacity: .5; } to { transform: none; opacity: 1; } }
 .picker-kicker { position: relative; font-size: .64rem; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; color: var(--accent-text); }
 .picker-hint { position: relative; margin: 6px 0 0; font-size: .8rem; color: var(--ink-3); }
+.roll-anim { position: relative; display: grid; place-items: center; margin: 10px auto 0; width: 64px; height: 64px; color: var(--accent-text); }
+.roll-anim svg { animation: diceTumble .8s linear infinite; }
+.roll-btn.rolling svg, .roll-fab.rolling svg { animation: diceTumble .7s linear infinite; }
+@keyframes diceTumble {
+  0% { transform: rotate(0) translateY(0); }
+  50% { transform: rotate(180deg) translateY(-4px); }
+  100% { transform: rotate(360deg) translateY(0); }
+}
 .picker-roll {
   position: relative;
   font-family: "Space Grotesk", "Inter", sans-serif; font-weight: 700; letter-spacing: -.02em;
   font-size: clamp(1.45rem, 4.6vw, 1.9rem); line-height: 1.2; min-height: 1.3em; margin: 14px 0 2px;
 }
 .picker-result { position: relative; }
+.picker-picked { margin: 0; font-size: .66rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-3); }
+.picker-stats { position: relative; margin: 12px 0 0; font-size: .76rem; color: var(--ink-3); }
 .picker-result h2 {
-  margin: 12px 0 0; font-family: "Space Grotesk", "Inter", sans-serif; font-weight: 700;
+  margin: 6px 0 0; font-family: "Space Grotesk", "Inter", sans-serif; font-weight: 700;
   font-size: 1.65rem; letter-spacing: -.03em; line-height: 1.15;
   background: linear-gradient(110deg, var(--accent-a), var(--accent-b));
   -webkit-background-clip: text; background-clip: text; color: transparent;
@@ -482,8 +510,8 @@ button.pill { font-family: inherit; cursor: pointer; line-height: 1.2; }
 .picker-menu { text-align: left; margin-top: 14px; max-height: 36vh; overflow: auto; padding-right: 4px; }
 .picker-menu .groups { margin-top: 0; }
 .picker-map { display: inline-block; margin-top: 12px; font-size: .84rem; font-weight: 600; text-decoration: none; color: var(--accent-text); }
-.picker-actions { position: relative; margin-top: 18px; display: flex; gap: 10px; justify-content: center; }
-.picker-actions button { border-radius: 12px; padding: 10px 20px; font-weight: 700; cursor: pointer; border: 1px solid transparent; font-size: .88rem; }
+.picker-actions { position: relative; margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.picker-actions button { border-radius: 12px; padding: 10px 20px; font-weight: 700; cursor: pointer; border: 1px solid transparent; font-size: .88rem; white-space: nowrap; display: inline-flex; align-items: center; gap: 7px; }
 .picker-actions .primary {
   background: linear-gradient(120deg, var(--accent-a), var(--accent-b)); color: var(--on-accent);
   box-shadow: 0 12px 26px -12px var(--accent-b);
@@ -491,6 +519,24 @@ button.pill { font-family: inherit; cursor: pointer; line-height: 1.2; }
 .picker-actions .primary:hover { filter: brightness(1.05); }
 .picker-actions .ghost { background: var(--surface-2); color: var(--ink); border-color: var(--border); }
 .picker-actions .ghost:hover { border-color: var(--border-2); }
+
+.roll-fab { display: none; }
+@media (max-width: 760px) {
+  .roll-fab {
+    display: grid; place-items: center; position: fixed; z-index: 45;
+    right: 16px; bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    width: 62px; height: 62px; border: 0; border-radius: 50%; cursor: pointer;
+    background: linear-gradient(135deg, var(--accent-a), var(--accent-b)); color: var(--on-accent);
+    box-shadow: 0 16px 34px -10px color-mix(in srgb, var(--accent-b) 85%, transparent), inset 0 1px 0 rgba(255, 255, 255, .3);
+    transition: transform .12s ease;
+  }
+  .roll-fab:active { transform: scale(.95); }
+  .roll-fab:disabled { opacity: .4; }
+  .hero-cta { align-items: stretch; flex-direction: column; gap: 8px; }
+  .roll-btn { width: 100%; height: 58px; font-size: 1.1rem; }
+  .roll-sub { text-align: center; max-width: none; }
+  .foot { padding-bottom: 96px; }
+}
 
 @media (max-width: 640px) {
   .wrap { padding: 0 16px; }

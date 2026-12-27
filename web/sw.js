@@ -1,4 +1,4 @@
-const CACHE = 'obedy-kosice-v25';
+const CACHE = 'obedy-kosice-v26';
 const ASSETS = [
   './',
   './index.html',
@@ -8,6 +8,7 @@ const ASSETS = [
   './qrcode.min.js',
   './manifest.webmanifest',
   './icon.svg',
+  './og.png',
 ];
 
 self.addEventListener('install', e => {

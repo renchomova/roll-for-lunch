@@ -38,8 +38,8 @@ nahrať na GitHub Pages / Netlify / akýkoľvek statický hosting.
   - vlastné weby — `kaviarenslavia.sk` (Slávia), `podlipou.sk` (Pod Lipou), `pivarenbluebell.sk` (Piváreň BlueBell – ChoiceQR „Obedové menu“, Po–Pi 11:00–14:00), `bakosbistro.sk` (Bakoš Bistro – sekcia „Obedové menu“), `littleindiakosice.sk` (Little India – Denné menu + ceny z Wolt „OBEDOVÉ MENU"), `wolt.com` (Blue Bell Bistro – kategória „Týždenné menu“; The Punjab – kategórie „Kuracie / Vegetarianske / Mix menu <day>")
   - [menu.pravda.sk](https://menu.pravda.sk/denne-menu/kosice) (zrkadlo Menučka) — Halmi dvor, Hokejka Pub I, U Katky, U Kulinára
   - Scraper zvláda viac ako 10 šablón (parser chain v `scraper.py`) a záznamy tej istej reštaurácie z rôznych zdrojov zlučuje.
-- **Náhodný výber:** tlačidlo ✦ vyberie náhodnú reštauráciu z aktuálne
-  filtrovaného zoznamu.
+- **Roll (náhodný výber):** veľké primárne CTA **„Hoď kockou"** v hero (na mobile full-width, v hlavičke už nie je), na mobile navyše plávajúce okrúhle tlačidlo s kockou vpravo dole (vždy po ruke); klávesnica **R** na desktope. Po kliknutí sa točí kocka, mená sa rýchlo striedajú (~1,1 s), vibrácia na mobile, potom sa ukáže výsledok „Dnes ti padlo…" s počtom možností („Vyberám z N reštaurácií"), tlačidlami **Hoď znova / Zdieľať / Zavrieť** a štatistikou *„Tvoj roll vybral už N× · X dní po sebe si nechal rozhodnúť"* (`localStorage obedy-kosice-rolls`)
+- **Ikona a brand:** kocka (logo v hlavičke, `icon.svg`, `apple-touch-icon.png`, PWA ikona); `og.png` (1200×630) pre náhľady pri zdieľaní (OG/Twitter meta v `index.html`)
 - **Dni:** zobrazujú sa len dnešok a budúce dni s menu; predvolený je vždy dnešok.
 - **Téma:** predvolená je svetlá, tmavú prepneš ikonkou ☀/☾ (uloží sa do `localStorage`).
 
@@ -58,12 +58,12 @@ nahrať na GitHub Pages / Netlify / akýkoľvek statický hosting.
 - **Obľúbené** sú v prepínači na prvom mieste, `Všetky` je predvolené; obľúbené sa ukladajú do `localStorage`
 - **Najlacnejšie** v štatistike a cenové filtre (≤ 8/10/12 €) sa počítajú z hlavných jedál — polievky („Polievky", vývar, kyselica, kapustnica…) sa ignorujú
 - **Hľadanie** (líšta) matchuje názov reštaurácie, adresu aj názvy jedál; adresa firmy má našeptávač cez Photon (komoot, CORS, bez kľúča) s fallbackom na Nominatim, oboje bez diakritiky
-- **Layout:** masonry stĺpce (žiadne prázdne diery medzi rôzne vysokými kartami), sticky lišta len ≥ 1100 px, animácie len pri prvom načítaní / zmene dňa, responzívne breakpointy 900 / 760 / 640 px
+- **Layout:** masonry stĺpce (JS rozdeľuje karty do flex stĺpcov – vrchy stĺpcov sú presne zarovnané), lišta nie je sticky (pri scrolle nič neposkakuje), animácie len pri prvom načítaní / zmene dňa, responzívne breakpointy 900 / 760 / 640 px
 - dni s menu (chips) – odo dneška ďalej (staršie dni sa nezobrazujú); predvolený deň je vždy dnešok
 - **Všetky** (default) / **♥ Obľúbené** – obľúbené sa ukladajú do `localStorage`; zoznam je zoradený od centra Košíc
 - filter **ceny** (do 8 / 10 / 12 €) – podľa najlacnejšieho hlavného jedla dňa
 - **Týždenné menu** – reštaurácie, ktoré majú len týždennú ponuku (Platz, Villa Regia, Staničná piváreň), ju zobrazujú celý pracovný týždeň a na karte majú zelený štítok „Týždenné menu"
-- 🎲 **Náhodne vyber** – vyberie z aktuálne filtrovaného zoznamu
+- 🎲 **Hoď kockou (roll)** – vyberie z aktuálne filtrovaného zoznamu (R na klávesnici, FAB na mobile)
 - odkaz na mapu pri každej reštaurácii
 - **otváracie hodiny + telefón na rezerváciu** – hodiny z OpenStreetMap (Overpass, ručne overené párovanie), telefón z moje-obedy JSON-LD / Menučky / OSM; v pickeri aj e-mail a web
 - **PWA** – `manifest.webmanifest`, `sw.js` (offline cache), ikona; po nasadení na HTTPS sa dá pridať na plochu telefónu
