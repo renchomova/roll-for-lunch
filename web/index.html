@@ -22,9 +22,18 @@
     <div class="wrap top-in">
       <div class="brand">
         <span class="logo" aria-hidden="true">✦</span>
-        <span class="brand-name">Obedy <b>Košice</b></span>
+        <span class="brand-name">Obedy <b id="brandCity">Košice</b></span>
       </div>
       <div class="top-actions">
+        <select id="citySel" class="city-sel" aria-label="Mesto">
+          <option value="kosice">Košice</option>
+          <option value="presov">Prešov</option>
+          <option value="zilina">Žilina</option>
+          <option value="bratislava">Bratislava</option>
+        </select>
+        <button type="button" class="icon-btn" id="shareBtn" title="Zdieľať / QR kód" aria-label="Zdieľať">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"></path></svg>
+        </button>
         <button type="button" class="icon-btn" id="themeBtn" title="Prepnúť svetlú / tmavú tému" aria-label="Prepnúť tému">☀</button>
         <button type="button" class="random-btn" id="randomBtn"><span>✦</span> Náhodne vyber</button>
       </div>
@@ -33,9 +42,9 @@
 
   <section class="hero">
     <div class="wrap">
-      <p class="kicker">Denné menu · Košice</p>
-      <h1>Kde dnes <span class="grad">na obed?</span></h1>
-      <p class="hero-sub">Denné menu z kvalitných košických miest · vyber si zo zoznamu alebo nechaj rozhodnúť náhodu</p>
+      <p class="kicker">Denné menu · <span id="kickerCity">Košice</span></p>
+      <h1>Kam dnes <span class="grad">na obed?</span></h1>
+      <p class="hero-sub">Denné menu z kvalitných miest · vyber si zo zoznamu alebo nechaj rozhodnúť náhodu</p>
 
       <div class="stats" id="stats" aria-label="Súhrn dňa">
         <div class="stat"><span class="stat-num" id="statCount">–</span><span class="stat-lbl">reštaurácií</span></div>
@@ -63,6 +72,27 @@
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
         <input id="searchInput" type="search" placeholder="Hľadať reštauráciu…" autocomplete="off" aria-label="Hľadať reštauráciu">
       </label>
+
+      <div class="bar-sub">
+        <div class="chips" id="dietChips" role="group" aria-label="Filtre jedál">
+          <button type="button" data-veg="1" title="Aspoň jedno vegetariánske jedlo">Vegetariánske</button>
+          <button type="button" data-salad="1" title="Aspoň jedno šalátové menu">Šalátové menu</button>
+          <button type="button" data-sun="1" title="Podľa otváracích hodín otvorené v nedeľu">Otvorené v nedeľu</button>
+          <select id="allergenSel" class="mini-sel" aria-label="Alergény">
+            <option value="">Alergény: bez obmedzenia</option>
+            <option value="1">bez lepku (1)</option>
+            <option value="3">bez vajec (3)</option>
+            <option value="4">bez rýb (4)</option>
+            <option value="7">bez mlieka (7)</option>
+            <option value="8">bez orechov (8)</option>
+          </select>
+        </div>
+        <label class="loc" title="Zadaj adresu firmy – vzdialenosti sa prerátajú od nej">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
+          <input id="locInput" type="search" placeholder="Adresa firmy – vzdialenosť od firmy" autocomplete="off" aria-label="Adresa firmy">
+          <button type="button" class="loc-x" id="locClear" hidden title="Zrušiť polohu firmy" aria-label="Zrušiť polohu firmy">✕</button>
+        </label>
+      </div>
     </div>
   </div>
 
@@ -73,10 +103,24 @@
 
   <footer class="foot">
     <div class="wrap">
-      <p>Zdroje: <a href="https://moje-obedy.sk/kosice/" target="_blank" rel="noopener">moje-obedy.sk</a> · <a href="https://menucia.sk" target="_blank" rel="noopener">menucia.sk</a></p>
+      <p>Zdroje: <a href="https://moje-obedy.sk/" target="_blank" rel="noopener">moje-obedy.sk</a> · <a href="https://menu.pravda.sk/denne-menu/" target="_blank" rel="noopener">menu.pravda.sk</a> · <a href="https://menucia.sk" target="_blank" rel="noopener">menucia.sk</a></p>
       <p class="fine" id="generated"></p>
     </div>
   </footer>
+
+  <div class="overlay" id="share" hidden>
+    <div class="picker-card share-card" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+      <div class="picker-kicker">Zdieľať</div>
+      <h2 class="share-title" id="shareTitle">Pošli kolegovi na obed</h2>
+      <div class="qr" id="qrBox"></div>
+      <p class="share-url" id="shareUrl"></p>
+      <div class="picker-actions">
+        <button type="button" class="primary" id="shareCopy">Kopírovať odkaz</button>
+        <button type="button" class="ghost" id="shareNative" hidden>Zdieľať…</button>
+        <button type="button" class="ghost" id="shareClose">Zavrieť</button>
+      </div>
+    </div>
+  </div>
 
   <div class="overlay" id="picker" hidden>
     <div class="picker-card" role="dialog" aria-modal="true" aria-labelledby="pickerTitle">
@@ -97,7 +141,15 @@
     </div>
   </div>
 
-  <script src="data.js"></script>
+  <script src="qrcode.min.js"></script>
+  <script>
+    (function () {
+      var m = (new URLSearchParams(location.search).get('mesto') || 'kosice').toLowerCase();
+      if (!/^[a-z]+$/.test(m)) m = 'kosice';
+      window.OBEDY_CITY = m;
+      document.write('<script src="' + (m === 'kosice' ? 'data.js' : 'data-' + m + '.js') + '"><\/script>');
+    })();
+  </script>
   <script src="app.js"></script>
 </body>
 </html>

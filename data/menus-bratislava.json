@@ -1,0 +1,374 @@
+{
+ "generated_at": "2026-12-27T21:09:05",
+ "city": "bratislava",
+ "city_name": "Bratislava",
+ "center": {
+  "lat": 48.1441,
+  "lon": 17.108
+ },
+ "restaurants": [
+  {
+   "id": "mo:como-eurovea",
+   "source": "moje-obedy.sk",
+   "name": "COMO Eurovea",
+   "address": "Pribinova 36, 811 09 Bratislava",
+   "url": "https://moje-obedy.sk/menus/como-eurovea.html",
+   "days": {
+    "2026-12-21": {
+     "label": "Pondelok",
+     "groups": [
+      {
+       "title": "Denné menu",
+       "dishes": [
+        {
+         "name": "Burger caprese – hovädzí chuck roll, mozzarella, paradajky, pancettový dip, domáce hranolčeky",
+         "price": "14,90 €",
+         "desc": "",
+         "meta": "(1, 3, 7, 10, 11, 12)"
+        },
+        {
+         "name": "Risotto verde – brokolica, cuketa, syr grana padano",
+         "price": "11,90 €",
+         "desc": "",
+         "meta": "(3, 7, 9, 12)"
+        },
+        {
+         "name": "Grilovaný hovädzí flank steak – pečená sezónna zelenina, krém z pečených paprík a paradajok",
+         "price": "14,90 €",
+         "desc": "",
+         "meta": "(8, 12)"
+        },
+        {
+         "name": "Pappardelle s hríbami – špenát, sušené paradajky, portobello hríby, smotana, maslo",
+         "price": "11,90 €",
+         "desc": "",
+         "meta": "(1, 3, 7, 12)"
+        },
+        {
+         "name": "Bravčová panenka sous-vide – štuchané zemiaky, omáčka z červenej papriky, rukola",
+         "price": "14,90 €",
+         "desc": "",
+         "meta": "(7, 9, 12)"
+        },
+        {
+         "name": "Citrónové risotto s pórom – ricotta, kôpor, syr grana padano, slnečnicové semienka",
+         "price": "11,90 €",
+         "desc": "",
+         "meta": "(3, 7, 9, 12)"
+        },
+        {
+         "name": "Šampiňónový krém – kyslá smotana, krutónky, kôpor, olivový olej",
+         "price": "3,50 €",
+         "desc": "",
+         "meta": "(1, 7, 9, 12)"
+        }
+       ]
+      }
+     ],
+     "note": ""
+    }
+   },
+   "weekly": false,
+   "phone": "+421 904 191 158",
+   "website": "https://www.comobratislava.sk/",
+   "city": "bratislava",
+   "lat": 48.1399733,
+   "lon": 17.1265686,
+   "dist_km": 1.45
+  },
+  {
+   "id": "mo:dock7",
+   "source": "moje-obedy.sk",
+   "name": "DOCK7",
+   "address": "Pribinova 32, 811 09 Bratislava",
+   "url": "https://moje-obedy.sk/menus/dock7.html",
+   "days": {
+    "2026-12-21": {
+     "label": "Pondelok",
+     "groups": [
+      {
+       "title": "Denné menu",
+       "dishes": [
+        {
+         "name": "Krémová zeleninová (v) – orechové pesto",
+         "price": "2,50 €",
+         "desc": "",
+         "meta": "(3, 5, 7, 9, 12)"
+        },
+        {
+         "name": "Naša sekaná so zemiakovou kašou, pečená mletá fašírka z teľacieho a bravčového mäsa, nakladaná zelenina",
+         "price": "12,90 €",
+         "desc": "",
+         "meta": "(1, 3, 7, 12)"
+        },
+        {
+         "name": "Caesar šalát s lososom, rímsky šalát, chicharrón mrvenička, caesar dresing, krutóny, grana padano syr",
+         "price": "13,20 €",
+         "desc": "",
+         "meta": "(1, 3, 4, 7, 10)"
+        },
+        {
+         "name": "Vegetariánsky burger (v), maslová brioška, údené tofu, chimichurri, šalát coleslaw, batatové hranolky",
+         "price": "11,50 €",
+         "desc": "",
+         "meta": "(1, 3, 6, 7, 9, 10, 12)"
+        }
+       ]
+      }
+     ],
+     "note": ""
+    }
+   },
+   "weekly": false,
+   "phone": "+421 903 135 914",
+   "website": "https://www.dock7.sk/",
+   "city": "bratislava",
+   "lat": 48.1394838,
+   "lon": 17.1258805,
+   "dist_km": 1.42
+  },
+  {
+   "id": "mo:mint-pradiaren",
+   "source": "moje-obedy.sk",
+   "name": "MINT Pradiareň",
+   "address": "Svätoplukova 2A, 821 08 Bratislava",
+   "url": "https://moje-obedy.sk/menus/mint-pradiaren.html",
+   "days": {
+    "2026-12-21": {
+     "label": "Pondelok",
+     "groups": [
+      {
+       "title": "Denné menu",
+       "dishes": [
+        {
+         "name": "Zemiakové gnocchi s grilovanými hubami, smotanová omáčka, grana padano syr, bylinky",
+         "price": "10.90 €",
+         "desc": "",
+         "meta": "(1, 3, 7)"
+        },
+        {
+         "name": "Pečené moravské bravčové plece, dusená kyslá kapusta, viedenská cibuľa, zemiaková knedľa",
+         "price": "12.90 €",
+         "desc": "",
+         "meta": "(1, 7, 9, 12)"
+        },
+        {
+         "name": "Bravčové líčka na červenom víne, pomaly dusené bravčové líčka, zemiakové pyré, glazovaná koreňová zelenina, demi glace",
+         "price": "13.50 €",
+         "desc": "",
+         "meta": "(7, 9, 12)"
+        },
+        {
+         "name": "Zemiakové lokše s makom a slivkovým lekvárom, mletý mak, maslo, práškový cukor",
+         "price": "10.90 €",
+         "desc": "",
+         "meta": "(1, 3, 7)"
+        },
+        {
+         "name": "Hovädzí [ stroganov ] s jazmínovou ryžou, konfitované hovädzie mäso, šampiňóny, dijonská horčica, smotana",
+         "price": "12.90 €",
+         "desc": "",
+         "meta": "(1, 3, 7, 10)"
+        },
+        {
+         "name": "Vyprážaný syr so zemiakovou kašou, domáca tatárska omáčka, nakladaná uhorka, bylinkový olej, pažítka",
+         "price": "11.90 €",
+         "desc": "",
+         "meta": "(1, 3, 7, 12)"
+        },
+        {
+         "name": "Kapustnica s údeným mäsom a klobásou, kyslá kvasená kapusta, sušené hríby, smotana, zemiaky, bylinky",
+         "price": "3.00 €",
+         "desc": "",
+         "meta": "(7, 12)"
+        }
+       ]
+      }
+     ],
+     "note": ""
+    }
+   },
+   "weekly": false,
+   "phone": "+421 910 432 574",
+   "website": "https://www.mintconcept.sk/minty/mint-pradiaren/menu/",
+   "city": "bratislava",
+   "lat": 48.1480596,
+   "lon": 17.1309396,
+   "dist_km": 1.76
+  },
+  {
+   "id": "mo:trojka-lamac",
+   "source": "moje-obedy.sk",
+   "name": "Reštaurácia Trojka",
+   "address": "Malokarpatské námestie 3, 841 03 Bratislava",
+   "url": "https://moje-obedy.sk/menus/trojka-lamac.html",
+   "days": {
+    "2026-12-22": {
+     "label": "Utorok",
+     "groups": [
+      {
+       "title": "Denné menu",
+       "dishes": [
+        {
+         "name": "Lúsková polievka na kyslo",
+         "price": "",
+         "desc": "",
+         "meta": "(1, 7)"
+        },
+        {
+         "name": "Špenátové halušky so syrovou omáčkou a slaninovým chipsom",
+         "price": "8,90 €",
+         "desc": "",
+         "meta": "(1, 3, 7)"
+        },
+        {
+         "name": "Pečené kuracie stehno na pive a mede, šťouchané zemiaky, listový šalát",
+         "price": "9,90 €",
+         "desc": "",
+         "meta": "(12)"
+        },
+        {
+         "name": "Vyprážaný bravčový rezeň, slovenský zemiakový šalát",
+         "price": "10,90 €",
+         "desc": "",
+         "meta": "(1, 3, 7, 10)"
+        },
+        {
+         "name": "Slepačí vývar s mäsom a rezancami",
+         "price": "",
+         "desc": "",
+         "meta": "(1, 3, 9)"
+        },
+        {
+         "name": "Plnená paprika v paradajkovej omáčke, domáca parená knedľa",
+         "price": "8,90 €",
+         "desc": "",
+         "meta": "(1, 3, 7)"
+        },
+        {
+         "name": "Vyprážaný syr, varené zemiaky, domáca tatárska omáčka",
+         "price": "9,90 €",
+         "desc": "",
+         "meta": "(1, 3, 7)"
+        },
+        {
+         "name": "Vyprážaný bravčový rezeň, slovenský zemiakový šalát",
+         "price": "10,90 €",
+         "desc": "",
+         "meta": "(1, 3, 7, 10)"
+        }
+       ]
+      }
+     ],
+     "note": ""
+    }
+   },
+   "weekly": false,
+   "phone": "",
+   "website": "https://restauracie.sme.sk/restauracia/restauracia-trojka_2841-lamac_278/denne-menu",
+   "city": "bratislava",
+   "lat": 48.194541,
+   "lon": 17.0525667,
+   "dist_km": 6.95
+  },
+  {
+   "id": "mo:vrsok-lamac",
+   "source": "moje-obedy.sk",
+   "name": "Vŕšok II",
+   "address": "Malokarpatské námestie 2, 841 03 Bratislava",
+   "url": "https://moje-obedy.sk/menus/vrsok-lamac.html",
+   "days": {
+    "2026-12-22": {
+     "label": "Utorok",
+     "groups": [
+      {
+       "title": "Denné menu",
+       "dishes": [
+        {
+         "name": "Šošovicová na kyslo",
+         "price": "",
+         "desc": "",
+         "meta": "(1, 7, 9)"
+        },
+        {
+         "name": "Bravčový Katúv šleh, hranolky",
+         "price": "",
+         "desc": "",
+         "meta": "(1, 7, 9)"
+        },
+        {
+         "name": "Vyprážané vykostené kuracie stehno, zemiaková kaša, listový šalát",
+         "price": "",
+         "desc": "",
+         "meta": "(1, 3, 7, 9)"
+        },
+        {
+         "name": "Vyprážaný bravčový rezeň, slovenský šalát",
+         "price": "",
+         "desc": "",
+         "meta": "(1, 3, 7, 9)"
+        },
+        {
+         "name": "Hrášková s mrveničkou",
+         "price": "",
+         "desc": "",
+         "meta": "(1, 3, 7, 9)"
+        },
+        {
+         "name": "Kuracie soté po čínsky, dusená ryža",
+         "price": "",
+         "desc": "",
+         "meta": "(1, 3, 7, 9)"
+        },
+        {
+         "name": "Hovädzie varené, kôprová omáčka, knedľa",
+         "price": "",
+         "desc": "",
+         "meta": "(1, 7, 9)"
+        },
+        {
+         "name": "Vyprážaný bravčový rezeň, slovenský šalát",
+         "price": "",
+         "desc": "",
+         "meta": "(1, 3, 7, 9)"
+        },
+        {
+         "name": "Kurací vývar",
+         "price": "",
+         "desc": "",
+         "meta": "(1, 7, 9)"
+        },
+        {
+         "name": "Vyprážaný Hermelín, varené zemiaky, tatárska omáčka",
+         "price": "",
+         "desc": "",
+         "meta": "(1, 3, 7, 9)"
+        },
+        {
+         "name": "Bravčové medailónky, omáčka zelené korenie, opekané zemiaky",
+         "price": "",
+         "desc": "",
+         "meta": "(1, 7, 9)"
+        },
+        {
+         "name": "Vyprážaný bravčový rezeň, slovenský šalát",
+         "price": "",
+         "desc": "",
+         "meta": "(1, 3, 7, 9)"
+        }
+       ]
+      }
+     ],
+     "note": ""
+    }
+   },
+   "weekly": false,
+   "phone": "",
+   "website": "https://restauracie.sme.sk/restauracia/vrsok-ii_3502-lamac_278/denne-menu",
+   "city": "bratislava",
+   "lat": 48.1951521,
+   "lon": 17.052024,
+   "dist_km": 7.03
+  }
+ ]
+}

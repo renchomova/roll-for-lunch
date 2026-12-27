@@ -42,6 +42,11 @@ nahrať na GitHub Pages / Netlify / akýkoľvek statický hosting.
 
 ## Funkcie appky
 
+- **Mestá:** Košice · Prešov · Žilina · Bratislava – prepínač v hlavičke (`?mesto=presov` a pod.; dáta v `web/data-<mesto>.js`)
+- **Kam dnes na obed?** – denné menu, `Všetky` (default) / `♥ Obľúbené`; zoznam zoradený od stredu mesta (alebo od adresy firmy)
+- **Poloha firmy:** zadáš adresu firmy (geokód cez Nominatim) → vzdialenosti aj zoradenie sa prerátajú od nej („x km od firmy"), uloží sa do localStorage; ✕ zruší
+- **Zdieľať + QR:** tlačidlo v hlavičke → QR kód na aktuálnu URL (lokálne generovaný, `qrcode.min.js`), „Kopírovať odkaz" a natívne `navigator.share` („Zdieľať…")
+- **Filtre jedál:** Vegetariánske, Šalátové menu, Otvorené v nedeľu (podľa otváracích hodín), alergény – bez lepku (1), bez vajec (3), bez rýb (4), bez mlieka (7), bez orechov (8) z alergénových čísel v menu
 - dni s menu (chips) – odo dneška ďalej (staršie dni sa nezobrazujú); predvolený deň je vždy dnešok
 - **Všetky** (default) / **♥ Obľúbené** – obľúbené sa ukladajú do `localStorage`; zoznam je zoradený od centra Košíc
 - filter **ceny** (do 8 / 10 / 12 €) – podľa najlacnejšieho hlavného jedla dňa

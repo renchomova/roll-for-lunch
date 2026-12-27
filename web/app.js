@@ -2,6 +2,8 @@
   'use strict';
 
   const DATA = window.OBEDY || { restaurants: [], generated_at: '' };
+  const CITY_KEY = DATA.city || window.OBEDY_CITY || 'kosice';
+  const CITY_NAME = DATA.city_name || 'Košice';
   const REST = DATA.restaurants || [];
   const DAY_SHORT = ['Ne', 'Po', 'Ut', 'St', 'Št', 'Pi', 'So'];
 
@@ -23,7 +25,23 @@
   )].sort();
 
   // predvolený deň je vždy dnešok (staršie dni sa nezobrazujú)
-  const state = { date: TODAY, mode: 'all', maxPrice: null, query: '' };
+  const state = { date: TODAY, mode: 'all', maxPrice: null, query: '', veg: false, salad: false, sun: false, allergen: '' };
+
+  // poloha firmy (voliteľná) – vzdialenosti sa počítajú od nej
+  const LOC_KEY = 'obedy-kosice-origin';
+  let origin = null;
+  try { origin = JSON.parse(localStorage.getItem(LOC_KEY) || 'null'); } catch (e) { origin = null; }
+  function kmBetween(a, b) {
+    const R = 6371, rad = Math.PI / 180;
+    const dLat = (b[0] - a[0]) * rad, dLon = (b[1] - a[1]) * rad;
+    const la1 = a[0] * rad, la2 = b[0] * rad;
+    const h = Math.sin(dLat / 2) ** 2 + Math.cos(la1) * Math.cos(la2) * Math.sin(dLon / 2) ** 2;
+    return 2 * R * Math.asin(Math.sqrt(h));
+  }
+  function distOf(r) {
+    if (origin && typeof r.lat === 'number') return kmBetween([origin.lat, origin.lon], [r.lat, r.lon]);
+    return typeof r.dist_km === 'number' ? r.dist_km : null;
+  }
 
   const THEME_KEY = 'obedy-kosice-theme2';
   const themeBtn = document.getElementById('themeBtn');
@@ -42,6 +60,31 @@
   });
 
   const normText = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+  // alergény z meta textu (čísla 1–14): "[ 1, 7, 9 ]", "(1,3,7)", "A: 1,7", "· 1,3,7"
+  function allergensOf(dish) {
+    const s = String(dish.meta || '') + ' ' + String(dish.name || '');
+    let m = s.match(/[\[\(]\s*(\d[\d\s,]*)\s*[\]\)]/);
+    if (!m) m = s.match(/(?:A:|Al\.?)\s*:?\s*([\d,\s]+)/i);
+    if (!m) m = s.match(/·\s*(\d+(?:[, ]\d+)*)\s*$/);
+    if (!m) return null;
+    return m[1].split(/[,\s]+/).filter(Boolean).map(Number).filter(n => n >= 1 && n <= 14);
+  }
+  const MEAT_RE = /(kurac|bravc|hovad|maso|rezen|gulas|svieck|steak|burger|losos|tuniak|sunka|slanina|klobas|parky|salama|pstruh|kacka|morcac|jahniac|divina|tokan|perkelt|segedin|plnka|kreveta|kalmar|prosciutto|salami|bacon|chicken|beef|pork|fish)/;
+  const VEG_RE = /(syr|mozzarella|parmezan|tofu|zelenin|salat|spaget|cestovin|pizza|palacink|halusk|hrib|hliv|hub|fazul|sosovic|cocka|rizoto|quiche|gnocchi|lasagn|kapustnic|bryndz|korbac|tvaroh|vajc|omelet|frittat|wok)/;
+  const isVeg = d => { const s = normText(d.name); return VEG_RE.test(s) && !MEAT_RE.test(s); };
+  const isSalad = d => normText(d.name).includes('salat');
+  function openSunday(r) {
+    const h = String(r.hours || '');
+    if (!h) return false;
+    if (!/(?:^|[^a-zA-Zá-ž])(Ne|Su)(?:[^a-zA-Zá-ž]|$)/.test(h)) return false;
+    return !/Ne[^;]*zatvoren/i.test(h);
+  }
+  function dayDishes(r, iso) {
+    const day = r.days && r.days[iso];
+    if (!day) return [];
+    return (day.groups || []).reduce((a, g) => a.concat(g.dishes || []), []);
+  }
 
   const FAV_KEY = 'obedy-kosice-favs';
   let favs = new Set();
@@ -82,7 +125,19 @@
     pickerHint = $('#pickerHint'),
     priceChips = $('#priceChips'), searchInput = $('#searchInput'),
     statCount = $('#statCount'), statNear = $('#statNear'), statPrice = $('#statPrice'),
+    citySel = $('#citySel'), dietChips = $('#dietChips'), allergenSel = $('#allergenSel'),
+    locInput = $('#locInput'), locClear = $('#locClear'),
     againBtn = $('#againBtn'), closeBtn = $('#closeBtn');
+
+  // mesto (Košice / Prešov / Žilina / Bratislava)
+  $('#brandCity').textContent = CITY_NAME;
+  $('#kickerCity').textContent = CITY_NAME;
+  document.title = 'Obedy ' + CITY_NAME;
+  citySel.value = CITY_KEY;
+  citySel.addEventListener('change', () => {
+    const k = citySel.value;
+    location.href = location.pathname + (k === 'kosice' ? '' : '?mesto=' + k);
+  });
 
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => (
     { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
@@ -113,9 +168,9 @@
   }
 
   function distLabel(r) {
-    return typeof r.dist_km === 'number'
-      ? String(r.dist_km.toFixed(1)).replace('.', ',') + ' km od centra'
-      : '';
+    const km = distOf(r);
+    if (km === null) return '';
+    return String(km.toFixed(1)).replace('.', ',') + ' km ' + (origin ? 'od firmy' : 'od centra');
   }
 
   const phoneHref = p => String(p || '').replace(/[^\d+]/g, '');
@@ -153,23 +208,32 @@
   function render() {
     renderDaybar();
     eligible = REST.filter(r => hasMenu(r, state.date))
-      .filter(r => state.mode !== 'top' || r.top)
       .filter(r => state.mode !== 'fav' || favs.has(r.id))
       .filter(r => {
         if (!state.maxPrice) return true;
         const p = minPrice(r, state.date);
         return p !== null && p <= state.maxPrice;
       })
-      .filter(r => { const q = normText(state.query).trim(); return !q || normText(r.name).includes(q); });
+      .filter(r => { const q = normText(state.query).trim(); return !q || normText(r.name).includes(q); })
+      .filter(r => !state.veg || dayDishes(r, state.date).some(isVeg))
+      .filter(r => !state.salad || dayDishes(r, state.date).some(isSalad))
+      .filter(r => !state.sun || openSunday(r))
+      .filter(r => {
+        if (!state.allergen) return true;
+        const want = Number(state.allergen);
+        return dayDishes(r, state.date).some(d => {
+          const a = allergensOf(d);
+          return a && a.length && !a.includes(want);
+        });
+      });
     eligible.sort((a, b) => {
-      const da = typeof a.dist_km === 'number' ? a.dist_km : 999;
-      const db = typeof b.dist_km === 'number' ? b.dist_km : 999;
-      return da - db || a.name.localeCompare(b.name, 'sk');
+      const da = distOf(a), db = distOf(b);
+      return (da === null ? 999 : da) - (db === null ? 999 : db) || a.name.localeCompare(b.name, 'sk');
     });
     randomBtn.disabled = eligible.length === 0;
 
     statCount.textContent = String(eligible.length);
-    const dists = eligible.map(r => r.dist_km).filter(v => typeof v === 'number');
+    const dists = eligible.map(distOf).filter(v => typeof v === 'number');
     statNear.textContent = dists.length ? Math.min(...dists).toFixed(1).replace('.', ',') + ' km' : '–';
     const prices = eligible.map(r => minPrice(r, state.date)).filter(v => v !== null && isFinite(v));
     statPrice.textContent = prices.length ? Math.min(...prices).toFixed(2).replace('.', ',') + ' €' : '–';
@@ -306,6 +370,96 @@
   searchInput.addEventListener('input', () => {
     state.query = searchInput.value || '';
     render();
+  });
+
+  dietChips.addEventListener('click', e => {
+    const btn = e.target.closest('button[data-veg],button[data-salad],button[data-sun]');
+    if (!btn) return;
+    const key = btn.dataset.veg ? 'veg' : btn.dataset.salad ? 'salad' : 'sun';
+    state[key] = !state[key];
+    btn.classList.toggle('active', state[key]);
+    render();
+  });
+
+  allergenSel.addEventListener('change', () => {
+    state.allergen = allergenSel.value || '';
+    render();
+  });
+
+  // --- poloha firmy ------------------------------------------------------
+  function saveOrigin() {
+    try {
+      if (origin) localStorage.setItem(LOC_KEY, JSON.stringify(origin));
+      else localStorage.removeItem(LOC_KEY);
+    } catch (e) { /* ignore */ }
+  }
+  function syncLocUI() {
+    locClear.hidden = !origin;
+    locInput.value = origin && origin.label ? origin.label : '';
+    locInput.placeholder = origin ? 'Poloha firmy nastavená' : 'Adresa firmy – vzdialenosť od firmy';
+  }
+  async function setOriginFromQuery(q) {
+    locInput.value = q;
+    origin = null; saveOrigin();
+    locInput.placeholder = 'Hľadám adresu…';
+    try {
+      const url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=sk&q=' + encodeURIComponent(q);
+      const res = await fetch(url, { headers: { 'Accept-Language': 'sk,sk;q=0.9' } });
+      const js = await res.json();
+      if (js && js[0]) {
+        origin = { lat: parseFloat(js[0].lat), lon: parseFloat(js[0].lon), label: q };
+        saveOrigin();
+      }
+    } catch (e) { origin = null; }
+    syncLocUI(); render();
+  }
+  locInput.addEventListener('change', () => {
+    const q = locInput.value.trim();
+    if (!q) { origin = null; saveOrigin(); syncLocUI(); render(); return; }
+    if (origin && origin.label === q) return;
+    setOriginFromQuery(q);
+  });
+  locClear.addEventListener('click', e => {
+    e.preventDefault();
+    origin = null; saveOrigin(); locInput.value = ''; syncLocUI(); render();
+  });
+  syncLocUI();
+
+  // --- zdieľanie + QR ----------------------------------------------------
+  const shareBtn = $('#shareBtn'), shareOverlay = $('#share'), qrBox = $('#qrBox'),
+    shareUrlEl = $('#shareUrl'), shareCopy = $('#shareCopy'), shareNative = $('#shareNative'),
+    shareClose = $('#shareClose');
+  const currentUrl = () => location.href.split('#')[0];
+  function renderQr(url) {
+    try {
+      const qr = qrcode(0, 'M'); qr.addData(url); qr.make();
+      qrBox.innerHTML = qr.createSvgTag({ cellSize: 6, margin: 2, scalable: true });
+    } catch (e) { qrBox.textContent = 'QR kód sa nepodarilo vygenerovať'; }
+  }
+  shareBtn.addEventListener('click', () => {
+    const url = currentUrl();
+    shareUrlEl.textContent = url;
+    renderQr(url);
+    shareNative.hidden = !navigator.share;
+    shareCopy.textContent = 'Kopírovať odkaz';
+    shareOverlay.hidden = false;
+  });
+  shareClose.addEventListener('click', () => { shareOverlay.hidden = true; });
+  shareOverlay.addEventListener('click', e => { if (e.target === shareOverlay) shareOverlay.hidden = true; });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !shareOverlay.hidden) shareOverlay.hidden = true;
+  });
+  shareCopy.addEventListener('click', async () => {
+    const url = currentUrl();
+    try {
+      await navigator.clipboard.writeText(url);
+      shareCopy.textContent = 'Skopírované ✓';
+      setTimeout(() => { shareCopy.textContent = 'Kopírovať odkaz'; }, 1600);
+    } catch (e) { window.prompt('Skopíruj odkaz:', url); }
+  });
+  shareNative.addEventListener('click', async () => {
+    try { await navigator.share({ title: 'Obedy ' + CITY_NAME, text: 'Kam dnes na obed?', url: currentUrl() }); }
+    catch (e) { /* zrušené */ }
   });
 
   list.addEventListener('click', e => {

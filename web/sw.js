@@ -1,10 +1,11 @@
-const CACHE = 'obedy-kosice-v7';
+const CACHE = 'obedy-kosice-v8';
 const ASSETS = [
   './',
   './index.html',
   './style.css',
   './app.js',
   './data.js',
+  './qrcode.min.js',
   './manifest.webmanifest',
   './icon.svg',
 ];

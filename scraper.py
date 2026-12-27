@@ -29,6 +29,17 @@ SESSION.headers.update(HEADERS)
 MO_BASE = "https://moje-obedy.sk"
 MENUCIA_BASE = "https://menucia.sk"
 
+# mestá: key (slug v moje-obedy / menu.pravda), názov, stred mesta, viewbox pre geokódovanie
+CITIES = [
+    {"key": "kosice", "name": "Košice", "center": (48.72027, 21.25822), "bbox": "21.10,48.65,21.40,48.80"},
+    {"key": "presov", "name": "Prešov", "center": (48.99840, 21.23900), "bbox": "20.95,48.90,21.45,49.10"},
+    {"key": "zilina", "name": "Žilina", "center": (49.22320, 18.73940), "bbox": "18.55,49.15,18.95,49.35"},
+    {"key": "bratislava", "name": "Bratislava", "center": (48.14410, 17.10800), "bbox": "16.90,48.05,17.30,48.25"},
+]
+CITY_BY_KEY = {c["key"]: c for c in CITIES}
+# vlastné zdroje / špeciálne parsery máme len pre Košice
+KOSICE_ONLY = {"kosice"}
+
 # adresy pre reštaurácie z menucia.sk (na ich podstránkach sa nedajú spoľahlivo vyparsovať)
 MENUCIA_ADDRESSES = {
     "pizzacafenapoli": "Hlavná 82, 040 01 Košice",
@@ -119,8 +130,8 @@ def ld_restaurant(soup: BeautifulSoup) -> tuple[str, str]:
 # moje-obedy.sk
 # --------------------------------------------------------------------------
 
-def moje_obedy_slugs() -> list[str]:
-    r = get(f"{MO_BASE}/kosice/")
+def moje_obedy_slugs(city_key: str = "kosice") -> list[str]:
+    r = get(f"{MO_BASE}/{city_key}/")
     if not r:
         return []
     soup = BeautifulSoup(r.text, "html.parser")
@@ -855,8 +866,8 @@ def _parse_weekly_dish(text: str, price: str) -> dict | None:
     return {"name": s, "price": price, "desc": "", "meta": " ".join(x for x in [code, w, al] if x)}
 
 
-def scrape_menucka_kosice() -> list[dict]:
-    url = "https://menu.pravda.sk/denne-menu/kosice"
+def scrape_menucka_kosice(city_key: str = "kosice") -> list[dict]:
+    url = f"https://menu.pravda.sk/denne-menu/{city_key}"
     r = get(url)
     if not r:
         return []
@@ -1517,6 +1528,8 @@ def add_contacts(rests: list[dict]) -> None:
     for p in _load_osm():
         by_name.setdefault(p["name"], []).append(p)
     for r in rests:
+        if (r.get("city") or "kosice") != "kosice":
+            continue  # OSM matching máme len pre Košice
         osm_name = OSM_MATCH.get(_name_key(r.get("name", "")))
         if osm_name and osm_name in by_name:
             cands = by_name[osm_name]
@@ -1555,11 +1568,11 @@ def _dist_km(a, b) -> float:
     return 2 * 6371.0 * math.asin(math.sqrt(h))
 
 
-def _nominatim(q: str):
+def _nominatim(q: str, viewbox: str = "21.10,48.65,21.40,48.80"):
     try:
         r = SESSION.get("https://nominatim.openstreetmap.org/search", params={
             "q": q, "format": "jsonv2", "limit": 1, "countrycodes": "sk",
-            "viewbox": "21.10,48.65,21.40,48.80", "bounded": 1,
+            "viewbox": viewbox, "bounded": 1,
         }, headers={"User-Agent": "obedy-kosice/1.0 (lunch menu aggregator)"}, timeout=25)
         if r.status_code == 200 and r.json():
             j = r.json()[0]
@@ -1578,26 +1591,28 @@ def add_geo(rests: list[dict]) -> None:
             cache = {}
     changed = False
     for r in rests:
+        city = CITY_BY_KEY.get(r.get("city") or "kosice", CITY_BY_KEY["kosice"])
         addr = (r.get("address") or "").replace("(Aupark)", "").strip()
         if not addr:
             continue
-        if addr in GEO_SEED and addr not in cache:
-            cache[addr] = list(GEO_SEED[addr])
+        key = addr if city["key"] == "kosice" else f"{city['key']}|{addr}"
+        if city["key"] == "kosice" and addr in GEO_SEED and key not in cache:
+            cache[key] = list(GEO_SEED[addr])
             changed = True
-        if addr not in cache:
-            res = _nominatim(f"{addr}, Slovensko")
+        if key not in cache:
+            res = _nominatim(f"{addr}, {city['name']}, Slovensko", city["bbox"])
             if not res:
                 alt = re.sub(r",?\s*\d{3}\s?\d{2}", "", addr)
-                res = _nominatim(f"{alt}, Slovensko")
+                res = _nominatim(f"{alt}, {city['name']}, Slovensko", city["bbox"])
             time.sleep(1.1)
             if not res:
                 print(f"  ! geokód zlyhal: {addr}", file=sys.stderr)
                 continue
-            cache[addr] = [res[0], res[1]]
+            cache[key] = [res[0], res[1]]
             changed = True
-        lat, lon = cache[addr]
+        lat, lon = cache[key]
         r["lat"], r["lon"] = lat, lon
-        r["dist_km"] = round(_dist_km((lat, lon), CENTER), 2)
+        r["dist_km"] = round(_dist_km((lat, lon), city["center"]), 2)
     if changed:
         GEO_CACHE.write_text(json.dumps(cache, ensure_ascii=False, indent=1), encoding="utf-8")
 
@@ -1634,9 +1649,11 @@ def merge_restaurants(rests: list[dict]) -> list[dict]:
 
 # --------------------------------------------------------------------------
 
-def main() -> None:
-    print("moje-obedy.sk – zoznam reštaurácií…", file=sys.stderr)
-    slugs = moje_obedy_slugs()
+def scrape_city(city: dict) -> list[dict]:
+    """Všetky zdroje pre jedno mesto (Košice majú navyše vlastné weby, menucia.sk a Aupark)."""
+    key, name = city["key"], city["name"]
+    print(f"[{name}] moje-obedy – zoznam reštaurácií…", file=sys.stderr)
+    slugs = moje_obedy_slugs(key)
     print(f"  nájdených {len(slugs)} reštaurácií", file=sys.stderr)
 
     restaurants: list[dict] = []
@@ -1647,70 +1664,71 @@ def main() -> None:
             restaurants.append(res)
         time.sleep(0.25)
 
-    for slug in ("pizzacafenapoli", "bistromimi", "ikarus"):
-        res = scrape_menucia_menu(slug)
-        print(f"  [menucia] {slug}: {'OK, dní: ' + str(len(res['days'])) if res else 'ZLYHALO'}", file=sys.stderr)
-        if res and res["days"]:
-            restaurants.append(res)
-        time.sleep(0.25)
+    if key in KOSICE_ONLY:
+        for slug in ("pizzacafenapoli", "bistromimi", "ikarus"):
+            res = scrape_menucia_menu(slug)
+            print(f"  [menucia] {slug}: {'OK, dní: ' + str(len(res['days'])) if res else 'ZLYHALO'}", file=sys.stderr)
+            if res and res["days"]:
+                restaurants.append(res)
+            time.sleep(0.25)
 
-    res = scrape_slavia_web()
-    print(f"  [web] slavia: {'OK, dní: ' + str(len(res['days'])) if res else 'ZLYHALO'}", file=sys.stderr)
-    if res and res["days"]:
-        restaurants.append(res)
+        for fn, label in ((scrape_slavia_web, "slavia"), (scrape_podlipou_web, "podlipou"),
+                          (scrape_villaregia, "villaregia"), (scrape_centralpub, "centralpub"),
+                          (scrape_stadion, "stadion"), (scrape_kosicehotel, "kosicehotel"),
+                          (scrape_bluebell_pivaren, "pivaren bluebell")):
+            res = fn()
+            print(f"  [web] {label}: {'OK, dní: ' + str(len(res['days'])) if res else 'ZLYHALO'}", file=sys.stderr)
+            if res and res["days"]:
+                restaurants.append(res)
 
-    res = scrape_podlipou_web()
-    print(f"  [web] podlipou: {'OK, dní: ' + str(len(res['days'])) if res else 'ZLYHALO'}", file=sys.stderr)
-    if res and res["days"]:
-        restaurants.append(res)
-
-    mk = scrape_menucka_kosice()
-    print(f"  [menucka] {len(mk)} reštaurácií", file=sys.stderr)
-    restaurants.extend(mk)
-
-    res = scrape_villaregia()
-    print(f"  [web] villaregia: {'OK, dní: ' + str(len(res['days'])) if res else 'ZLYHALO'}", file=sys.stderr)
-    if res and res["days"]:
-        restaurants.append(res)
-
-    for fn, label in ((scrape_centralpub, "centralpub"), (scrape_stadion, "stadion"),
-                      (scrape_kosicehotel, "kosicehotel")):
-        res = fn()
-        print(f"  [web] {label}: {'OK, dní: ' + str(len(res['days'])) if res else 'ZLYHALO'}", file=sys.stderr)
+        res = scrape_bluebell_bistro_wolt()
+        print(f"  [wolt] bluebell bistro: {'OK, dní: ' + str(len(res['days'])) if res else 'ZLYHALO'}", file=sys.stderr)
         if res and res["days"]:
             restaurants.append(res)
 
-    res = scrape_bluebell_pivaren()
-    print(f"  [web] pivaren bluebell: {'OK, dní: ' + str(len(res['days'])) if res else 'ZLYHALO'}", file=sys.stderr)
-    if res and res["days"]:
-        restaurants.append(res)
+        au = scrape_aupark()
+        print(f"  [aupark] {len(au)} prevádzok", file=sys.stderr)
+        restaurants.extend(au)
 
-    res = scrape_bluebell_bistro_wolt()
-    print(f"  [wolt] bluebell bistro: {'OK, dní: ' + str(len(res['days'])) if res else 'ZLYHALO'}", file=sys.stderr)
-    if res and res["days"]:
-        restaurants.append(res)
-
-    au = scrape_aupark()
-    print(f"  [aupark] {len(au)} prevádzok", file=sys.stderr)
-    restaurants.extend(au)
+    if key == "kosice":
+        # menu.pravda.sk (Menučka) má spoľahlivé bloky len pre Košice – ostatné mestá vracajú košické podniky
+        mk = scrape_menucka_kosice(key)
+        print(f"  [menucka] {len(mk)} reštaurácií", file=sys.stderr)
+        restaurants.extend(mk)
 
     for r in restaurants:
-        r["top"] = r["id"] in TOP_IDS or _name_key(r.get("name")) in {"slavia", "villa regia"}
+        r["city"] = key
+    if key == "kosice":
+        for r in restaurants:
+            r["top"] = r["id"] in TOP_IDS or _name_key(r.get("name")) in {"slavia", "villa regia"}
+
     restaurants = merge_restaurants(restaurants)
     add_geo(restaurants)
-    add_contacts(restaurants)
+    if key in KOSICE_ONLY:
+        add_contacts(restaurants)
+    return restaurants
 
-    out = {
-        "generated_at": datetime.now().isoformat(timespec="seconds"),
-        "city": "Košice",
-        "restaurants": restaurants,
-    }
-    (DATA / "menus.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+
+def main() -> None:
     (ROOT / "web").mkdir(exist_ok=True)
-    (ROOT / "web" / "data.js").write_text(
-        "window.OBEDY = " + json.dumps(out, ensure_ascii=True) + ";\n", encoding="utf-8")
-    days_total = sum(len(r["days"]) for r in restaurants)
-    print(f"Hotovo: {len(restaurants)} reštaurácií, {days_total} dní menu → {DATA/'menus.json'}", file=sys.stderr)
+    for city in CITIES:
+        key = city["key"]
+        restaurants = scrape_city(city)
+        out = {
+            "generated_at": datetime.now().isoformat(timespec="seconds"),
+            "city": key,
+            "city_name": city["name"],
+            "center": {"lat": city["center"][0], "lon": city["center"][1]},
+            "restaurants": restaurants,
+        }
+        (DATA / f"menus-{key}.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+        target = ROOT / "web" / ("data.js" if key == "kosice" else f"data-{key}.js")
+        target.write_text("window.OBEDY = " + json.dumps(out, ensure_ascii=True) + ";\n", encoding="utf-8")
+        if key == "kosice":
+            (DATA / "menus.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+        days_total = sum(len(r["days"]) for r in restaurants)
+        print(f"  Hotovo [{city['name']}]: {len(restaurants)} reštaurácií, {days_total} dní menu → {target.name}", file=sys.stderr)
+    print("Všetky mestá hotové ✓", file=sys.stderr)
 
 
 if __name__ == "__main__":
