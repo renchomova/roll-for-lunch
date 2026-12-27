@@ -1,4 +1,4 @@
-const CACHE = 'obedy-kosice-v6';
+const CACHE = 'obedy-kosice-v7';
 const ASSETS = [
   './',
   './index.html',
@@ -12,7 +12,8 @@ const ASSETS = [
 self.addEventListener('install', e => {
   e.waitUntil(
     caches.open(CACHE)
-      .then(c => c.addAll(ASSETS))
+      // cache: 'reload' → obíde HTTP cache (GitHub Pages posiela max-age=600)
+      .then(c => c.addAll(ASSETS.map(u => new Request(u, { cache: 'reload' }))))
       .then(() => self.skipWaiting())
   );
 });
@@ -25,11 +26,11 @@ self.addEventListener('activate', e => {
   );
 });
 
-// network-first: online vždy čerstvé dáta, offline z cache
+// network-first s obídením HTTP cache: online vždy čerstvé súbory, offline z cache
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   e.respondWith(
-    fetch(e.request)
+    fetch(e.request, { cache: 'no-store' })
       .then(resp => {
         const copy = resp.clone();
         caches.open(CACHE).then(c => c.put(e.request, copy)).catch(() => {});
