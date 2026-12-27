@@ -192,16 +192,24 @@
     </li>`;
   }
 
+  const isJunkDish = d => /www\.|https?:\/\/|prajeme vám dobrú chuť/i.test(d.name || '');
   function groupsHTML(day) {
-    return `<div class="groups">` + (day.groups || []).map(g => `
+    return `<div class="groups">` + (day.groups || []).map(g => {
+      const dishes = (g.dishes || []).filter(d => !isJunkDish(d));
+      if (!dishes.length) return '';
+      return `
       <div class="group">
         ${g.title ? `<p class="group-title">${esc(g.title)}</p>` : ''}
-        <ul class="dishes">${(g.dishes || []).map(dishHTML).join('')}</ul>
-      </div>`).join('') + `</div>`;
+        <ul class="dishes">${dishes.map(dishHTML).join('')}</ul>
+      </div>`;
+    }).join('') + `</div>`;
   }
 
   function mapsUrl(r) {
-    const q = [r.name, r.address, 'Košice'].filter(Boolean).join(', ');
+    const addr = String(r.address || '');
+    const city = CITY_NAME || 'Košice';
+    const hasCity = addr.toLowerCase().includes(city.toLowerCase());
+    const q = [r.name, addr, hasCity ? '' : city].filter(Boolean).join(', ');
     return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
   }
 
