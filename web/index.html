@@ -49,16 +49,23 @@
 
   <section class="hero">
     <div class="wrap">
-      <p class="kicker">Denné menu · <span id="kickerCity">Košice</span></p>
-      <h1>Kam <span id="h1when">dnes</span> <span class="grad">na obed?</span></h1>
-      <p class="hero-sub">Denné menu z kvalitných miest · vyber si zo zoznamu alebo nechaj rozhodnúť náhodu</p>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="kicker">Denné menu · <span id="kickerCity">Košice</span></p>
+          <h1>Kam <span id="h1when">dnes</span> <span class="grad">na obed?</span></h1>
+          <p class="hero-sub">Denné menu z kvalitných miest · vyber si zo zoznamu alebo nechaj rozhodnúť náhodu</p>
+        </div>
 
-      <div class="hero-cta">
-        <button type="button" class="roll-btn" id="randomBtn">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><g transform="rotate(-8 12 12)"><rect x="4" y="4" width="16" height="16" rx="4.5"></rect><circle cx="8.3" cy="8.3" r="1.25" fill="currentColor" stroke="none"></circle><circle cx="15.7" cy="8.3" r="1.25" fill="currentColor" stroke="none"></circle><circle cx="12" cy="12" r="1.25" fill="currentColor" stroke="none"></circle><circle cx="8.3" cy="15.7" r="1.25" fill="currentColor" stroke="none"></circle><circle cx="15.7" cy="15.7" r="1.25" fill="currentColor" stroke="none"></circle></g></svg>
-          <span>Hoď kockou</span>
-        </button>
-        <p class="roll-sub" id="rollSub">Nevieš, čo na obed? Nechám rozhodnúť náhodu.</p>
+        <div class="roll-panel">
+          <div class="roll-panel-dice" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="76" height="76" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><g transform="rotate(-8 12 12)"><rect x="4" y="4" width="16" height="16" rx="4.5"></rect><circle cx="8.3" cy="8.3" r="1.25" fill="currentColor" stroke="none"></circle><circle cx="15.7" cy="8.3" r="1.25" fill="currentColor" stroke="none"></circle><circle cx="12" cy="12" r="1.25" fill="currentColor" stroke="none"></circle><circle cx="8.3" cy="15.7" r="1.25" fill="currentColor" stroke="none"></circle><circle cx="15.7" cy="15.7" r="1.25" fill="currentColor" stroke="none"></circle></g></svg>
+          </div>
+          <button type="button" class="roll-btn" id="randomBtn">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><g transform="rotate(-8 12 12)"><rect x="4" y="4" width="16" height="16" rx="4.5"></rect><circle cx="8.3" cy="8.3" r="1.25" fill="currentColor" stroke="none"></circle><circle cx="15.7" cy="8.3" r="1.25" fill="currentColor" stroke="none"></circle><circle cx="12" cy="12" r="1.25" fill="currentColor" stroke="none"></circle><circle cx="8.3" cy="15.7" r="1.25" fill="currentColor" stroke="none"></circle><circle cx="15.7" cy="15.7" r="1.25" fill="currentColor" stroke="none"></circle></g></svg>
+            <span>Hoď kockou</span>
+          </button>
+          <p class="roll-sub" id="rollSub">Nevieš, čo na obed? Nechám rozhodnúť náhodu.</p>
+        </div>
       </div>
 
       <div class="stats" id="stats" aria-label="Súhrn dňa">
