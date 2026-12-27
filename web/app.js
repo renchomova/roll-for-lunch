@@ -475,9 +475,30 @@
   async function searchPlaces(q) {
     renderLocList('Hľadám…');
     try {
-      let js = await nominatimSearch(q, true);
-      if (!js || !js.length) js = await nominatimSearch(q, false);
-      locResults = (js || []).map(j => ({ lat: parseFloat(j.lat), lon: parseFloat(j.lon), label: shortPlace(j) }));
+      let js = await nominatimSearch(q, true) || [];
+      if (js.length) {
+        const cn = CITY_NAME.toLowerCase();
+        const inCity = js.filter(j => {
+          const a = j.address || {};
+          return [a.city, a.town, a.village, a.municipality].some(v => String(v || '').toLowerCase() === cn);
+        });
+        if (inCity.length) js = inCity;
+        if (DATA.center) {
+          js = js.slice().sort((x, y) =>
+            kmBetween([DATA.center.lat, DATA.center.lon], [parseFloat(x.lat), parseFloat(x.lon)]) -
+            kmBetween([DATA.center.lat, DATA.center.lon], [parseFloat(y.lat), parseFloat(y.lon)]));
+        }
+      }
+      if (!js.length) js = await nominatimSearch(q, false) || [];
+      const seen = new Set();
+      locResults = [];
+      js.forEach(j => {
+        const label = shortPlace(j);
+        if (!label || seen.has(label)) return;
+        seen.add(label);
+        locResults.push({ lat: parseFloat(j.lat), lon: parseFloat(j.lon), label });
+      });
+      locResults = locResults.slice(0, 6);
     } catch (e) { locResults = []; }
     if (locInput.value.trim() !== q) return; // medzitým sa zmenil vstup
     renderLocList(locResults.length ? '' : 'Adresa sa nenašla – skús iný formát (ulica + mesto)');

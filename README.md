@@ -44,7 +44,8 @@ nahrať na GitHub Pages / Netlify / akýkoľvek statický hosting.
 
 - **Mestá:** Košice · Prešov · Žilina · Bratislava – prepínač v hlavičke (`?mesto=presov` a pod.; dáta v `web/data-<mesto>.js`)
 - **Kam dnes na obed?** – denné menu, `Všetky` (default) / `♥ Obľúbené`; zoznam zoradený od stredu mesta (alebo od adresy firmy)
-- **Poloha firmy:** zadáš adresu firmy (geokód cez Nominatim) → vzdialenosti aj zoradenie sa prerátajú od nej („x km od firmy"), uloží sa do localStorage; ✕ zruší
+- **Poloha firmy:** input s našeptávačom (Nominatim, prioritne v meste, ulica + číslo) → kliknutím vyberieš adresu, vzdialenosti aj zoradenie sa prerátajú od nej („x km od firmy"), uloží sa pre každé mesto zvlášť do localStorage; ✕ zruší (späť na vzdialenosť od centra). Zvolené mesto sa tiež pamätá.
+- **Prázdny stav:** ak mesto nemá menu na dnes/ďalšie dni, ukáže sa „naposledy publikované … · Zobraziť staršie menu" (staršie dni sa inak nezobrazujú)
 - **Zdieľať + QR:** tlačidlo v hlavičke → QR kód na aktuálnu URL (lokálne generovaný, `qrcode.min.js`), „Kopírovať odkaz" a natívne `navigator.share` („Zdieľať…")
 - **Filtre jedál:** Vegetariánske, Šalátové menu, Otvorené v nedeľu (podľa otváracích hodín), alergény – bez lepku (1), bez vajec (3), bez rýb (4), bez mlieka (7), bez orechov (8) z alergénových čísel v menu
 - dni s menu (chips) – odo dneška ďalej (staršie dni sa nezobrazujú); predvolený deň je vždy dnešok
