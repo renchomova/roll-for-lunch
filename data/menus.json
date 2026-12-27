@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T21:29:32",
+ "generated_at": "2026-12-27T22:04:01",
  "city": "kosice",
  "city_name": "Košice",
  "center": {
@@ -1984,28 +1984,28 @@
        "title": "Týždenné menu",
        "dishes": [
         {
-         "name": "FITNESS MENU: Hovädzí Hanger Steak s Pečenými Zemiakmi / Fazuľkové Struky / Chilli Jogurtový Dresing",
-         "price": "11,90 €",
-         "desc": "",
-         "meta": "150/250/50g · 7"
-        },
-        {
-         "name": "FITNESS MENU: Grilované Sous Vide Kuracie Prsia s Pečenými Zemiakmi / Fazuľkové Struky / Chilli Jogurtový Dresing",
+         "name": "FITNESS MENU: Kurací Wrap / Zelenina / Pečené Batátové Hranolky / Bylinkový Dresing",
          "price": "9,90 €",
          "desc": "",
-         "meta": "180/250/50g · 7"
+         "meta": "300/150/50g · 1,3,7"
         },
         {
-         "name": "Vyprážaný Rezeň z Bravčovej Panenky s Viedenským Šalátom",
+         "name": "FITNESS MENU: Halloumi Wrap / Zelenina / Pečené Batátové Hranolky / Bylinkový Dresing",
          "price": "9,90 €",
          "desc": "",
-         "meta": "180/300g · 1,3,7"
+         "meta": "300/150/50g · 1,3,7"
         },
         {
-         "name": "Fish & Chips / Maslový Hrášok / Domáce Zemiakové Hranolky",
-         "price": "9,90 €",
+         "name": "Hovädzí Stroganoff s Pečenými Baby Zemiakmi",
+         "price": "12,90 €",
          "desc": "",
-         "meta": "120/50/250g · 1,3,4,7"
+         "meta": "120/250g · 7,9,10"
+        },
+        {
+         "name": "Caesar Šalát s Grilovaným Kuracím Mäsom / Parmezán / Krutóny",
+         "price": "10,90 €",
+         "desc": "",
+         "meta": "180/300g · 1,3,7,10"
         }
        ]
       }
@@ -2019,28 +2019,28 @@
        "title": "Týždenné menu",
        "dishes": [
         {
-         "name": "FITNESS MENU: Hovädzí Hanger Steak s Pečenými Zemiakmi / Fazuľkové Struky / Chilli Jogurtový Dresing",
-         "price": "11,90 €",
-         "desc": "",
-         "meta": "150/250/50g · 7"
-        },
-        {
-         "name": "FITNESS MENU: Grilované Sous Vide Kuracie Prsia s Pečenými Zemiakmi / Fazuľkové Struky / Chilli Jogurtový Dresing",
+         "name": "FITNESS MENU: Kurací Wrap / Zelenina / Pečené Batátové Hranolky / Bylinkový Dresing",
          "price": "9,90 €",
          "desc": "",
-         "meta": "180/250/50g · 7"
+         "meta": "300/150/50g · 1,3,7"
         },
         {
-         "name": "Vyprážaný Rezeň z Bravčovej Panenky s Viedenským Šalátom",
+         "name": "FITNESS MENU: Halloumi Wrap / Zelenina / Pečené Batátové Hranolky / Bylinkový Dresing",
          "price": "9,90 €",
          "desc": "",
-         "meta": "180/300g · 1,3,7"
+         "meta": "300/150/50g · 1,3,7"
         },
         {
-         "name": "Fish & Chips / Maslový Hrášok / Domáce Zemiakové Hranolky",
-         "price": "9,90 €",
+         "name": "Hovädzí Stroganoff s Pečenými Baby Zemiakmi",
+         "price": "12,90 €",
          "desc": "",
-         "meta": "120/50/250g · 1,3,4,7"
+         "meta": "120/250g · 7,9,10"
+        },
+        {
+         "name": "Caesar Šalát s Grilovaným Kuracím Mäsom / Parmezán / Krutóny",
+         "price": "10,90 €",
+         "desc": "",
+         "meta": "180/300g · 1,3,7,10"
         }
        ]
       }
@@ -2054,28 +2054,28 @@
        "title": "Týždenné menu",
        "dishes": [
         {
-         "name": "FITNESS MENU: Hovädzí Hanger Steak s Pečenými Zemiakmi / Fazuľkové Struky / Chilli Jogurtový Dresing",
-         "price": "11,90 €",
-         "desc": "",
-         "meta": "150/250/50g · 7"
-        },
-        {
-         "name": "FITNESS MENU: Grilované Sous Vide Kuracie Prsia s Pečenými Zemiakmi / Fazuľkové Struky / Chilli Jogurtový Dresing",
+         "name": "FITNESS MENU: Kurací Wrap / Zelenina / Pečené Batátové Hranolky / Bylinkový Dresing",
          "price": "9,90 €",
          "desc": "",
-         "meta": "180/250/50g · 7"
+         "meta": "300/150/50g · 1,3,7"
         },
         {
-         "name": "Vyprážaný Rezeň z Bravčovej Panenky s Viedenským Šalátom",
+         "name": "FITNESS MENU: Halloumi Wrap / Zelenina / Pečené Batátové Hranolky / Bylinkový Dresing",
          "price": "9,90 €",
          "desc": "",
-         "meta": "180/300g · 1,3,7"
+         "meta": "300/150/50g · 1,3,7"
         },
         {
-         "name": "Fish & Chips / Maslový Hrášok / Domáce Zemiakové Hranolky",
-         "price": "9,90 €",
+         "name": "Hovädzí Stroganoff s Pečenými Baby Zemiakmi",
+         "price": "12,90 €",
          "desc": "",
-         "meta": "120/50/250g · 1,3,4,7"
+         "meta": "120/250g · 7,9,10"
+        },
+        {
+         "name": "Caesar Šalát s Grilovaným Kuracím Mäsom / Parmezán / Krutóny",
+         "price": "10,90 €",
+         "desc": "",
+         "meta": "180/300g · 1,3,7,10"
         }
        ]
       }
@@ -2089,28 +2089,28 @@
        "title": "Týždenné menu",
        "dishes": [
         {
-         "name": "FITNESS MENU: Hovädzí Hanger Steak s Pečenými Zemiakmi / Fazuľkové Struky / Chilli Jogurtový Dresing",
-         "price": "11,90 €",
-         "desc": "",
-         "meta": "150/250/50g · 7"
-        },
-        {
-         "name": "FITNESS MENU: Grilované Sous Vide Kuracie Prsia s Pečenými Zemiakmi / Fazuľkové Struky / Chilli Jogurtový Dresing",
+         "name": "FITNESS MENU: Kurací Wrap / Zelenina / Pečené Batátové Hranolky / Bylinkový Dresing",
          "price": "9,90 €",
          "desc": "",
-         "meta": "180/250/50g · 7"
+         "meta": "300/150/50g · 1,3,7"
         },
         {
-         "name": "Vyprážaný Rezeň z Bravčovej Panenky s Viedenským Šalátom",
+         "name": "FITNESS MENU: Halloumi Wrap / Zelenina / Pečené Batátové Hranolky / Bylinkový Dresing",
          "price": "9,90 €",
          "desc": "",
-         "meta": "180/300g · 1,3,7"
+         "meta": "300/150/50g · 1,3,7"
         },
         {
-         "name": "Fish & Chips / Maslový Hrášok / Domáce Zemiakové Hranolky",
-         "price": "9,90 €",
+         "name": "Hovädzí Stroganoff s Pečenými Baby Zemiakmi",
+         "price": "12,90 €",
          "desc": "",
-         "meta": "120/50/250g · 1,3,4,7"
+         "meta": "120/250g · 7,9,10"
+        },
+        {
+         "name": "Caesar Šalát s Grilovaným Kuracím Mäsom / Parmezán / Krutóny",
+         "price": "10,90 €",
+         "desc": "",
+         "meta": "180/300g · 1,3,7,10"
         }
        ]
       }
@@ -4273,6 +4273,108 @@
    "dist_km": 1.65
   },
   {
+   "id": "web:little-india",
+   "source": "littleindiakosice.sk + wolt",
+   "name": "Little India",
+   "address": "Kováčska 23, 040 01 Košice",
+   "url": "http://www.littleindiakosice.sk/",
+   "website": "http://www.littleindiakosice.sk/",
+   "phone": "+421 919 410 368",
+   "days": {
+    "2026-12-28": {
+     "label": "Pondelok",
+     "groups": [
+      {
+       "title": "Polievky",
+       "dishes": [
+        {
+         "name": "Rasam Soup",
+         "price": "2,30 €",
+         "desc": "",
+         "meta": ""
+        }
+       ]
+      },
+      {
+       "title": "Hlavné jedlá",
+       "dishes": [
+        {
+         "name": "Chicken Menu: Chicken Curry, Butter Chicken",
+         "price": "8,00 €",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "Vegetable Menu: Mix Vegetable Curry , Cuketa Vegetable , Paneer Butter Masala",
+         "price": "7,50 €",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "Mix menu: Chicken Madras 🌶🌶 / Butter Chicken + Mix Vegetable + Mushroom Mutter +Daal Fry+ Rice +Naan",
+         "price": "8,50 €",
+         "desc": "",
+         "meta": ""
+        }
+       ]
+      }
+     ],
+     "note": ""
+    }
+   },
+   "city": "kosice",
+   "top": false,
+   "lat": 48.7229253,
+   "lon": 21.2589761,
+   "dist_km": 0.3
+  },
+  {
+   "id": "wolt:the-punjab",
+   "source": "wolt.com",
+   "name": "The Punjab Indian Restaurant",
+   "address": "Hlavná 25, 040 01 Košice",
+   "url": "https://wolt.com/sk/svk/kosice/restaurant/the-punjab-indian-restaurant",
+   "website": "https://thepunjab.sk",
+   "phone": "+421 950 821 746",
+   "hours": "Po–Ne 11:00–21:30",
+   "days": {
+    "2026-12-30": {
+     "label": "Streda",
+     "groups": [
+      {
+       "title": "Hlavné jedlá",
+       "dishes": [
+        {
+         "name": "Kuracie menu: Chicken malwani ,rice , naan +tomato soup",
+         "price": "11,50 €",
+         "desc": "Chicken malwani ,rice , naan plus tomato soup",
+         "meta": ""
+        },
+        {
+         "name": "Vegetarianske menu: Gobhi mutter, rice , naan plus tomato soup",
+         "price": "11,50 €",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "Mix menu: Chicken malwani,Gobhi mutter ,rice ,naan plus tomato soup",
+         "price": "11,50 €",
+         "desc": "",
+         "meta": ""
+        }
+       ]
+      }
+     ],
+     "note": ""
+    }
+   },
+   "city": "kosice",
+   "top": false,
+   "lat": 48.7196885,
+   "lon": 21.259038,
+   "dist_km": 0.09
+  },
+  {
    "id": "aupark:andiamo-express",
    "source": "auparkkosice.sk",
    "name": "Andiamo Express",
@@ -4760,10 +4862,10 @@
          "meta": "2. 120g A:1,3,7"
         },
         {
-         "name": "Šampiňóny na smotane, 160g Domáca parená knedľa",
+         "name": "Grilovaný/Vyprážaný encián, 200g Hranolky, 50g Tatárska omáčka/Brusnice",
          "price": "8,00 €",
          "desc": "",
-         "meta": "3. 200g A:1,7"
+         "meta": "3. 100g A:1,3,7"
         }
        ]
       }

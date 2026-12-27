@@ -1487,6 +1487,157 @@ def _walk_find(o, key: str):
     return None
 
 
+WOLT_WEEKDAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
+
+
+def _eur_cents(p) -> str:
+    return (f"{p / 100:.2f}".replace(".", ",") + " €") if isinstance(p, (int, float)) else ""
+
+
+def _wolt_categories_items(url: str):
+    """Z Wolt stránky (query-state JSON) vráti (kategórie, položky podľa id)."""
+    r = get(url)
+    if not r:
+        return [], {}
+    soup = BeautifulSoup(r.text, "html.parser")
+    sc = soup.find("script", class_="query-state")
+    if not sc:
+        return [], {}
+    try:
+        data = json.loads(sc.string or "")
+    except ValueError:
+        return [], {}
+    cats, items = [], {}
+    for q in data.get("queries", []):
+        st = (q.get("state") or {}).get("data")
+        if isinstance(st, dict):
+            cats.extend(st.get("categories") or [])
+            for it in st.get("items") or []:
+                items[it.get("id")] = it
+    return cats, items
+
+
+def scrape_little_india() -> dict | None:
+    """Little India – vlastný web (Denné menu DD.MM.YYYY: SOUP / CHICKEN MENU / VEGETABLE MENU) + ceny z Wolt 'OBEDOVÉ MENU'."""
+    url = "http://www.littleindiakosice.sk/"
+    r = get(url)
+    if not r:
+        return None
+    soup = BeautifulSoup(r.text, "html.parser")
+    sec = soup.find(id="denneMenu")
+    if not sec:
+        return None
+    h1 = sec.find("h1")
+    m = re.search(r"(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})", h1.get_text()) if h1 else None
+    iso = f"{m.group(3)}-{int(m.group(2)):02d}-{int(m.group(1)):02d}" if m else date.today().isoformat()
+    rows = []
+    for it in sec.select(".item"):
+        h6 = it.find("h6")
+        fn = it.select_one(".fName")
+        if not h6 or not fn:
+            continue
+        key = clean(h6.get_text())
+        val = clean(fn.get_text())
+        if key and val:
+            rows.append((key, val))
+    if not rows:
+        return None
+    prices, mix_item = {}, None
+    try:
+        cats, witems = _wolt_categories_items("https://wolt.com/sk/svk/kosice/restaurant/little-india")
+        for c in cats:
+            if (c.get("slug") or "") == "obedove-menu-2":
+                for iid in c.get("item_ids") or []:
+                    wi = witems.get(iid) or {}
+                    nm = (wi.get("name") or "").lower()
+                    if isinstance(wi.get("price"), (int, float)):
+                        if "poliev" in nm:
+                            prices["soup"] = wi["price"]
+                        elif "kur" in nm or "chicken" in nm:
+                            prices["chicken"] = wi["price"]
+                        elif "mix" in nm:
+                            prices["mix"] = wi["price"]
+                            mix_item = wi
+                        elif "veg" in nm:
+                            prices["veg"] = wi["price"]
+    except Exception:
+        pass
+    polievky, hlavne = [], []
+    for key, val in rows:
+        kl = key.lower()
+        if "soup" in kl or "polievk" in kl:
+            polievky.append({"name": val, "price": _eur_cents(prices.get("soup")), "desc": "", "meta": ""})
+        else:
+            label = key.strip().rstrip(":").title()
+            price = prices.get("chicken") if ("chicken" in kl or "kurac" in kl) else prices.get("veg") if "veg" in kl else None
+            hlavne.append({"name": f"{label}: {val}", "price": _eur_cents(price), "desc": "", "meta": ""})
+    if mix_item and not any(d["name"].startswith("Mix menu:") for d in hlavne):
+        hlavne.append({"name": "Mix menu: " + clean(mix_item.get("description") or mix_item.get("name") or ""),
+                       "price": _eur_cents(mix_item.get("price")), "desc": "", "meta": ""})
+    groups = []
+    if polievky:
+        groups.append({"title": "Polievky", "dishes": polievky})
+    if hlavne:
+        groups.append({"title": "Hlavné jedlá", "dishes": hlavne})
+    if not groups:
+        return None
+    return {
+        "id": "web:little-india", "source": "littleindiakosice.sk + wolt", "name": "Little India",
+        "address": "Kováčska 23, 040 01 Košice", "url": url,
+        "website": "http://www.littleindiakosice.sk/", "phone": "+421 919 410 368",
+        "days": {iso: {"label": SK_DAY_LABELS[date.fromisoformat(iso).weekday()], "groups": groups, "note": ""}},
+    }
+
+
+def scrape_punjab_wolt() -> dict | None:
+    """The Punjab – Wolt: kategórie 'Kuracie menu <day>', 'Vegetarianske menu <day>', 'Mix menu <day>' → menu na daný deň."""
+    cats, witems = _wolt_categories_items("https://wolt.com/sk/svk/kosice/restaurant/the-punjab-indian-restaurant")
+    if not cats:
+        return None
+    today = date.today()
+    monday = today - timedelta(days=today.weekday())
+    days: dict[str, dict] = {}
+    for c in cats:
+        nm = clean(c.get("name", ""))
+        m = re.search(r"\b(" + "|".join(WOLT_WEEKDAYS) + r")\b", nm, re.I)
+        if not m:
+            continue
+        idx = WOLT_WEEKDAYS.index(m.group(1).lower())
+        d = monday + timedelta(days=idx)
+        if d < today:
+            d += timedelta(days=7)
+        iso = d.isoformat()
+        label = clean(re.sub(r"\b(" + "|".join(WOLT_WEEKDAYS) + r")\b", "", nm, flags=re.I)).strip().capitalize() or "Denné menu"
+        grp = days.setdefault(iso, {"label": SK_DAY_LABELS[d.weekday()], "groups": [], "note": ""})
+        gtitle = "Polievky" if "poliev" in label.lower() else "Hlavné jedlá"
+        g = next((x for x in grp["groups"] if x["title"] == gtitle), None)
+        if not g:
+            g = {"title": gtitle, "dishes": []}
+            grp["groups"].append(g)
+        for iid in c.get("item_ids") or []:
+            wi = witems.get(iid) or {}
+            name = clean(wi.get("name"))
+            if not name:
+                continue
+            desc = clean(wi.get("description"))
+            g["dishes"].append({
+                "name": f"{label}: {name}" if gtitle == "Hlavné jedlá" else name,
+                "price": _eur_cents(wi.get("price")),
+                "desc": desc if desc.lower() != name.lower() else "",
+                "meta": "",
+            })
+    days = {iso: v for iso, v in days.items() if any(g["dishes"] for g in v["groups"])}
+    if not days:
+        return None
+    return {
+        "id": "wolt:the-punjab", "source": "wolt.com", "name": "The Punjab Indian Restaurant",
+        "address": "Hlavná 25, 040 01 Košice",
+        "url": "https://wolt.com/sk/svk/kosice/restaurant/the-punjab-indian-restaurant",
+        "website": "https://thepunjab.sk", "phone": "+421 950 821 746",
+        "hours": "Po–Ne 11:00–21:30", "days": days,
+    }
+
+
 def scrape_bakos_bistro() -> dict | None:
     """Bakoš Bistro – vlastný web (bakosbistro.sk/menu/): sekcia #obedove-menu (tabuľka jedál)."""
     url = "https://www.bakosbistro.sk/menu/"
@@ -1753,6 +1904,8 @@ GEO_CACHE = DATA / "geocode.json"
 GEO_SEED = {
     "Myslavská cesta 2/B, 040 16 Košice": [48.7005769, 21.2229588],
     "Južná trieda 48 (Fabrika), 040 01 Košice": [48.7057584, 21.2626505],
+    "Kováčska 23, 040 01 Košice": [48.7229253, 21.2589761],
+    "Hlavná 25, 040 01 Košice": [48.7196885, 21.259038],
 }
 
 
@@ -1874,7 +2027,8 @@ def scrape_city(city: dict) -> list[dict]:
         for fn, label in ((scrape_slavia_web, "slavia"), (scrape_podlipou_web, "podlipou"),
                           (scrape_villaregia, "villaregia"), (scrape_centralpub, "centralpub"),
                           (scrape_stadion, "stadion"), (scrape_kosicehotel, "kosicehotel"),
-                          (scrape_bakos_bistro, "bakos bistro"), (scrape_bluebell_pivaren, "pivaren bluebell")):
+                          (scrape_bakos_bistro, "bakos bistro"), (scrape_bluebell_pivaren, "pivaren bluebell"),
+                          (scrape_little_india, "little india"), (scrape_punjab_wolt, "the punjab wolt")):
             res = fn()
             print(f"  [web] {label}: {'OK, dní: ' + str(len(res['days'])) if res else 'ZLYHALO'}", file=sys.stderr)
             if res and res["days"]:
