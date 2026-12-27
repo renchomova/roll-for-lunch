@@ -1513,11 +1513,13 @@ def scrape_bolt_venue(page_url: str, rid: str, name: str, address: str, *, websi
     if not groups:
         return None
     today = date.today()
-    monday = (today + timedelta(days=7 - today.weekday())) if today.weekday() >= 5 else (today - timedelta(days=today.weekday()))
+    # týždenné menu platí od dnes do najbližšieho piatka (cez víkend teda do piatka budúceho týždňa)
+    end = today + timedelta(days=(4 - today.weekday()) % 7)
     days = {}
-    for i in range(5):
-        dd = monday + timedelta(days=i)
-        days[dd.isoformat()] = {"label": SK_DAY_LABELS[i], "groups": groups, "note": "Týždenné menu (Bolt Food)"}
+    dd = today
+    while dd <= end:
+        days[dd.isoformat()] = {"label": SK_DAY_LABELS[dd.weekday()], "groups": groups, "note": "Týždenné menu (Bolt Food)"}
+        dd += timedelta(days=1)
     return {"id": rid, "source": "food.bolt.eu", "name": name, "address": address, "url": page_url,
             "days": days, "weekly": True, "hours": hours, "website": website,
             "phone": phone, "email": email}
