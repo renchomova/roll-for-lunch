@@ -17,10 +17,10 @@ else
   git push -u origin main
 fi
 
-# zapni GitHub Pages: branch main, priečinok /web
+# zapni GitHub Pages cez Actions (build_type=workflow) – deploy rieši .github/workflows/pages.yml
 if ! gh api "repos/$OWNER/$REPO/pages" >/dev/null 2>&1; then
   gh api --method POST "repos/$OWNER/$REPO/pages" \
-    -f "source[branch]=main" -f "source[path]=/web" >/dev/null || true
+    -f build_type=workflow >/dev/null || true
 fi
 
 # Actions potrebuje povolenie zapisovať (GITHUB_TOKEN) – default je zapnuté pre nové repá,
