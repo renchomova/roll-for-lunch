@@ -42,3 +42,28 @@ jobs:
             git commit -m "chore: obnova menu $(date -u +'%Y-%m-%d %H:%M UTC')"
             git push
           fi
+
+  # push z GITHUB_TOKEN-u nespúšťa iné workflow → deploy beží ako súčasť tohto workflow
+  deploy:
+    needs: refresh
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
