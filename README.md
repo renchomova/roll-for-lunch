@@ -62,8 +62,8 @@ Web je čisto statický (bez buildu). Dáta obnovuje **GitHub Actions** (`.githu
 
 **Prvotné nastavenie (raz):**
 1. Prihlás sa do GitHub CLI: `gh auth login` (vyber GitHub.com → HTTPS → Login with a web browser).
-2. Spusť `./publish.sh` — vytvorí repo `obedy-kosice`, pushne kód a zapne GitHub Pages (branch `main`, priečinok `/web`).
-3. Stránka bude na `https://<tvoj-username>.github.io/obedy-kosice/` (build trvá ~1 min).
+2. Spusť `./publish.sh` — vytvorí repo `obedy-kosice`, pushne kód a zapne GitHub Pages (`build_type=workflow`, deploy rieši `.github/workflows/pages.yml` z priečinka `web/`).
+3. Stránka bude na `https://<tvoj-username>.github.io/obedy-kosice/` (build trvá ~1 min). Teraz beží na **https://renchomova.github.io/obedy-kosice/**.
 4. Na mobile otvor odkaz → **Pridať na plochu** → máš appku (fullscreen, ikona, offline).
 
 Alternatívy: **Netlify Drop** (<https://app.netlify.com/drop>, pretiahni `web/`), **Cloudflare Pages** (direct upload `web/`), lokálne `python3 -m http.server 8123 --directory web`.
