@@ -27,6 +27,11 @@
   // predvolený deň je vždy dnešok (staršie dni sa nezobrazujú)
   const state = { date: TODAY, mode: 'all', maxPrice: null, query: '', veg: false, salad: false, sun: false, allergen: '' };
 
+  // deep link: ?r=<id>&d=<iso> (zdieľanie konkrétnej reštaurácie / dňa)
+  const QP = new URLSearchParams(location.search);
+  if (QP.get('d') && /^\d{4}-\d{2}-\d{2}$/.test(QP.get('d')) && DATES.includes(QP.get('d'))) state.date = QP.get('d');
+  let pendingHighlight = QP.get('r') || '';
+
   // poloha firmy (voliteľná) – vzdialenosti sa počítajú od nej; ukladá sa pre každé mesto zvlášť
   const LOC_KEY = 'obedy-kosice-origin-' + CITY_KEY;
   let origin = null;
@@ -127,7 +132,7 @@
     statCount = $('#statCount'), statNear = $('#statNear'), statPrice = $('#statPrice'),
     citySel = $('#citySel'), dietChips = $('#dietChips'), allergenSel = $('#allergenSel'),
     locInput = $('#locInput'), locClear = $('#locClear'),
-    againBtn = $('#againBtn'), closeBtn = $('#closeBtn');
+    againBtn = $('#againBtn'), pickerShare = $('#pickerShare'), closeBtn = $('#closeBtn');
 
   // mesto (Košice / Prešov / Žilina / Bratislava)
   $('#brandCity').textContent = CITY_NAME;
@@ -268,6 +273,7 @@
       const isFav = favs.has(r.id);
       const card = document.createElement('article');
       card.className = 'card';
+      card.dataset.rid = r.id;
       card.style.animationDelay = Math.min(idx, 12) * 22 + 'ms';
       card.innerHTML = `
         <div class="card-head">
@@ -285,13 +291,24 @@
           <div class="foot-row">
             <span class="day-hours">${esc(day.label || '')}${day.hours ? ' · ' + esc(day.hours) : ''}</span>
             <span class="foot-links">
+              ${r.website ? `<a class="pill web" href="${esc(r.website)}" target="_blank" rel="noopener" title="Web reštaurácie">Web ↗</a>` : ''}
               ${r.phone ? `<a class="pill tel" href="tel:${phoneHref(r.phone)}" title="Zavolať a rezervovať">${PHONE_SVG}${esc(r.phone)}</a>` : ''}
               <a class="pill map" href="${esc(mapsUrl(r))}" target="_blank" rel="noopener">Mapa ↗</a>
+              <button type="button" class="pill share-btn" data-share="${esc(r.id)}" title="Zdieľať toto menu">Zdieľať</button>
             </span>
           </div>
         </div>`;
       list.appendChild(card);
     });
+
+    if (pendingHighlight) {
+      const el = list.querySelector(`[data-rid="${(window.CSS && CSS.escape) ? CSS.escape(pendingHighlight) : pendingHighlight}"]`);
+      if (el) {
+        el.classList.add('flash');
+        setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'center' }), 60);
+      }
+      pendingHighlight = '';
+    }
   }
 
   /* ---------- random picker ---------- */
@@ -334,8 +351,11 @@
     startRoll();
   }
 
+  let currentWinner = null;
+
   function showWinner(r) {
     const day = r.days[state.date];
+    currentWinner = r;
     rollEl.hidden = true;
     resultEl.hidden = false;
     pickerTitle.textContent = r.name;
@@ -360,6 +380,7 @@
 
   randomBtn.addEventListener('click', openPicker);
   againBtn.addEventListener('click', startRoll);
+  pickerShare.addEventListener('click', () => { if (currentWinner) shareRestaurant(currentWinner, true); });
   closeBtn.addEventListener('click', closePicker);
   overlay.addEventListener('click', e => { if (e.target === overlay) closePicker(); });
   document.addEventListener('keydown', e => {
@@ -430,6 +451,7 @@
     const parts = String(j.display_name || '').split(',').map(s => s.trim()).filter(Boolean);
     return parts.slice(0, 2).join(', ') || j.display_name || '';
   }
+  const deaccent = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   function cityViewbox() {
     const c = DATA.center;
     if (!c || typeof c.lat !== 'number') return '';
@@ -439,6 +461,15 @@
     let url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=6&countrycodes=sk&q=' + encodeURIComponent(q);
     const vb = cityViewbox();
     if (bounded && vb) url += '&viewbox=' + vb + '&bounded=1';
+    const res = await fetch(url, { headers: { 'Accept-Language': 'sk,sk;q=0.9' } });
+    return await res.json();
+  }
+  async function nominatimStructured(q, city) {
+    const street = q.split(',')[0].trim();
+    let url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=6&countrycodes=sk'
+      + '&country=Slovensko&city=' + encodeURIComponent(city) + '&street=' + encodeURIComponent(street);
+    const vb = cityViewbox();
+    if (vb) url += '&viewbox=' + vb + '&bounded=1';
     const res = await fetch(url, { headers: { 'Accept-Language': 'sk,sk;q=0.9' } });
     return await res.json();
   }
@@ -474,34 +505,42 @@
   }
   async function searchPlaces(q) {
     renderLocList('Hľadám…');
-    try {
-      let js = await nominatimSearch(q, true) || [];
-      if (js.length) {
-        const cn = CITY_NAME.toLowerCase();
-        const inCity = js.filter(j => {
-          const a = j.address || {};
-          return [a.city, a.town, a.village, a.municipality].some(v => String(v || '').toLowerCase() === cn);
+    const qn = deaccent(q).replace(/\s+/g, ' ').trim();
+    const cn = normText(deaccent(CITY_NAME));
+    const qCity = normText(qn).includes(cn) ? qn : qn + ' ' + deaccent(CITY_NAME);
+    let js = [];
+    for (const v of [qCity, qn, q]) {
+      js = await nominatimSearch(v, true) || [];
+      if (js.length) break;
+    }
+    if (!js.length) js = await nominatimStructured(qn, CITY_NAME) || [];
+    if (!js.length) js = await nominatimSearch(qCity, false) || [];
+    if (js.length) {
+      const inCity = js.filter(j => {
+        const a = j.address || {};
+        return [a.city, a.town, a.village, a.municipality, a.city_district].some(v => {
+          const s = normText(v);
+          return s && (s === cn || s.startsWith(cn + '-') || s.startsWith(cn + ' '));
         });
-        if (inCity.length) js = inCity;
-        if (DATA.center) {
-          js = js.slice().sort((x, y) =>
-            kmBetween([DATA.center.lat, DATA.center.lon], [parseFloat(x.lat), parseFloat(x.lon)]) -
-            kmBetween([DATA.center.lat, DATA.center.lon], [parseFloat(y.lat), parseFloat(y.lon)]));
-        }
-      }
-      if (!js.length) js = await nominatimSearch(q, false) || [];
-      const seen = new Set();
-      locResults = [];
-      js.forEach(j => {
-        const label = shortPlace(j);
-        if (!label || seen.has(label)) return;
-        seen.add(label);
-        locResults.push({ lat: parseFloat(j.lat), lon: parseFloat(j.lon), label });
       });
-      locResults = locResults.slice(0, 6);
-    } catch (e) { locResults = []; }
+      if (inCity.length) js = inCity;
+      if (DATA.center) {
+        js = js.slice().sort((x, y) =>
+          kmBetween([DATA.center.lat, DATA.center.lon], [parseFloat(x.lat), parseFloat(x.lon)]) -
+          kmBetween([DATA.center.lat, DATA.center.lon], [parseFloat(y.lat), parseFloat(y.lon)]));
+      }
+    }
+    const seen = new Set();
+    locResults = [];
+    js.forEach(j => {
+      const label = shortPlace(j);
+      if (!label || seen.has(label)) return;
+      seen.add(label);
+      locResults.push({ lat: parseFloat(j.lat), lon: parseFloat(j.lon), label });
+    });
+    locResults = locResults.slice(0, 6);
     if (locInput.value.trim() !== q) return; // medzitým sa zmenil vstup
-    renderLocList(locResults.length ? '' : 'Adresa sa nenašla – skús iný formát (ulica + mesto)');
+    renderLocList(locResults.length ? '' : 'Adresa sa nenašla – skús iný formát (ulica + číslo + mesto)');
   }
   locInput.addEventListener('input', () => {
     const q = locInput.value.trim();
@@ -537,7 +576,8 @@
   // --- zdieľanie + QR ----------------------------------------------------
   const shareBtn = $('#shareBtn'), shareOverlay = $('#share'), qrBox = $('#qrBox'),
     shareUrlEl = $('#shareUrl'), shareCopy = $('#shareCopy'), shareNative = $('#shareNative'),
-    shareClose = $('#shareClose');
+    shareClose = $('#shareClose'), shareTitleEl = $('#shareTitle'), shareTextEl = $('#shareText');
+  let shareData = { title: 'Pošli kolegovi na obed', text: '', url: '' };
   const currentUrl = () => location.href.split('#')[0];
   function renderQr(url) {
     try {
@@ -545,30 +585,62 @@
       qrBox.innerHTML = qr.createSvgTag({ cellSize: 6, margin: 2, scalable: true });
     } catch (e) { qrBox.textContent = 'QR kód sa nepodarilo vygenerovať'; }
   }
-  shareBtn.addEventListener('click', () => {
-    const url = currentUrl();
-    shareUrlEl.textContent = url;
-    renderQr(url);
+  function openShare(data) {
+    shareData = Object.assign({ title: 'Pošli kolegovi na obed', text: '', url: currentUrl() }, data || {});
+    shareTitleEl.textContent = shareData.title;
+    shareTextEl.textContent = shareData.text;
+    shareTextEl.hidden = !shareData.text;
+    shareUrlEl.textContent = shareData.url;
+    renderQr(shareData.url);
     shareNative.hidden = !navigator.share;
-    shareCopy.textContent = 'Kopírovať odkaz';
+    shareCopy.textContent = shareData.text ? 'Kopírovať text' : 'Kopírovať odkaz';
     shareOverlay.hidden = false;
-  });
+  }
+  shareBtn.addEventListener('click', () => openShare());
   shareClose.addEventListener('click', () => { shareOverlay.hidden = true; });
   shareOverlay.addEventListener('click', e => { if (e.target === shareOverlay) shareOverlay.hidden = true; });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && !shareOverlay.hidden) shareOverlay.hidden = true;
   });
   shareCopy.addEventListener('click', async () => {
-    const url = currentUrl();
+    const payload = shareData.text ? shareData.text + '\n' + shareData.url : shareData.url;
     try {
-      await navigator.clipboard.writeText(url);
+      await navigator.clipboard.writeText(payload);
       shareCopy.textContent = 'Skopírované ✓';
-      setTimeout(() => { shareCopy.textContent = 'Kopírovať odkaz'; }, 1600);
-    } catch (e) { window.prompt('Skopíruj odkaz:', url); }
+      setTimeout(() => { shareCopy.textContent = shareData.text ? 'Kopírovať text' : 'Kopírovať odkaz'; }, 1600);
+    } catch (e) { window.prompt('Skopíruj:', payload); }
   });
   shareNative.addEventListener('click', async () => {
-    try { await navigator.share({ title: 'Obedy ' + CITY_NAME, text: 'Kam dnes na obed?', url: currentUrl() }); }
+    try { await navigator.share({ title: shareData.title, text: shareData.text || undefined, url: shareData.url }); }
     catch (e) { /* zrušené */ }
+  });
+
+  function dishSummary(day, limit) {
+    const ds = [];
+    ((day && day.groups) || []).forEach(g => (g.dishes || []).forEach(d => {
+      if (d && d.name && d.name.replace(/[.\s·…\-–—,;:()]/g, '').length >= 2) ds.push(d.name + (d.price ? ' (' + d.price + ')' : ''));
+    }));
+    const shown = ds.slice(0, limit || 4);
+    return shown.join(' · ') + (ds.length > shown.length ? ' …' : '');
+  }
+  function shareRestaurant(r, fromRandom) {
+    const day = r.days[state.date] || {};
+    const dstr = state.date === TODAY ? 'dnes' : dateShort(state.date);
+    const addr = r.address ? ' – ' + r.address : '';
+    const lead = fromRandom
+      ? `Dnes mi náhodný výber vybral: ${r.name}${addr}`
+      : `${r.name}${addr}`;
+    const text = `${lead}\nMenu ${dstr}: ${dishSummary(day, 4) || 'neuvedené'}`;
+    const base = currentUrl();
+    const sep = base.includes('?') ? '&' : '?';
+    const url = base + sep + 'r=' + encodeURIComponent(r.id) + '&d=' + state.date;
+    openShare({ title: fromRandom ? 'Dnes mi vyšlo…' : r.name, text, url });
+  }
+  list.addEventListener('click', e => {
+    const sb = e.target.closest('button[data-share]');
+    if (!sb) return;
+    const r = REST.find(x => x.id === sb.dataset.share);
+    if (r) shareRestaurant(r, false);
   });
 
   list.addEventListener('click', e => {
