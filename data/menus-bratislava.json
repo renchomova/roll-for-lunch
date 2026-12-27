@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T21:09:05",
+ "generated_at": "2026-12-27T21:16:55",
  "city": "bratislava",
  "city_name": "Bratislava",
  "center": {
@@ -7,6 +7,158 @@
   "lon": 17.108
  },
  "restaurants": [
+  {
+   "id": "mo:werk",
+   "source": "moje-obedy.sk",
+   "name": "WERK",
+   "address": "Bottova 1, 811 09 Bratislava",
+   "url": "https://moje-obedy.sk/menus/werk.html",
+   "days": {
+    "2026-12-21": {
+     "label": "Pondelok",
+     "groups": [
+      {
+       "title": "Polievky",
+       "dishes": [
+        {
+         "name": "krém z pečenej mrkvy",
+         "price": "3,20 €",
+         "desc": "kokosové mlieko, zázvor, tekvicové semienka",
+         "meta": "0,25 l"
+        }
+       ]
+      },
+      {
+       "title": "Hlavné jedlá",
+       "dishes": [
+        {
+         "name": "grilovaná marinovaná cuketa",
+         "price": "10,10 €",
+         "desc": "šalát z pšeničného bulguru, paradajky, petržlenová vňať, feta dressing",
+         "meta": "300 g A:1, 7"
+        },
+        {
+         "name": "trhané hovädzie plece",
+         "price": "13,90 €",
+         "desc": "jazmínová ryža, vajce, mrkvové kimchi",
+         "meta": "350 g A:3, 10"
+        }
+       ]
+      }
+     ],
+     "note": ""
+    },
+    "2026-12-22": {
+     "label": "Utorok",
+     "groups": [
+      {
+       "title": "Polievky",
+       "dishes": [
+        {
+         "name": "krém z pečenej mrkvy",
+         "price": "3,20 €",
+         "desc": "kokosové mlieko, zázvor, tekvicové semienka",
+         "meta": "0,25 l"
+        }
+       ]
+      },
+      {
+       "title": "Hlavné jedlá",
+       "dishes": [
+        {
+         "name": "pečená brokolica",
+         "price": "10,20 €",
+         "desc": "zemiakové pyré, curry omáčka, tekvicové semiačka",
+         "meta": "300 g A:7"
+        },
+        {
+         "name": "pečené kačacie stehná",
+         "price": "14,30 €",
+         "desc": "žemľová knedľa, červená kapusta",
+         "meta": "350 g A:1, 3, 7"
+        }
+       ]
+      }
+     ],
+     "note": ""
+    },
+    "2026-12-23": {
+     "label": "Streda",
+     "groups": [
+      {
+       "title": "Polievky",
+       "dishes": [
+        {
+         "name": "krém z pečenej mrkvy",
+         "price": "3,20 €",
+         "desc": "kokosové mlieko, zázvor, tekvicové semienka",
+         "meta": "0,25 l"
+        }
+       ]
+      },
+      {
+       "title": "Hlavné jedlá",
+       "dishes": [
+        {
+         "name": "zemiakové gnocchi",
+         "price": "9,50 €",
+         "desc": "hrášok, cuketa, špenát, šalviové maslo, pecorino syr",
+         "meta": "300 g A:1, 3, 7"
+        },
+        {
+         "name": "grilované kuracie stehná na citrónoch",
+         "price": "12,50 €",
+         "desc": "pečené zemiaky, medová cibuľa, rozmarín",
+         "meta": "350 g A:12"
+        }
+       ]
+      }
+     ],
+     "note": ""
+    },
+    "2026-12-24": {
+     "label": "Štvrtok",
+     "groups": [
+      {
+       "title": "Polievky",
+       "dishes": [
+        {
+         "name": "krém z pečenej mrkvy",
+         "price": "3,20 €",
+         "desc": "kokosové mlieko, zázvor, tekvicové semienka",
+         "meta": "0,25 l"
+        }
+       ]
+      }
+     ],
+     "note": ""
+    },
+    "2026-12-25": {
+     "label": "Piatok",
+     "groups": [
+      {
+       "title": "Polievky",
+       "dishes": [
+        {
+         "name": "krém z pečenej mrkvy",
+         "price": "3,20 €",
+         "desc": "kokosové mlieko, zázvor, tekvicové semienka",
+         "meta": "0,25 l"
+        }
+       ]
+      }
+     ],
+     "note": ""
+    }
+   },
+   "weekly": false,
+   "phone": "+421 910 434 887",
+   "website": "https://www.werkbratislava.sk/werk-daily/",
+   "city": "bratislava",
+   "lat": 48.1436522,
+   "lon": 17.1254518,
+   "dist_km": 1.3
+  },
   {
    "id": "mo:como-eurovea",
    "source": "moje-obedy.sk",

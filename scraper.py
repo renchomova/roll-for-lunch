@@ -594,6 +594,151 @@ def _mo_contacts(soup: BeautifulSoup) -> tuple[str, str]:
     return "", ""
 
 
+def _money_werk(text: str) -> str:
+    s = clean(text)
+    m = re.search(r"(\d+(?:[.,]\s?\d+)?)\s*€", s)
+    if not m:
+        return s
+    val = re.sub(r"\s+", "", m.group(1)).replace(".", ",")
+    return val + " €"
+
+
+def _parse_moje_werk(soup: BeautifulSoup) -> dict[str, dict]:
+    """Šablóna K (Werk Bratislava): section.weekly (polievky) + section.day (.row.head .date, .row.item .dish/.al/.w/.p)."""
+
+    def row_item(row):
+        dish = row.select_one(".dish")
+        if not dish:
+            return None
+        b = dish.find("b")
+        name = clean(b.get_text()) if b else clean(dish.get_text())
+        desc_el = dish.select_one(".desc")
+        desc = clean(desc_el.get_text()) if desc_el else ""
+        al_el = row.select_one(".al")
+        al = re.sub(r"^[^\d]*", "", clean(al_el.get_text())).strip(" )(") if al_el else ""
+        w_el = row.select_one(".w")
+        w = clean(w_el.get_text()) if w_el else ""
+        p_el = row.select_one(".p")
+        price = _money_werk(p_el.get_text("")) if p_el else ""
+        if not name:
+            return None
+        return {"name": name, "price": price, "desc": desc,
+                "meta": " ".join(x for x in [w, ("A:" + al) if al else ""] if x)}
+
+    weekly = [d for row in soup.select("section.weekly .row.item") if (d := row_item(row))]
+    days: dict[str, dict] = {}
+    for sec in soup.select("section.day"):
+        head = sec.select_one(".row.head")
+        dd = head.select_one(".date") if head else None
+        iso = parse_sk_date(clean(dd.get_text())) if dd else None
+        if not iso:
+            continue
+        h2 = head.find("h2")
+        groups = []
+        if weekly:
+            groups.append({"title": "Polievky", "dishes": weekly})
+        mains = [d for row in sec.select(".row.item") if (d := row_item(row))]
+        if mains:
+            groups.append({"title": "Hlavné jedlá", "dishes": mains})
+        if groups:
+            days[iso] = {"label": clean(h2.get_text()) if h2 else SK_DAY_LABELS[date.fromisoformat(iso).weekday()],
+                         "groups": groups, "note": ""}
+    return days
+
+
+def _parse_moje_kantina(soup: BeautifulSoup) -> dict[str, dict]:
+    """Šablóna L (Kantína Poštová Žilina): header .week '21.12.2026 – 23.12.2026' + .days section.day (h2 deň, li .name/.al/.price, .label)."""
+    week = soup.select_one(".week")
+    iso_start = parse_sk_date(clean(week.get_text())) if week else None
+    if not iso_start:
+        return {}
+    days: dict[str, dict] = {}
+    start = date.fromisoformat(iso_start)
+    secs = soup.select(".days section.day")
+    for i, sec in enumerate(secs):
+        h2 = sec.find("h2")
+        d = start + timedelta(days=i)
+        buckets: dict[str, list] = {}
+        for li in sec.select("li"):
+            nm = li.select_one(".name")
+            if not nm:
+                continue
+            al_el = nm.select_one(".al")
+            al = clean(al_el.get_text()) if al_el else ""
+            name = clean(nm.get_text())
+            if al:
+                name = clean(name.replace(al, ""))
+            no = ""
+            m = re.match(r"^(\d+)[\.,:]\s*", name)
+            if m:
+                no = "M" + m.group(1)
+                name = name[m.end():]
+            name = clean(name)
+            if not name:
+                continue
+            price_el = li.select_one(".price")
+            price = clean(price_el.get_text()) if price_el else ""
+            lab_el = li.select_one(".label")
+            lab = clean(lab_el.get_text()) if lab_el else ""
+            title = "Polievky" if ("poliev" in lab.lower() or (not price and lab)) else "Hlavné jedlá"
+            buckets.setdefault(title, []).append({
+                "name": name, "price": price, "desc": "",
+                "meta": " ".join(x for x in [no, ("A:" + al) if al else ""] if x),
+            })
+        groups = [{"title": t, "dishes": ds} for t, ds in buckets.items() if ds]
+        if groups:
+            days[d.isoformat()] = {
+                "label": clean(h2.get_text()) if h2 else SK_DAY_LABELS[d.weekday()],
+                "groups": groups, "note": "",
+            }
+    return days
+
+
+def _parse_moje_brejk(soup: BeautifulSoup) -> dict[str, dict]:
+    """Šablóna M (Brejk Bistro Prešov): .grid article.day (h2.day-name 'Pondelok 21.12.'), .section-label, li.item (.item-name/.item-allergens, .item-qty, .item-price)."""
+    days: dict[str, dict] = {}
+    for art in soup.select("article.day"):
+        h2 = art.select_one(".day-name")
+        if not h2:
+            continue
+        h2txt = clean(h2.get_text(" "))
+        iso = parse_short_date(h2txt)
+        if not iso:
+            continue
+        label = re.sub(r"\s*[×x]?\s*\d{1,2}\.\s*\d{1,2}\.?\s*$", "", h2txt).strip() or SK_DAY_LABELS[date.fromisoformat(iso).weekday()]
+        buckets: dict[str, list] = {}
+        cur_title = "Hlavné jedlá"
+        for el in art.find_all(["div", "ul"]):
+            cls = el.get("class") or []
+            if el.name == "div" and "section-label" in cls:
+                cur_title = "Polievky" if "polievk" in clean(el.get_text()).lower() else "Hlavné jedlá"
+            elif el.name == "ul" and "items" in cls:
+                for li in el.select("li.item"):
+                    nm = li.select_one(".item-name")
+                    if not nm:
+                        continue
+                    al_el = nm.select_one(".item-allergens")
+                    al = clean(al_el.get_text()) if al_el else ""
+                    name = clean(nm.get_text())
+                    if al:
+                        name = clean(name.replace(al, ""))
+                    if not name:
+                        continue
+                    price_el = li.select_one(".item-price")
+                    q_el = li.select_one(".item-qty")
+                    buckets.setdefault(cur_title, []).append({
+                        "name": name,
+                        "price": clean(price_el.get_text()) if price_el else "",
+                        "desc": "",
+                        "meta": " ".join(x for x in [clean(q_el.get_text()) if q_el else "",
+                                                     ("A:" + al) if al else ""] if x),
+                    })
+        groups = [{"title": t, "dishes": ds} for t, ds in buckets.items() if ds]
+        if groups:
+            days[iso] = {"label": label, "groups": groups, "note": ""}
+    return days
+
+
 def scrape_moje_obedy_menu(slug: str) -> dict | None:
     url = f"{MO_BASE}/menus/{slug}.html"
     r = get(url)
@@ -619,6 +764,7 @@ def scrape_moje_obedy_menu(slug: str) -> dict | None:
         _parse_moje_days, _parse_moje_course, _parse_moje_dishmain, _parse_moje_vicolo,
         _parse_moje_weekly, _parse_moje_rptext, _parse_moje_frank, _parse_moje_restike,
         _parse_moje_podlipou, _parse_moje_bistrov,
+        _parse_moje_werk, _parse_moje_kantina, _parse_moje_brejk,
     ):
         cand = parser(soup)
         if any(g["dishes"] for day in cand.values() for g in day.get("groups", [])):

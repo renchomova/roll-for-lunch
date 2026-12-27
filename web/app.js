@@ -27,8 +27,8 @@
   // predvolený deň je vždy dnešok (staršie dni sa nezobrazujú)
   const state = { date: TODAY, mode: 'all', maxPrice: null, query: '', veg: false, salad: false, sun: false, allergen: '' };
 
-  // poloha firmy (voliteľná) – vzdialenosti sa počítajú od nej
-  const LOC_KEY = 'obedy-kosice-origin';
+  // poloha firmy (voliteľná) – vzdialenosti sa počítajú od nej; ukladá sa pre každé mesto zvlášť
+  const LOC_KEY = 'obedy-kosice-origin-' + CITY_KEY;
   let origin = null;
   try { origin = JSON.parse(localStorage.getItem(LOC_KEY) || 'null'); } catch (e) { origin = null; }
   function kmBetween(a, b) {
@@ -136,6 +136,7 @@
   citySel.value = CITY_KEY;
   citySel.addEventListener('change', () => {
     const k = citySel.value;
+    try { localStorage.setItem('obedy-kosice-city', k); } catch (e) { /* ignore */ }
     location.href = location.pathname + (k === 'kosice' ? '' : '?mesto=' + k);
   });
 
@@ -195,11 +196,14 @@
 
   function renderDaybar() {
     daybar.innerHTML = '';
-    DATES.filter(iso => iso >= TODAY).forEach(iso => {
+    const shown = DATES.filter(iso => iso >= TODAY);
+    if (state.date < TODAY && DATES.includes(state.date)) shown.unshift(state.date);
+    shown.forEach(iso => {
       const b = document.createElement('button');
       b.type = 'button';
       b.textContent = chipLabel(iso);
       if (iso === state.date) b.classList.add('active');
+      if (iso < TODAY) b.classList.add('past');
       b.addEventListener('click', () => { state.date = iso; render(); });
       daybar.appendChild(b);
     });
@@ -241,11 +245,22 @@
     list.innerHTML = '';
     empty.hidden = eligible.length > 0;
     if (!eligible.length) {
-      empty.textContent = state.mode === 'fav'
-        ? 'Zatiaľ nemáš žiadne obľúbené – klikni na ♥ na karte reštaurácie.'
-        : state.maxPrice
-          ? 'V tejto cene dnes nič nemáme. Skús vyššiu cenu alebo iný deň.'
-          : 'Na tento deň zatiaľ nemáme žiadne menu. Skús iný deň alebo prepni na „Všetky“.';
+      const future = DATES.filter(iso => iso >= TODAY);
+      const past = DATES.filter(iso => iso < TODAY);
+      if (state.mode === 'fav') {
+        empty.textContent = 'Zatiaľ nemáš žiadne obľúbené – klikni na ♥ na karte reštaurácie.';
+      } else if (state.maxPrice || state.query || state.veg || state.salad || state.sun || state.allergen) {
+        empty.textContent = 'Pri týchto filtroch nič nemáme. Skús zrušiť filter alebo iný deň.';
+      } else if (!future.length && past.length) {
+        const last = past[past.length - 1];
+        empty.innerHTML = `Pre ${esc(CITY_NAME)} zatiaľ nie sú zverejnené menu na dnes ani na ďalšie dni.<br>Naposledy publikované: <b>${esc(dateShort(last))}</b> · <button type="button" class="link-btn" id="showOldBtn">Zobraziť staršie menu</button>`;
+        const oldBtn = empty.querySelector('#showOldBtn');
+        if (oldBtn) oldBtn.addEventListener('click', () => { state.date = last; render(); });
+      } else if (!future.length) {
+        empty.textContent = `Pre ${esc(CITY_NAME)} zatiaľ nie sú zverejnené žiadne menu. Skús to znova neskôr.`;
+      } else {
+        empty.textContent = 'Na tento deň zatiaľ nemáme žiadne menu. Skús iný deň vyššie.';
+      }
     }
 
     eligible.forEach((r, idx) => {
@@ -386,7 +401,9 @@
     render();
   });
 
-  // --- poloha firmy ------------------------------------------------------
+  // --- poloha firmy (autocomplete cez Nominatim) -------------------------
+  const locList = $('#locList');
+  let locResults = [], locTimer = null, locActive = -1;
   function saveOrigin() {
     try {
       if (origin) localStorage.setItem(LOC_KEY, JSON.stringify(origin));
@@ -396,32 +413,103 @@
   function syncLocUI() {
     locClear.hidden = !origin;
     locInput.value = origin && origin.label ? origin.label : '';
-    locInput.placeholder = origin ? 'Poloha firmy nastavená' : 'Adresa firmy – vzdialenosť od firmy';
   }
-  async function setOriginFromQuery(q) {
-    locInput.value = q;
-    origin = null; saveOrigin();
-    locInput.placeholder = 'Hľadám adresu…';
+  function hideLocList() {
+    locList.hidden = true;
+    locList.innerHTML = '';
+    locResults = [];
+    locActive = -1;
+  }
+  function shortPlace(j) {
+    const a = j.address || {};
+    const road = a.road || a.pedestrian || a.footway || a.neighbourhood || '';
+    const num = a.house_number || '';
+    const city = a.city || a.town || a.village || a.municipality || '';
+    const line1 = [road, num].filter(Boolean).join(' ');
+    if (line1) return [line1, city].filter(Boolean).join(', ');
+    const parts = String(j.display_name || '').split(',').map(s => s.trim()).filter(Boolean);
+    return parts.slice(0, 2).join(', ') || j.display_name || '';
+  }
+  function cityViewbox() {
+    const c = DATA.center;
+    if (!c || typeof c.lat !== 'number') return '';
+    return [c.lon - 0.14, c.lat - 0.085, c.lon + 0.14, c.lat + 0.085].join(',');
+  }
+  async function nominatimSearch(q, bounded) {
+    let url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=6&countrycodes=sk&q=' + encodeURIComponent(q);
+    const vb = cityViewbox();
+    if (bounded && vb) url += '&viewbox=' + vb + '&bounded=1';
+    const res = await fetch(url, { headers: { 'Accept-Language': 'sk,sk;q=0.9' } });
+    return await res.json();
+  }
+  function renderLocList(msg) {
+    locList.innerHTML = '';
+    if (msg) {
+      const d = document.createElement('div');
+      d.className = 'loc-empty';
+      d.textContent = msg;
+      locList.appendChild(d);
+      locList.hidden = false;
+      return;
+    }
+    if (!locResults.length) { hideLocList(); return; }
+    locResults.forEach((it, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'loc-item' + (i === locActive ? ' active' : '');
+      b.setAttribute('role', 'option');
+      b.textContent = it.label;
+      b.addEventListener('mousedown', e => { e.preventDefault(); choosePlace(it); });
+      locList.appendChild(b);
+    });
+    locList.hidden = false;
+  }
+  function choosePlace(it) {
+    origin = { lat: it.lat, lon: it.lon, label: it.label };
+    saveOrigin();
+    hideLocList();
+    syncLocUI();
+    locInput.blur();
+    render();
+  }
+  async function searchPlaces(q) {
+    renderLocList('Hľadám…');
     try {
-      const url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=sk&q=' + encodeURIComponent(q);
-      const res = await fetch(url, { headers: { 'Accept-Language': 'sk,sk;q=0.9' } });
-      const js = await res.json();
-      if (js && js[0]) {
-        origin = { lat: parseFloat(js[0].lat), lon: parseFloat(js[0].lon), label: q };
-        saveOrigin();
-      }
-    } catch (e) { origin = null; }
-    syncLocUI(); render();
+      let js = await nominatimSearch(q, true);
+      if (!js || !js.length) js = await nominatimSearch(q, false);
+      locResults = (js || []).map(j => ({ lat: parseFloat(j.lat), lon: parseFloat(j.lon), label: shortPlace(j) }));
+    } catch (e) { locResults = []; }
+    if (locInput.value.trim() !== q) return; // medzitým sa zmenil vstup
+    renderLocList(locResults.length ? '' : 'Adresa sa nenašla – skús iný formát (ulica + mesto)');
   }
-  locInput.addEventListener('change', () => {
+  locInput.addEventListener('input', () => {
     const q = locInput.value.trim();
-    if (!q) { origin = null; saveOrigin(); syncLocUI(); render(); return; }
-    if (origin && origin.label === q) return;
-    setOriginFromQuery(q);
+    if (locTimer) clearTimeout(locTimer);
+    if (q.length < 3) { hideLocList(); return; }
+    locTimer = setTimeout(() => searchPlaces(q), 280);
+  });
+  locInput.addEventListener('focus', () => {
+    if (locInput.value.trim().length >= 3 && locResults.length) { locActive = -1; renderLocList(); }
+  });
+  locInput.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown' && locResults.length) {
+      e.preventDefault(); locActive = (locActive + 1) % locResults.length; renderLocList();
+    } else if (e.key === 'ArrowUp' && locResults.length) {
+      e.preventDefault(); locActive = (locActive - 1 + locResults.length) % locResults.length; renderLocList();
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      if (locResults.length) choosePlace(locResults[Math.max(0, locActive)]);
+      else if (locInput.value.trim().length >= 3) { if (locTimer) clearTimeout(locTimer); searchPlaces(locInput.value.trim()); }
+    } else if (e.key === 'Escape') {
+      hideLocList();
+    }
+  });
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.loc-wrap')) hideLocList();
   });
   locClear.addEventListener('click', e => {
-    e.preventDefault();
-    origin = null; saveOrigin(); locInput.value = ''; syncLocUI(); render();
+    e.preventDefault(); e.stopPropagation();
+    origin = null; saveOrigin(); locInput.value = ''; hideLocList(); syncLocUI(); render();
   });
   syncLocUI();
 
