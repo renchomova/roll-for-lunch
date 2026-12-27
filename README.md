@@ -51,7 +51,8 @@ nahrať na GitHub Pages / Netlify / akýkoľvek statický hosting.
 - **Prázdny stav:** ak mesto nemá menu na dnes/ďalšie dni, ukáže sa „naposledy publikované … · Zobraziť staršie menu" (staršie dni sa inak nezobrazujú)
 - **Zdieľať + QR:** tlačidlo v hlavičke → QR kód na aktuálnu URL (lokálne generovaný, `qrcode.min.js`), „Kopírovať odkaz" a natívne `navigator.share` („Zdieľať…"). Navyše **Zdieľať** na každej karte (text „Reštaurácia – adresa, Menu dnes: …") aj v náhodnom výbere („Dnes mi náhodný výber vybral: …"); odkaz je deep link `?r=<id>&d=<iso>`, ktorý po otvorení zvýrazní a odscrolluje na kartu.
 - **Web reštaurácie:** ak má `website`, karta aj picker zobrazia pilulku/link „Web ↗"
-- **Filtre jedál:** Vegetariánske, Šalátové menu, Otvorené v nedeľu (podľa otváracích hodín), alergény – bez lepku (1), bez vajec (3), bez rýb (4), bez mlieka (7), bez orechov (8) z alergénových čísel v menu
+- **Filtre:** v lište je len kompaktný riadok (Obľúbené | Všetky, cena, hľadanie, poloha, tlačidlo **Filtre** s badge počtom) — bez sticky, takže pri scrolle nič neposkakuje; typy jedál (Vegetariánske, Šalátové menu, Otvorené v nedeľu) a alergény sú v modáli „Filtre" (Vyčistiť / Hotovo), aktívne filtre sa zobrazia ako odstrániteľné chipy pod lištou
+- **Obľúbené** sú v prepínači na prvom mieste, `Všetky` je predvolené; obľúbené sa ukladajú do `localStorage`
 - **Najlacnejšie** v štatistike a cenové filtre (≤ 8/10/12 €) sa počítajú z hlavných jedál — polievky („Polievky", vývar, kyselica, kapustnica…) sa ignorujú
 - **Hľadanie** (líšta) matchuje názov reštaurácie, adresu aj názvy jedál; adresa firmy má našeptávač cez Photon (komoot, CORS, bez kľúča) s fallbackom na Nominatim, oboje bez diakritiky
 - **Layout:** masonry stĺpce (žiadne prázdne diery medzi rôzne vysokými kartami), sticky lišta len ≥ 1100 px, animácie len pri prvom načítaní / zmene dňa, responzívne breakpointy 900 / 760 / 640 px

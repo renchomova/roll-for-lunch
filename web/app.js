@@ -159,9 +159,11 @@
     pickerAddress = $('#pickerAddress'), pickerContact = $('#pickerContact'),
     pickerMenu = $('#pickerMenu'), pickerMap = $('#pickerMap'),
     pickerHint = $('#pickerHint'),
-    priceChips = $('#priceChips'), searchInput = $('#searchInput'),
+    priceSel = $('#priceSel'), searchInput = $('#searchInput'),
     statCount = $('#statCount'), statNear = $('#statNear'), statPrice = $('#statPrice'),
     citySel = $('#citySel'), dietChips = $('#dietChips'), allergenSel = $('#allergenSel'),
+    filterBtn = $('#filterBtn'), filterCount = $('#filterCount'), activeFilters = $('#activeFilters'),
+    filtersOverlay = $('#filters'), filtersReset = $('#filtersReset'), filtersDone = $('#filtersDone'),
     locInput = $('#locInput'), locClear = $('#locClear'), locGeo = $('#locGeo'), h1when = $('#h1when'),
     againBtn = $('#againBtn'), pickerShare = $('#pickerShare'), closeBtn = $('#closeBtn');
 
@@ -254,6 +256,11 @@
     }
   }
   window.addEventListener('resize', () => requestAnimationFrame(fitTitle));
+  let resizeRelayoutTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeRelayoutTimer);
+    resizeRelayoutTimer = setTimeout(() => { if (REST.length) render(); }, 200);
+  });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTitle);
 
   function chipLabel(iso) {
@@ -287,8 +294,31 @@
     });
   }
 
+  function layoutCards(cards) {
+    const gap = 16;
+    const w = list.clientWidth || window.innerWidth;
+    let n = window.innerWidth <= 760 ? 1 : Math.max(1, Math.floor((w + gap) / (330 + gap)));
+    n = Math.min(n, 3, Math.max(1, cards.length));
+    list.innerHTML = '';
+    const cols = [], heights = [];
+    for (let i = 0; i < n; i++) {
+      const col = document.createElement('div');
+      col.className = 'mcol';
+      list.appendChild(col);
+      cols.push(col);
+      heights.push(0);
+    }
+    cards.forEach(c => {
+      let idx = 0;
+      for (let i = 1; i < n; i++) if (heights[i] < heights[idx]) idx = i;
+      cols[idx].appendChild(c);
+      heights[idx] += c.getBoundingClientRect().height + gap;
+    });
+  }
+
   function render() {
     renderDaybar();
+    renderActiveFilters();
     h1when.textContent = dayWhen(state.date);
     fitTitle();
     // hláška pri starom dni (napr. mesto zatiaľ nemá zverejnené menu na dnes/ďalšie dni)
@@ -363,13 +393,13 @@
       }
     }
 
+    const cardEls = [];
     eligible.forEach((r, idx) => {
       const day = r.days[state.date];
       const isFav = favs.has(r.id);
       const card = document.createElement('article');
       card.className = 'card';
       card.dataset.rid = r.id;
-      card.style.animationDelay = Math.min(idx, 12) * 22 + 'ms';
       card.innerHTML = `
         <div class="card-head">
           <span class="avatar" aria-hidden="true" style="--h:${hueOf(r.name)}">${esc(initialsOf(r.name))}</span>
@@ -393,14 +423,16 @@
             </span>
           </div>
         </div>`;
-      list.appendChild(card);
+      cardEls.push(card);
     });
+
+    layoutCards(cardEls);
 
     if (pendingHighlight) {
       const el = list.querySelector(`[data-rid="${(window.CSS && CSS.escape) ? CSS.escape(pendingHighlight) : pendingHighlight}"]`);
       if (el) {
         el.classList.add('flash');
-        setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'center' }), 60);
+        setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
       }
       pendingHighlight = '';
     }
@@ -490,11 +522,8 @@
     render();
   });
 
-  priceChips.addEventListener('click', e => {
-    const btn = e.target.closest('button[data-price]');
-    if (!btn) return;
-    state.maxPrice = btn.dataset.price ? parseFloat(btn.dataset.price) : null;
-    [...priceChips.querySelectorAll('button')].forEach(b => b.classList.toggle('active', b === btn));
+  priceSel.addEventListener('change', () => {
+    state.maxPrice = priceSel.value ? parseFloat(priceSel.value) : null;
     render();
   });
 
@@ -514,6 +543,58 @@
 
   allergenSel.addEventListener('change', () => {
     state.allergen = allergenSel.value || '';
+    render();
+  });
+
+  // --- filtre (modal + aktívne filtre pod lištou) -------------------------
+  const DIET_LABELS = { veg: 'Vegetariánske', salad: 'Šalátové menu', sun: 'Otvorené v nedeľu' };
+  const ALLERGEN_LABELS = { '1': 'Bez lepku', '3': 'Bez vajec', '4': 'Bez rýb', '7': 'Bez mlieka', '8': 'Bez orechov' };
+  function syncFilterModal() {
+    [...dietChips.querySelectorAll('button')].forEach(b => {
+      const key = b.dataset.veg ? 'veg' : b.dataset.salad ? 'salad' : 'sun';
+      b.classList.toggle('active', !!state[key]);
+    });
+    allergenSel.value = state.allergen || '';
+  }
+  function renderActiveFilters() {
+    const items = [];
+    if (state.veg) items.push(['veg', DIET_LABELS.veg]);
+    if (state.salad) items.push(['salad', DIET_LABELS.salad]);
+    if (state.sun) items.push(['sun', DIET_LABELS.sun]);
+    if (state.allergen) items.push(['allergen', ALLERGEN_LABELS[state.allergen] || ('Alergén ' + state.allergen)]);
+    if (state.maxPrice) items.push(['price', 'do ' + state.maxPrice + ' €']);
+    activeFilters.hidden = items.length === 0;
+    activeFilters.innerHTML = '';
+    items.forEach(([key, label]) => {
+      const chip = document.createElement('span');
+      chip.className = 'af-chip';
+      chip.innerHTML = `${esc(label)}<button type="button" aria-label="Zrušiť filter ${esc(label)}" data-remove="${key}">✕</button>`;
+      activeFilters.appendChild(chip);
+    });
+    filterCount.hidden = items.length === 0;
+    filterCount.textContent = String(items.length);
+    filterBtn.classList.toggle('has-active', items.length > 0);
+  }
+  activeFilters.addEventListener('click', e => {
+    const b = e.target.closest('button[data-remove]');
+    if (!b) return;
+    const k = b.dataset.remove;
+    if (k === 'allergen') state.allergen = '';
+    else if (k === 'price') { state.maxPrice = null; priceSel.value = ''; }
+    else state[k] = false;
+    syncFilterModal();
+    render();
+  });
+  filterBtn.addEventListener('click', () => { syncFilterModal(); filtersOverlay.hidden = false; });
+  filtersDone.addEventListener('click', () => { filtersOverlay.hidden = true; });
+  filtersOverlay.addEventListener('click', e => { if (e.target === filtersOverlay) filtersOverlay.hidden = true; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !filtersOverlay.hidden) filtersOverlay.hidden = true; });
+  filtersReset.addEventListener('click', () => {
+    state.veg = state.salad = state.sun = false;
+    state.allergen = '';
+    state.maxPrice = null;
+    priceSel.value = '';
+    syncFilterModal();
     render();
   });
 
