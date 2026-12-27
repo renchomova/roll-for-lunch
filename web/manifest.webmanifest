@@ -1,0 +1,15 @@
+{
+  "name": "Obedy Košice",
+  "short_name": "Obedy",
+  "description": "Denné menu z kvalitných košických reštaurácií + náhodný výber.",
+  "lang": "sk",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#070b09",
+  "theme_color": "#070b09",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

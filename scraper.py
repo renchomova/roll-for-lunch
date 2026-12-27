@@ -1,0 +1,1717 @@
+#!/usr/bin/env python3
+"""Obedy Košice – scraper denných menu z moje-obedy.sk a menucia.sk."""
+from __future__ import annotations
+
+import json
+import re
+import sys
+import time
+from datetime import date, datetime, timedelta
+from pathlib import Path
+
+import requests
+from bs4 import BeautifulSoup
+
+ROOT = Path(__file__).resolve().parent
+DATA = ROOT / "data"
+DATA.mkdir(exist_ok=True)
+
+HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
+    ),
+    "Accept-Language": "sk-SK,sk;q=0.9,en;q=0.8",
+}
+SESSION = requests.Session()
+SESSION.headers.update(HEADERS)
+
+MO_BASE = "https://moje-obedy.sk"
+MENUCIA_BASE = "https://menucia.sk"
+
+# adresy pre reštaurácie z menucia.sk (na ich podstránkach sa nedajú spoľahlivo vyparsovať)
+MENUCIA_ADDRESSES = {
+    "pizzacafenapoli": "Hlavná 82, 040 01 Košice",
+    "ikarus": "Myslavská cesta 2/B, 040 16 Košice",
+    "bistromimi": "Cínova 3, 040 17 Košice",
+}
+
+# Ručne vybraný "top výber" – kvalitné miesta (dá sa ľubovoľne pridať/uberať)
+TOP_IDS = {
+    "mo:blue-bell-bistro-kosice",
+    "mo:pivaren-bluebell-kosice",
+    "menucia:pizzacafenapoli",
+    "mo:kozlovna-kosice",
+    "mo:slavia-kosice",
+    "mo:villa-regia-kosice",
+    "mo:rosto",
+    "mo:vicolo-optima",
+    "mo:platz-bct",
+    "mo:bistro-vas-kosice",
+    "menucia:bistromimi",
+    "menucia:ikarus",
+    "mo:frank-kosice",
+    "mo:pod-lipou-kosice",
+    "mo:restike",
+    "mo:stanicna-pivaren",
+}
+
+SK_DAYS = {
+    "pondelok": 0, "utorok": 1, "streda": 2, "štvrtok": 3, "piatok": 4,
+    "sobota": 5, "nedeľa": 6,
+    "monday": 0, "tuesday": 1, "wednesday": 2, "thursday": 3, "friday": 4,
+    "saturday": 5, "sunday": 6,
+}
+SK_DAY_LABELS = ["Pondelok", "Utorok", "Streda", "Štvrtok", "Piatok", "Sobota", "Nedeľa"]
+
+
+def get(url: str) -> requests.Response | None:
+    try:
+        r = SESSION.get(url, timeout=25)
+        if r.status_code == 200:
+            if not r.encoding or r.encoding.lower() in ("iso-8859-1", "latin-1"):
+                r.encoding = "utf-8"  # stránky sú v UTF-8, hlavička často chýba
+            return r
+        print(f"  ! HTTP {r.status_code} {url}", file=sys.stderr)
+    except requests.RequestException as e:
+        print(f"  ! chyba {url}: {e}", file=sys.stderr)
+    return None
+
+
+def clean(s: str | None) -> str:
+    return re.sub(r"\s+", " ", (s or "")).strip()
+
+
+def parse_sk_date(s: str) -> str | None:
+    """'21. 12. 2026' -> '2026-12-21'"""
+    m = re.search(r"(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})", s)
+    if not m:
+        return None
+    d, mo, y = map(int, m.groups())
+    try:
+        return date(y, mo, d).isoformat()
+    except ValueError:
+        return None
+
+
+def ld_restaurant(soup: BeautifulSoup) -> tuple[str, str]:
+    """Vytiahne názov a adresu z JSON-LD (schema.org Restaurant)."""
+    for sc in soup.select('script[type="application/ld+json"]'):
+        try:
+            data = json.loads(sc.string or "")
+        except Exception:
+            continue
+        nodes = data.get("@graph", [data]) if isinstance(data, dict) else []
+        for n in nodes:
+            if isinstance(n, dict) and n.get("@type") == "Restaurant":
+                name = clean(n.get("name", ""))
+                a = n.get("address") or {}
+                if isinstance(a, dict):
+                    parts = [a.get("streetAddress", ""), (a.get("postalCode", "") + " " + a.get("addressLocality", "")).strip()]
+                    addr = ", ".join(p for p in parts if p)
+                else:
+                    addr = str(a)
+                return name, clean(addr)
+    return "", ""
+
+
+# --------------------------------------------------------------------------
+# moje-obedy.sk
+# --------------------------------------------------------------------------
+
+def moje_obedy_slugs() -> list[str]:
+    r = get(f"{MO_BASE}/kosice/")
+    if not r:
+        return []
+    soup = BeautifulSoup(r.text, "html.parser")
+    slugs: list[str] = []
+    for a in soup.select('a[href*="menus/"]'):
+        m = re.search(r"/menus/([^/#?]+)\.html", a.get("href", ""))
+        if m and m.group(1) not in slugs:
+            slugs.append(m.group(1))
+    return slugs
+
+
+def _parse_moje_days(soup: BeautifulSoup) -> dict[str, dict]:
+    """Šablóna A: section.day (denné menu po dňoch)."""
+    days: dict[str, dict] = {}
+    for sec in soup.select("section.day"):
+        dn = clean(sec.select_one(".day-name").get_text()) if sec.select_one(".day-name") else ""
+        dd = clean(sec.select_one(".day-date").get_text()) if sec.select_one(".day-date") else ""
+        iso = parse_sk_date(dd)
+        if not iso:
+            continue
+        groups = []
+        for grp in sec.select(".group"):
+            gtitle = clean(grp.find("h3").get_text()) if grp.find("h3") else ""
+            dishes = []
+            for li in grp.select("li.dish"):
+                nm = li.select_one(".dish-name")
+                pr = li.select_one(".dish-price")
+                de = li.select_one(".dish-desc")
+                me = li.select_one(".dish-meta")
+                if not nm:
+                    continue
+                dishes.append({
+                    "name": clean(nm.get_text()),
+                    "price": clean(pr.get_text()) if pr else "",
+                    "desc": clean(de.get_text()) if de else "",
+                    "meta": clean(me.get_text(" ")) if me else "",
+                })
+            if dishes:
+                groups.append({"title": gtitle, "dishes": dishes})
+        note = ""
+        if not groups:
+            note = clean(sec.select_one(".day-menu").get_text(" ")) if sec.select_one(".day-menu") else ""
+        if not groups and not note:
+            continue
+        days[iso] = {"label": dn or SK_DAY_LABELS[date.fromisoformat(iso).weekday()], "groups": groups, "note": note}
+    return days
+
+
+def _parse_moje_dishmain(soup: BeautifulSoup) -> dict[str, dict]:
+    """Šablóna J: section.day > .day-head; li.dish > .dish-main (.dish-course + .dish-name so span.dish-allergens) + .dish-price (Slávia a pod.)."""
+    days: dict[str, dict] = {}
+    for sec in soup.select("section.day"):
+        hd = sec.select_one(".day-head")
+        if not hd:
+            continue
+        h2 = hd.find("h2")
+        dd = hd.select_one(".day-date") or hd.select_one(".day-name")
+        iso = parse_sk_date(clean(dd.get_text())) if dd else None
+        if not iso:
+            continue
+        buckets: dict[str, list] = {}
+        for li in sec.select("li.dish"):
+            dn = li.select_one(".dish-name")
+            if not dn:
+                continue
+            dc = li.select_one(".dish-course")
+            label = clean(dc.get_text()) if dc else ""
+            al = dn.select_one(".dish-allergens")
+            name = clean(dn.get_text())
+            if al:
+                name = clean(name.replace(clean(al.get_text()), ""))
+            price = ""
+            pr = li.select_one(".dish-price")
+            if pr:
+                price = clean(pr.get_text())
+            is_soup = label.lower().startswith("polievka")
+            meta_parts = []
+            if label:
+                meta_parts.append(label)
+            if al:
+                meta_parts.append(clean(al.get_text()))
+            buckets.setdefault("Polievky" if is_soup else "Hlavné jedlá", []).append({
+                "name": name,
+                "price": price,
+                "desc": "",
+                "meta": " ".join(meta_parts),
+            })
+        groups = [{"title": t, "dishes": ds} for t, ds in buckets.items() if ds]
+        if groups:
+            days[iso] = {"label": clean(h2.get_text()) if h2 else "", "groups": groups, "note": ""}
+    return days
+
+
+def _parse_moje_course(soup: BeautifulSoup) -> dict[str, dict]:
+    """Šablóna I: section.day > .day-head (h2 + .day-date), li s .course-label/.course-name/.course-desc/.course-meta/.course-price (Pilsner Urquell Pub)."""
+    days: dict[str, dict] = {}
+    for sec in soup.select("section.day"):
+        hd = sec.select_one(".day-head")
+        if not hd:
+            continue
+        h2 = hd.find("h2")
+        dd = hd.select_one(".day-date") or hd.select_one(".day-name")
+        iso = parse_sk_date(clean(dd.get_text())) if dd else None
+        if not iso:
+            continue
+        buckets: dict[str, list] = {}
+        for li in sec.select("ul > li"):
+            nm = li.select_one(".course-name")
+            if not nm:
+                continue
+            lab_el = li.select_one(".course-label")
+            label = clean(lab_el.get_text()) if lab_el else ""
+            desc = li.select_one(".course-desc")
+            met = li.select_one(".course-meta")
+            pr = li.select_one(".course-price")
+            is_soup = label.lower().startswith("polievka")
+            meta_parts = []
+            if label and not is_soup:
+                meta_parts.append(label)
+            if met:
+                meta_parts.append(clean(met.get_text()))
+            buckets.setdefault("Polievky" if is_soup else "Hlavné jedlá", []).append({
+                "name": clean(nm.get_text()),
+                "price": clean(pr.get_text()) if pr else "",
+                "desc": clean(desc.get_text()) if desc else "",
+                "meta": " ".join(meta_parts),
+            })
+        groups = [{"title": t, "dishes": ds} for t, ds in buckets.items() if ds]
+        if groups:
+            days[iso] = {"label": clean(h2.get_text()) if h2 else "", "groups": groups, "note": ""}
+    return days
+
+
+def _parse_moje_vicolo(soup: BeautifulSoup) -> dict[str, dict]:
+    """Šablóna C: section.day s h2 + p.day-meta, .group/.cat, .dish (.name/.desc/.meta)."""
+    days: dict[str, dict] = {}
+    for sec in soup.select("section.day"):
+        meta = sec.select_one(".day-meta")
+        if not meta:
+            continue
+        iso = parse_sk_date(meta.get_text(" "))  # prvý dátum v texte
+        if not iso:
+            continue
+        groups = []
+        for grp in sec.select(".group"):
+            cat = grp.select_one(".cat")
+            gtitle = clean(cat.get_text()) if cat else ""
+            dishes = []
+            for d in grp.select(".dish"):
+                nm = d.select_one(".name")
+                if not nm:
+                    continue
+                name = re.sub(r"^\d+\.\s*", "", clean(nm.get_text()))
+                desc = d.select_one(".desc")
+                me = d.select_one(".meta")
+                portion = d.select_one(".portion")
+                allergens = d.select_one(".allergens")
+                price = d.select_one(".price")
+                dishes.append({
+                    "name": name,
+                    "price": clean(price.get_text()) if price else "",
+                    "desc": clean(desc.get_text()) if desc else "",
+                    "meta": " ".join(x for x in [clean(portion.get_text()) if portion else "",
+                                                  clean(allergens.get_text()) if allergens else ""] if x),
+                })
+            if dishes:
+                groups.append({"title": gtitle, "dishes": dishes})
+        if groups:
+            days[iso] = {"label": SK_DAY_LABELS[date.fromisoformat(iso).weekday()], "groups": groups, "note": ""}
+    return days
+
+
+def _parse_moje_rptext(soup: BeautifulSoup) -> dict[str, dict]:
+    """Šablóna D: rp-text (menu ako text) – jeden deň, figcaption time dátum."""
+    sec = soup.select_one("section.rp-text")
+    if not sec:
+        return {}
+    iso = None
+    fig = soup.select_one(".rp-menu figcaption time[datetime]")
+    if fig and fig.get("datetime"):
+        iso = (fig.get("datetime") or "")[:10]
+    if not iso:
+        cap = soup.select_one(".rp-menu figcaption")
+        iso = parse_sk_date(cap.get_text()) if cap else None
+    if not iso:
+        return {}
+    dishes = []
+    for li in sec.select("ul li"):
+        d = li.select_one(".rp-dish")
+        if not d:
+            continue
+        al = d.select_one(".rp-al")
+        name = clean(d.get_text())
+        if al:
+            name = clean(name.replace(clean(al.get_text()), ""))
+        pr = li.select_one(".rp-price")
+        dishes.append({
+            "name": name,
+            "price": clean(pr.get_text()) if pr else "",
+            "desc": "",
+            "meta": clean(al.get_text()) if al else "",
+        })
+    if not dishes:
+        return {}
+    return {iso: {"label": SK_DAY_LABELS[date.fromisoformat(iso).weekday()],
+                  "groups": [{"title": "Denné menu", "dishes": dishes}], "note": ""}}
+
+
+SK_MONTHS = {
+    "január": 1, "januara": 1, "február": 2, "februára": 2, "marec": 3, "marca": 3,
+    "apríl": 4, "apríla": 4, "máj": 5, "mája": 5, "jún": 6, "júna": 6, "júl": 7, "júla": 7,
+    "august": 8, "augusta": 8, "september": 9, "septembra": 9, "október": 10, "októbra": 10,
+    "november": 11, "novembra": 11, "december": 12, "decembra": 12,
+}
+
+
+def parse_short_date(text: str) -> str | None:
+    """'Pondelok 21.12.' / 'Pondelok 21. decembra' -> ISO dátum (rok sa dopočíta)."""
+    today = date.today()
+    m = re.search(r"(\d{1,2})\.\s*(\d{1,2})\.", text)
+    d = mo = None
+    if m:
+        d, mo = int(m.group(1)), int(m.group(2))
+    else:
+        m = re.search(r"(\d{1,2})\.\s+([A-Za-zÁ-Žá-ž]+)", text)
+        if m and m.group(2).lower() in SK_MONTHS:
+            d, mo = int(m.group(1)), SK_MONTHS[m.group(2).lower()]
+    if not d or not mo:
+        return None
+    y = today.year
+    try:
+        cand = date(y, mo, d)
+        if (today - cand).days > 60:
+            cand = date(y + 1, mo, d)
+        return cand.isoformat()
+    except ValueError:
+        return None
+
+
+def _strip_children_text(el, sel: str) -> str:
+    """Text elementu bez texte vnorených elementov zodpovedajúcich selektoru."""
+    from bs4 import BeautifulSoup as BS
+    c = BS(str(el), "html.parser")
+    for x in c.select(sel):
+        x.decompose()
+    return clean(c.get_text(" "))
+
+
+def _parse_moje_frank(soup: BeautifulSoup) -> dict[str, dict]:
+    """Šablóna E: section.day s h2 'Pondelok 21.12.', p.soups, li .dish/.price (Frank a spol.)."""
+    days: dict[str, dict] = {}
+    for sec in soup.select("section.day"):
+        h2 = sec.find("h2")
+        iso = parse_short_date(clean(h2.get_text())) if h2 else None
+        if not iso:
+            continue
+        groups = []
+        sp = sec.select_one("p.soups")
+        if sp:
+            soups = [clean(b.get_text()) for b in sp.select("b") if clean(b.get_text())]
+            if not soups:
+                soups = [clean(sp.get_text())]
+            groups.append({"title": "Polievky", "dishes": [
+                {"name": s, "price": "", "desc": "", "meta": ""} for s in soups]})
+        dishes = []
+        for li in sec.select("ul li"):
+            d = li.select_one(".dish")
+            pr = li.select_one(".price")
+            if not d:
+                continue
+            name = _strip_children_text(d, ".w, .al")
+            dishes.append({
+                "name": name,
+                "price": clean(pr.get_text()).replace(" ", " ") if pr else "",
+                "desc": "",
+                "meta": " ".join(x for x in [
+                    clean(d.select_one(".w").get_text()) if d.select_one(".w") else "",
+                    clean(d.select_one(".al").get_text()) if d.select_one(".al") else ""] if x),
+            })
+        if dishes:
+            groups.append({"title": "Hlavné jedlá", "dishes": dishes})
+        if groups:
+            days[iso] = {"label": SK_DAY_LABELS[date.fromisoformat(iso).weekday()], "groups": groups, "note": ""}
+    return days
+
+
+def _parse_moje_restike(soup: BeautifulSoup) -> dict[str, dict]:
+    """Šablóna F: article.day, li.item s .item-code/.item-desc/.item-price (ReštiKE)."""
+    days: dict[str, dict] = {}
+    for art in soup.select("article.day"):
+        h2 = art.select_one(".day-name")
+        if not h2:
+            continue
+        dd = h2.select_one(".day-date")
+        iso = parse_sk_date(clean(dd.get_text())) if dd else None
+        if not iso:
+            continue
+        soups, mains = [], []
+        for it in art.select("li.item"):
+            desc = it.select_one(".item-desc")
+            if not desc:
+                continue
+            tag = it.select_one(".item-tag")
+            code = it.select_one(".item-code")
+            qty = it.select_one(".item-qty")
+            al = it.select_one(".item-allergens")
+            pr = it.select_one(".item-price")
+            name = _strip_children_text(desc, ".item-tag, .item-qty, .item-allergens")
+            dish = {
+                "name": name,
+                "price": clean(pr.get_text()) if pr else "",
+                "desc": "",
+                "meta": " ".join(x for x in [
+                    (clean(code.get_text()) if code else ""),
+                    (clean(qty.get_text()) if qty else ""),
+                    (clean(al.get_text()) if al else "")] if x),
+            }
+            if ("item--soup" in (it.get("class") or [])) or (tag and "polievk" in clean(tag.get_text()).lower()):
+                soups.append(dish)
+            else:
+                mains.append(dish)
+        groups = []
+        if soups:
+            groups.append({"title": "Polievky", "dishes": soups})
+        if mains:
+            groups.append({"title": "Hlavné jedlá", "dishes": mains})
+        if groups:
+            days[iso] = {"label": SK_DAY_LABELS[date.fromisoformat(iso).weekday()], "groups": groups, "note": ""}
+    return days
+
+
+def _parse_moje_podlipou(soup: BeautifulSoup) -> dict[str, dict]:
+    """Šablóna G: section.den, .soup p.soups, ol.dishes li.dish (.name/.price/.meta)."""
+    days: dict[str, dict] = {}
+    for sec in soup.select("section.den"):
+        h3 = sec.select_one("header.head h3")
+        iso = parse_short_date(clean(h3.get_text())) if h3 else None
+        if not iso:
+            continue
+        groups = []
+        sp = sec.select_one(".soup p.soups")
+        if sp and clean(sp.get_text()):
+            groups.append({"title": "Polievky", "dishes": [
+                {"name": clean(sp.get_text()), "price": "", "desc": "", "meta": ""}]})
+        dishes = []
+        for li in sec.select("ol.dishes li.dish"):
+            nm = li.select_one(".name")
+            if not nm:
+                continue
+            pr = li.select_one(".price")
+            me = li.select_one(".meta")
+            dishes.append({
+                "name": clean(nm.get_text()),
+                "price": clean(pr.get_text()) if pr else "",
+                "desc": "",
+                "meta": clean(me.get_text()) if me else "",
+            })
+        if dishes:
+            groups.append({"title": "Hlavné jedlá", "dishes": dishes})
+        if groups:
+            days[iso] = {"label": SK_DAY_LABELS[date.fromisoformat(iso).weekday()], "groups": groups, "note": ""}
+    return days
+
+
+def _parse_moje_bistrov(soup: BeautifulSoup) -> dict[str, dict]:
+    """Šablóna H: section.day h2 bez triedy, p.soup, li p.name/p.price (Bistro Váš)."""
+    days: dict[str, dict] = {}
+    for sec in soup.select("section.day"):
+        h2 = sec.find("h2")
+        iso = parse_short_date(clean(h2.get_text())) if h2 else None
+        if not iso:
+            continue
+        groups = []
+        sp = sec.select_one("p.soup")
+        if sp:
+            parts = [clean(x) for x in sp.get_text(" ").split("|")]
+            nm = re.sub(r"^Polievka:\s*", "", parts[0]) if parts else ""
+            if nm:
+                groups.append({"title": "Polievky", "dishes": [
+                    {"name": nm, "price": "", "desc": "", "meta": ""}]})
+        dishes = []
+        for li in sec.select("ul li"):
+            nm = li.select_one("p.name")
+            if not nm:
+                continue
+            pr = li.select_one("p.price")
+            dishes.append({
+                "name": re.sub(r"^\d+\.\s*", "", clean(nm.get_text())),
+                "price": clean(pr.get_text()).replace("\xa0", " ") if pr else "",
+                "desc": "",
+                "meta": "",
+            })
+        if dishes:
+            groups.append({"title": "Hlavné jedlá", "dishes": dishes})
+        if groups:
+            days[iso] = {"label": SK_DAY_LABELS[date.fromisoformat(iso).weekday()], "groups": groups, "note": ""}
+    return days
+
+
+def _parse_moje_weekly(soup: BeautifulSoup) -> dict[str, dict]:
+    """Šablóna B: article.card – týždenná ponuka (jeden zoznam jedál s dátumom)."""
+    days: dict[str, dict] = {}
+    for art in soup.select("article.card"):
+        wk = art.select_one(".week") or art.select_one(".day-date")
+        iso = parse_sk_date(clean(wk.get_text())) if wk else None
+        if not iso:
+            continue
+        groups = []
+        for cat in art.select("section.cat"):
+            h2 = cat.find("h2")
+            note = cat.select_one(".cat-note")
+            gtitle = clean(h2.get_text()) if h2 else ""
+            if note:
+                gtitle = (gtitle + " – " + clean(note.get_text())).strip(" –")
+            dishes = []
+            for li in cat.select("li"):
+                nm = li.select_one(".item-name")
+                if not nm:
+                    continue
+                al = li.select_one(".item-allergens")
+                wt = li.select_one(".item-weight")
+                pr = li.select_one(".item-price")
+                desc = li.select_one(".item-desc")
+                dishes.append({
+                    "name": clean(nm.get_text()),
+                    "price": clean(pr.get_text()) if pr else "",
+                    "desc": clean(desc.get_text()) if desc else "",
+                    "meta": " ".join(x for x in [clean(wt.get_text()) if wt else "", clean(al.get_text()) if al else ""] if x),
+                })
+            if dishes:
+                groups.append({"title": gtitle, "dishes": dishes})
+        if groups:
+            days[iso] = {
+                "label": SK_DAY_LABELS[date.fromisoformat(iso).weekday()],
+                "groups": groups,
+                "note": "",
+            }
+    # týždenná ponuka platí pre celý pracovný týždeň (Po–Pi)
+    out: dict[str, dict] = {}
+    for iso, d in days.items():
+        dt = date.fromisoformat(iso)
+        monday = dt - timedelta(days=dt.weekday())
+        for i in range(5):
+            d2 = monday + timedelta(days=i)
+            out[d2.isoformat()] = {"label": SK_DAY_LABELS[i], "groups": d["groups"], "note": "Týždenná ponuka"}
+    return out
+
+
+def _mo_contacts(soup: BeautifulSoup) -> tuple[str, str]:
+    """Telefón a web z JSON-LD (schema.org Restaurant) na moje-obedy stránke."""
+    for sc in soup.select('script[type="application/ld+json"]'):
+        try:
+            data = json.loads(sc.string or "")
+        except Exception:
+            continue
+        nodes = data.get("@graph", [data]) if isinstance(data, dict) else []
+        for n in nodes or []:
+            if isinstance(n, dict) and n.get("@type") == "Restaurant":
+                return clean(n.get("telephone", "")), (n.get("url") or "").strip()
+    return "", ""
+
+
+def scrape_moje_obedy_menu(slug: str) -> dict | None:
+    url = f"{MO_BASE}/menus/{slug}.html"
+    r = get(url)
+    if not r:
+        return None
+    soup = BeautifulSoup(r.text, "html.parser")
+
+    name, addr = ld_restaurant(soup)
+    eyebrow = soup.select_one(".eyebrow")
+    head = clean(eyebrow.get_text(" ", strip=True)) if eyebrow else ""
+    if not name:
+        if " · " in head:
+            name, addr = [x.strip() for x in head.split(" · ", 1)]
+        elif head:
+            name = head
+        else:
+            t = clean(soup.title.get_text()) if soup.title else slug
+            name = t.split(" — ")[0]
+
+    days: dict[str, dict] = {}
+    chosen = None
+    for parser in (
+        _parse_moje_days, _parse_moje_course, _parse_moje_dishmain, _parse_moje_vicolo,
+        _parse_moje_weekly, _parse_moje_rptext, _parse_moje_frank, _parse_moje_restike,
+        _parse_moje_podlipou, _parse_moje_bistrov,
+    ):
+        cand = parser(soup)
+        if any(g["dishes"] for day in cand.values() for g in day.get("groups", [])):
+            days = cand
+            chosen = parser
+            break
+
+    if not name:
+        h1 = soup.select_one(".rp-head h1")
+        if h1:
+            name = clean(h1.get_text())
+    if not addr:
+        loc = soup.select_one(".rp-loc")
+        if loc:
+            addr = clean(loc.get_text())
+
+    ph, web = _mo_contacts(soup)
+    return {
+        "id": f"mo:{slug}",
+        "source": "moje-obedy.sk",
+        "name": name or slug,
+        "address": addr,
+        "url": url,
+        "days": days,
+        "weekly": chosen is _parse_moje_weekly,
+        "phone": ph,
+        "website": web,
+    }
+
+
+# --------------------------------------------------------------------------
+# menucia.sk
+# --------------------------------------------------------------------------
+
+def scrape_menucia_menu(slug: str) -> dict | None:
+    url = f"{MENUCIA_BASE}/{slug}/denne-menu"
+    r = get(url)
+    if not r:
+        return None
+    soup = BeautifulSoup(r.text, "html.parser")
+
+    # názov z JSON-LD provider
+    name = ""
+    address = ""
+    for sc in soup.select('script[type="application/ld+json"]'):
+        try:
+            data = json.loads(sc.string or "")
+        except Exception:
+            continue
+        prov = data.get("provider") if isinstance(data, dict) else None
+        if isinstance(prov, dict) and prov.get("name"):
+            name = clean(prov["name"])
+    if not name:
+        title = clean(soup.title.get_text()) if soup.title else ""
+        name = re.sub(r"^Denné menu\s*", "", title)
+        name = re.sub(r"\s*Košice\s*[–-]\s*dnešná ponuka$", "", name).strip()
+
+    addr_el = soup.find(string=re.compile(r"Košice\s*-\s*"))
+    if addr_el:
+        address = clean(addr_el)
+    if not address:
+        address = MENUCIA_ADDRESSES.get(slug, "")
+
+    body_text = clean(soup.get_text(" "))
+    m = re.search(r"(\d{1,2})\.\s*(\d{1,2})\.\s*[–-]\s*(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})", body_text)
+    week_start = week_end = None
+    if m:
+        d1, m1_, d2, m2_, y = map(int, m.groups())
+        try:
+            week_start = date(y, m1_, d1)
+            week_end = date(y, m2_, d2)
+        except ValueError:
+            pass
+    mh = re.search(r"(\d{1,2}:\d{2})\s*[–-]\s*(\d{1,2}:\d{2})", body_text)
+    hours = f"{mh.group(1)} – {mh.group(2)}" if mh else ""
+
+    days: dict[str, dict] = {}
+    for sec in soup.select('section[id^="menu-"]'):
+        h2 = sec.find("h2")
+        label = clean(h2.get_text()) if h2 else ""
+        wd = SK_DAYS.get(label.lower())
+        if wd is None:
+            continue
+        iso = None
+        if week_start:
+            for delta in range(0, 8):
+                cand = week_start + timedelta(days=delta)
+                if cand.weekday() == wd and (week_end is None or cand <= week_end):
+                    iso = cand.isoformat()
+                    break
+        if not iso:
+            continue
+        groups = []
+        cur = None
+        for el in sec.descendants:
+            if getattr(el, "name", None) == "p" and el.has_attr("data-menu-section"):
+                cur = {"title": clean(el.get_text()), "dishes": []}
+                groups.append(cur)
+            elif (getattr(el, "name", None) == "div"
+                  and "items-baseline" in (el.get("class") or [])
+                  and "justify-between" in (el.get("class") or [])):
+                h3 = el.find("h3")
+                if not h3:
+                    continue
+                if cur is None:
+                    cur = {"title": "", "dishes": []}
+                    groups.append(cur)
+                w = el.select_one("[data-menu-weight]")
+                sup = el.find("sup")
+                price = ""
+                for sp in el.find_all("span", recursive=False):
+                    t = clean(sp.get_text())
+                    if "€" in t:
+                        price = t
+                        break
+                cur["dishes"].append({
+                    "name": clean(h3.get_text()),
+                    "price": price,
+                    "desc": "",
+                    "meta": " ".join(x for x in [clean(w.get_text()) if w else "", clean(sup.get_text()) if sup else ""] if x),
+                })
+        groups = [g for g in groups if g["dishes"]]
+        days[iso] = {"label": SK_DAY_LABELS[wd], "groups": groups, "note": "", "hours": hours}
+
+    return {
+        "id": f"menucia:{slug}",
+        "source": "menucia.sk",
+        "name": name or slug,
+        "address": address,
+        "url": url,
+        "days": days,
+    }
+
+
+# --------------------------------------------------------------------------
+# vlastné weby reštaurácií – Slávia (týždenné „Chef's special menu")
+# --------------------------------------------------------------------------
+
+def scrape_slavia_web() -> dict | None:
+    url = "https://www.kaviarenslavia.sk/chefs-special-menu/"
+    r = get(url)
+    if not r:
+        return None
+    soup = BeautifulSoup(r.text, "html.parser")
+    days: dict[str, dict] = {}
+    cur: dict | None = None
+
+    def add_dish(title: str, dish: dict) -> None:
+        for g in cur["groups"]:
+            if g["title"] == title:
+                g["dishes"].append(dish)
+                return
+        cur["groups"].append({"title": title, "dishes": [dish]})
+
+    for cell in soup.select(".page-content div.siteorigin-widget-tinymce"):
+        h3, h5 = cell.find("h3"), cell.find("h5")
+        if h3 and h5:
+            iso = parse_sk_date(clean(h5.get_text()))
+            if iso:
+                cur = days.setdefault(iso, {"label": clean(h3.get_text()), "groups": [], "note": ""})
+            continue
+        if cur is None:
+            continue
+        ps = cell.find_all("p")
+        if not ps:
+            continue
+        strong = ps[0].find("strong")
+        if not strong:
+            continue
+        label = clean(strong.get_text()).strip("/ ").strip()
+        parts = [clean(x) for x in ps[0].get_text("\n").split("\n") if clean(x)]
+        name_all = parts[-1] if parts else ""
+        m = re.search(r"\(([\d,\s]+)\)\s*$", name_all)
+        allergens = ("(" + clean(m.group(1)) + ")") if m else ""
+        name = clean(re.sub(r"\s*\([\d,\s]+\)\s*$", "", name_all))
+        mw = re.search(r"/\s*([0-9][0-9,./]*\s?(?:g|kg|ml|l))\b", " ".join(parts[:-1]))
+        weight = mw.group(1) if mw else ""
+        price = ""
+        if len(ps) > 1:
+            price = clean(ps[1].get_text())
+        title = "Polievky" if label.lower().startswith("polievka") else "Hlavné jedlá"
+        code = "" if label.lower().startswith("polievka") else label
+        add_dish(title, {
+            "name": name,
+            "price": price,
+            "desc": "",
+            "meta": " ".join(x for x in [code, weight, allergens] if x),
+        })
+
+    if not days:
+        return None
+    days = {k: v for k, v in days.items() if v["groups"]}
+    if not days:
+        return None
+    return {
+        "id": "web:slavia",
+        "source": "kaviarenslavia.sk",
+        "name": "Slávia",
+        "address": "Hlavná 63, 040 01 Košice",
+        "url": url,
+        "days": days,
+    }
+
+
+# --------------------------------------------------------------------------
+# Menučka (cez zrkadlo menu.pravda.sk) – kompletný týždeň vrátane nasledujúceho
+# --------------------------------------------------------------------------
+
+def _slugify(s: str) -> str:
+    import unicodedata
+    s = unicodedata.normalize("NFD", s or "")
+    s = "".join(c for c in s if not unicodedata.combining(c))
+    s = re.sub(r"[^a-zA-Z0-9]+", "-", s).strip("-").lower()
+    return s or "restauracia"
+
+
+def _parse_weekly_dish(text: str, price: str) -> dict | None:
+    """Riadok týždenného menu: 'M1: Názov jedla (1,7), 150/250 g –' + cena."""
+    s = clean(text)
+    if not s:
+        return None
+    code = ""
+    m = re.match(r"^(M\d+)\s*[:–-]\s*", s)
+    if m:
+        code = m.group(1)
+        s = s[m.end():].lstrip()
+    if s.lower().startswith("špecialita"):
+        code = (code + " špecialita").strip()
+        s = s.split(":", 1)[1].strip() if ":" in s else s
+    al = ""
+    occ = list(re.finditer(r"\(([\d,\s]+)\)", s))
+    if occ:
+        mm = occ[-1]
+        al = "(" + clean(mm.group(1)) + ")"
+        s = (s[:mm.start()] + s[mm.end():]).strip()
+    s = re.sub(r"\s*[–-]\s*$", "", s).strip().strip(",").strip()
+    w = ""
+    mw = re.search(r"[\s,]*(\d[\d/]*\s?(?:g|ml|l)(?:\s?/\s?\d+\s?(?:g|ml|l))?)\s*$", s)
+    if mw:
+        w = clean(mw.group(1))
+        s = s[:mw.start()].strip(" ,–-")
+    s = clean(s)
+    if not s:
+        return None
+    return {"name": s, "price": price, "desc": "", "meta": " ".join(x for x in [code, w, al] if x)}
+
+
+def scrape_menucka_kosice() -> list[dict]:
+    url = "https://menu.pravda.sk/denne-menu/kosice"
+    r = get(url)
+    if not r:
+        return []
+    soup = BeautifulSoup(r.text, "html.parser")
+    out: list[dict] = []
+    for blk in soup.select("div.collapse.in"):
+        nm = blk.select_one(".name b") or blk.select_one(".name")
+        name = clean(nm.get_text()) if nm else ""
+        if not name:
+            continue
+        ad = blk.select_one(".adress")
+        addr = clean(ad.get_text()) if ad else ""
+        days: dict[str, dict] = {}
+        for row in blk.select("div.row"):
+            if not row.select_one(".day-title"):
+                continue
+            cur = None
+            for ch in row.find_all(recursive=False):
+                cls = ch.get("class") or []
+                if ch.select_one(".day-title"):
+                    text = clean(ch.get_text(" "))
+                    m = re.search(r"\((\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})\)", text)
+                    if not m:
+                        cur = None
+                        continue
+                    try:
+                        iso = date(int(m.group(3)), int(m.group(2)), int(m.group(1))).isoformat()
+                    except ValueError:
+                        cur = None
+                        continue
+                    cur = days.setdefault(iso, {"label": text.split("(")[0].strip(), "groups": [], "note": ""})
+                elif "col-xs-10" in cls and cur is not None:
+                    dish_name = clean(ch.get_text())
+                    sib = ch.find_next_sibling("div")
+                    price = clean(sib.get_text()) if (sib is not None and "price" in (sib.get("class") or [])) else ""
+                    meta = ""
+                    m_al = re.search(r"\bA:\s*[\d,\s]+", dish_name)
+                    if m_al:
+                        meta = clean(m_al.group(0))
+                        dish_name = clean(dish_name.replace(m_al.group(0), ""))
+                    dish_name = clean(re.sub(r"\s*\((?:SK|EN|HU|CZ)\)\s*$", "", dish_name))
+                    num = ""
+                    m_num = re.match(r"^(\d+)\.\s*", dish_name)
+                    if m_num:
+                        num = m_num.group(1) + "."
+                        dish_name = dish_name[m_num.end():].lstrip()
+                    weight = ""
+                    m_w = re.match(r"^([\d,./]+\s?(?:g|kg|ml|l))\s+", dish_name)
+                    if m_w:
+                        weight = clean(m_w.group(1))
+                        dish_name = dish_name[m_w.end():].lstrip()
+                    dish_name = clean(dish_name)
+                    if not dish_name:
+                        continue
+                    meta = " ".join(x for x in [num, weight, meta] if x)
+                    title = "Polievky" if not price else "Hlavné jedlá"
+                    g = next((g for g in cur["groups"] if g["title"] == title), None)
+                    if g is None:
+                        g = {"title": title, "dishes": []}
+                        cur["groups"].append(g)
+                    g["dishes"].append({"name": dish_name, "price": price, "desc": "", "meta": meta})
+        # textové „Týždenné menu DD.MM.YYYY - DD.MM.YYYY" (napr. Staničná Piváreň)
+        weekly_days: dict[str, dict] = {}
+        for ob in blk.select(".continuing-offer-block"):
+            tt = ob.select_one(".continuing-offer-title")
+            le = ob.select_one(".continuing-offer-line")
+            if not tt or not le:
+                continue
+            mt = re.match(
+                r"Týždenné\s+menu\s+(\d{1,2}\.\s?\d{1,2}\.\s?\d{4})\s*[-–]\s*(\d{1,2}\.\s?\d{1,2}\.\s?\d{4})",
+                clean(tt.get_text()), re.I)
+            if not mt:
+                continue
+            d1, d2 = parse_sk_date(mt.group(1)), parse_sk_date(mt.group(2))
+            if not d1 or not d2:
+                continue
+            for br in le.find_all("br"):
+                br.replace_with("\n")
+            for cena in le.find_all("div", id="cena"):
+                cena.replace_with("||" + clean(cena.get_text()) + "\n")
+            wdishes = []
+            for row in (clean(x) for x in le.get_text().split("\n")):
+                if not row:
+                    continue
+                left, _, price = row.partition("||")
+                dsh = _parse_weekly_dish(left, clean(price))
+                if dsh:
+                    wdishes.append(dsh)
+            if wdishes:
+                cur_d, end_d = date.fromisoformat(d1), date.fromisoformat(d2)
+                while cur_d <= end_d:
+                    weekly_days[cur_d.isoformat()] = {
+                        "label": SK_DAY_LABELS[cur_d.weekday()],
+                        "groups": [{"title": "Ponuka týždňa", "dishes": wdishes}],
+                        "note": "",
+                    }
+                    cur_d += timedelta(days=1)
+        has_weekly = bool(weekly_days)
+        for iso, wd in weekly_days.items():
+            days.setdefault(iso, wd)
+        # kontakt z bloku (tel:, mailto:, web)
+        phone = email = website = ""
+        for a in blk.select("a[href]"):
+            href = a.get("href", "")
+            if href.startswith("tel:") and not phone:
+                phone = clean(a.get_text())
+            elif href.startswith("mailto:") and not email:
+                email = clean(a.get_text())
+            elif (href.startswith("http") and not website
+                  and not any(x in href for x in ("facebook", "instagram", "darcekove", "google", "menucka"))):
+                website = href
+        days = {k: v for k, v in days.items() if v["groups"]}
+        if days:
+            out.append({
+                "id": "menucka:" + _slugify(name),
+                "source": "menu.pravda.sk (Menučka)",
+                "name": name,
+                "address": addr,
+                "url": url,
+                "days": days,
+                "weekly": has_weekly,
+                "phone": phone,
+                "email": email,
+                "website": website,
+            })
+    return out
+
+
+# --------------------------------------------------------------------------
+# vlastný web – Reštaurácia pod Lipou
+# --------------------------------------------------------------------------
+
+def scrape_podlipou_web() -> dict | None:
+    url = "https://podlipou.sk/denne-menu"
+    r = get(url)
+    if not r:
+        return None
+    soup = BeautifulSoup(r.text, "html.parser")
+    days: dict[str, dict] = {}
+    for sec in soup.select("section.den"):
+        h3 = sec.select_one(".den__title")
+        iso = parse_short_date(clean(h3.get_text(" "))) if h3 else None
+        if not iso:
+            continue
+        groups = []
+        sp = sec.select_one(".soup__list")
+        if sp and clean(sp.get_text()):
+            groups.append({"title": "Polievky", "dishes": [
+                {"name": clean(sp.get_text()), "price": "", "desc": "", "meta": ""}]})
+        dishes = []
+        for li in sec.select("ol.dishes li.dish"):
+            nm = li.select_one(".dish__name")
+            if not nm:
+                continue
+            pr = li.select_one(".dish__price")
+            me = li.select_one(".dish__meta")
+            dishes.append({
+                "name": clean(nm.get_text()),
+                "price": clean(pr.get_text()) if pr else "",
+                "desc": "",
+                "meta": clean(me.get_text()) if me else "",
+            })
+        if dishes:
+            groups.append({"title": "Hlavné jedlá", "dishes": dishes})
+        if groups:
+            days[iso] = {"label": clean(h3.get_text(" ")).split()[0], "groups": groups, "note": ""}
+    if not days:
+        return None
+    return {
+        "id": "web:podlipou",
+        "source": "podlipou.sk",
+        "name": "Reštaurácia pod Lipou",
+        "address": "Popradská 56/A, 040 11 Košice",
+        "url": url,
+        "days": days,
+    }
+
+
+# --------------------------------------------------------------------------
+# vlastné weby – Central Pub, Reštaurácia Štadión, Košice Hotel, Aupark
+# --------------------------------------------------------------------------
+
+def scrape_centralpub() -> dict | None:
+    url = "https://www.centralpubkosice.sk/-denne-menu"
+    r = get(url)
+    if not r:
+        return None
+    soup = BeautifulSoup(r.text, "html.parser")
+    days: dict[str, dict] = {}
+    for pane in soup.select("div.tab-pane[id]"):
+        h2, h5 = pane.find("h2"), pane.find("h5")
+        iso = parse_sk_date(clean(h5.get_text())) if h5 else None
+        if not iso:
+            continue
+        buckets: dict[str, list] = {}
+        cur_title = ""
+        for el in pane.find_all(["h3", "table"]):
+            if el.name == "h3":
+                cur_title = clean(el.get_text()).lower()
+                continue
+            for tr in el.find_all("tr"):
+                h4 = tr.find("h4")
+                if not h4:
+                    continue
+                small = h4.find("small")
+                weight = clean(small.get_text()) if small else ""
+                name = clean(h4.get_text())
+                if weight:
+                    name = clean(name.replace(weight, ""))
+                price_td = tr.find("td", class_="text-right")
+                meta = weight
+                nxt = tr.find_next_sibling("tr")
+                if nxt:
+                    sl = nxt.find("small")
+                    if sl and "lerg" in sl.get_text().lower():
+                        meta = " ".join(x for x in [meta, clean(sl.get_text())] if x)
+                title = "Polievky" if "polievk" in cur_title else "Hlavné jedlá"
+                buckets.setdefault(title, []).append({
+                    "name": name,
+                    "price": clean(price_td.get_text()) if price_td else "",
+                    "desc": "",
+                    "meta": meta,
+                })
+        groups = [{"title": t, "dishes": ds} for t, ds in buckets.items() if ds]
+        if groups:
+            days[iso] = {"label": clean(h2.get_text()) if h2 else "", "groups": groups, "note": ""}
+    if not days:
+        return None
+    return {"id": "web:centralpub", "source": "centralpubkosice.sk", "name": "Central Pub & Restaurant",
+            "address": "Hlavná 85, 040 01 Košice", "url": url, "days": days}
+
+
+def _parse_text_dish(s: str) -> dict | None:
+    """Univerzálny parser riadku '120g/100g Názov (alergény 1,7) 8,00€'."""
+    s = clean(s)
+    if not s:
+        return None
+    price = ""
+    m = re.search(r"([\d,]+\s?€)\s*$", s)
+    if m:
+        price = m.group(1)
+        s = s[:m.start()].strip()
+    al = ""
+    m = re.search(r"\(?\s*(?:obsahuje\s+)?alerg[eé]ny\s*:?\s*([\d,\s]+)\)?", s, re.I)
+    if m:
+        al = "A:" + clean(m.group(1))
+        s = clean(s.replace(m.group(0), ""))
+    else:
+        m2 = re.search(r"/\s*alerg[eé]ny\s*([\d,\s]+)", s, re.I)
+        if m2:
+            al = "A:" + clean(m2.group(1))
+            s = clean(s.replace(m2.group(0), ""))
+    w = ""
+    mw = re.match(r"^([0-9][0-9,./]*(?:g|kg|ml|l)?(?:\s?/\s?[0-9][0-9,./]*(?:g|kg|ml|l)?)*)\s+", s)
+    if mw:
+        w = clean(mw.group(1))
+        s = s[mw.end():].strip()
+    s = clean(s.strip(" :–-"))
+    if not s:
+        return None
+    return {"name": s, "price": price, "desc": "", "meta": " ".join(x for x in [w, al] if x)}
+
+
+def scrape_stadion() -> dict | None:
+    url = "https://www.lokomotiva.sk/stravovanie"
+    r = get(url)
+    if not r:
+        return None
+    soup = BeautifulSoup(r.text, "html.parser")
+    txt = " ".join(clean(p.get_text(" ")) for p in soup.find_all("p"))
+    pat = re.compile(r"(\d{1,2}\.\s?\d{1,2}\.\s?\d{4})\s*(Pondelok|Utorok|Streda|Štvrtok|Piatok|Sobota|Nedeľa)")
+    ms = list(pat.finditer(txt))
+    days: dict[str, dict] = {}
+    for i, m in enumerate(ms):
+        iso = parse_sk_date(m.group(1))
+        if not iso:
+            continue
+        end = ms[i + 1].start() if i + 1 < len(ms) else len(txt)
+        body = txt[m.end():end]
+        parts = re.split(r"\bM\s?\d+\s*[-–]\s*", " " + body)
+        buckets: dict[str, list] = {}
+        for k, part in enumerate(parts):
+            d = _parse_text_dish(part)
+            if d:
+                title = "Polievky" if k == 0 else "Hlavné jedlá"
+                buckets.setdefault(title, []).append(d)
+        groups = [{"title": t, "dishes": ds} for t, ds in buckets.items() if ds]
+        if groups:
+            days[iso] = {"label": m.group(2), "groups": groups, "note": ""}
+    if not days:
+        return None
+    return {"id": "web:stadion", "source": "lokomotiva.sk", "name": "Reštaurácia Štadión",
+            "address": "Čermeľská 1, 040 01 Košice", "url": url, "days": days}
+
+
+def scrape_kosicehotel() -> dict | None:
+    url = "https://www.kosicehotel.sk/restauracia/denne-menu/"
+    r = get(url)
+    if not r:
+        return None
+    soup = BeautifulSoup(r.text, "html.parser")
+    cont = soup.select_one(".article-annotation")
+    if not cont:
+        return None
+    days: dict[str, dict] = {}
+    cur = None
+    for el in cont.find_all(["h3", "p"], recursive=True):
+        if el.name == "h3":
+            iso = parse_sk_date(clean(el.get_text()))
+            cur = days.setdefault(iso, {"label": SK_DAY_LABELS[date.fromisoformat(iso).weekday()], "groups": [], "note": ""}) if iso else None
+            continue
+        if cur is None:
+            continue
+        for line in el.get_text("\n").split("\n"):
+            line = clean(line)
+            if "€" not in line:
+                continue
+            d = _parse_text_dish(line)
+            if not d:
+                continue
+            title = "Polievky" if re.match(r"^0[,.]\d+\s?l\b", d.get("meta", "")) else "Hlavné jedlá"
+            g = next((g for g in cur["groups"] if g["title"] == title), None)
+            if g is None:
+                g = {"title": title, "dishes": []}
+                cur["groups"].append(g)
+            g["dishes"].append(d)
+    days = {k: v for k, v in days.items() if v["groups"]}
+    if not days:
+        return None
+    return {"id": "web:kosicehotel", "source": "kosicehotel.sk", "name": "Košice Hotel",
+            "address": "Moldavská cesta 51, 040 11 Košice", "url": url, "days": days}
+
+
+def scrape_aupark() -> list[dict]:
+    url = "https://www.auparkkosice.sk/obedove-menu"
+    r = get(url)
+    if not r:
+        return []
+    soup = BeautifulSoup(r.text, "html.parser")
+    h1 = soup.select_one('h1[aria-label="DailyMenu"]')
+    if not h1:
+        h1 = next((x for x in soup.find_all("h1") if "Obedové menu" in x.get_text(" ")), None)
+    iso = None
+    if h1:
+        m = re.search(r"(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})", h1.get_text(" "))
+        if m:
+            try:
+                iso = date(int(m.group(3)), int(m.group(2)), int(m.group(1))).isoformat()
+            except ValueError:
+                iso = None
+    if not iso:
+        return []
+    blocks: dict[str, list] = {}
+    cur = None
+    for el in soup.find_all("div"):
+        cls = el.get("class") or []
+        if ("gap-3" in cls and "flex-col" in cls):
+            nm = el.select_one("div.-mb-1")
+            if nm:
+                cur = clean(nm.get_text())
+        elif ("gap-8" in cls and "items-start" in cls) and cur:
+            kids = el.find_all("div", recursive=False)
+            if len(kids) < 2:
+                continue
+            raw = clean(kids[0].get_text())
+            price = clean(kids[1].get_text())
+            m_al = re.search(r"\s*\(([\d,\s]+)\)\s*$", raw)
+            al = ""
+            if m_al:
+                al = "(" + clean(m_al.group(1)) + ")"
+                raw = clean(raw[:m_al.start()])
+            mw = re.search(r"\s(\d+(?:[,./]\d+)*\s?(?:g|kg|ml|l))\s*$", raw)
+            w = ""
+            if mw:
+                w = mw.group(1)
+                raw = clean(raw[:mw.start()])
+            if not raw:
+                continue
+            blocks.setdefault(cur, []).append({"name": raw, "price": price, "desc": "",
+                                               "meta": " ".join(x for x in [w, al] if x)})
+    out = []
+    for nm, dishes in blocks.items():
+        name = "Pilsner Urquell Pub Aupark" if nm == "Pilsner Urquell Pub" else nm
+        out.append({
+            "id": "aupark:" + _slugify(name),
+            "source": "auparkkosice.sk",
+            "name": name,
+            "address": "Námestie osloboditeľov 1, 040 01 Košice (Aupark)",
+            "url": url,
+            "days": {iso: {"label": SK_DAY_LABELS[date.fromisoformat(iso).weekday()],
+                           "groups": [{"title": "Denné menu", "dishes": dishes}], "note": ""}},
+        })
+    return out
+
+
+def scrape_villaregia() -> dict | None:
+    """Villa Regia – vlastný web (WordPress): 'Denne menu – prava cast' = týždenná ponuka bez dní."""
+    url = "https://villaregia.sk/wp-json/wp/v2/posts?slug=denne-menu-prava-cast"
+    r = get(url)
+    if not r:
+        return None
+    try:
+        js = r.json()
+    except ValueError:
+        return None
+    if not js:
+        return None
+    p = js[0]
+    modified = p.get("modified") or p.get("date") or ""
+    try:
+        mod = datetime.fromisoformat(modified)
+    except ValueError:
+        return None
+    if (datetime.now() - mod).days > 14:  # staršia než 2 týždne → nehádať
+        return None
+    content = (p.get("content") or {}).get("rendered", "")
+    soup = BeautifulSoup(content, "html.parser")
+    lines = [clean(x) for x in soup.get_text("\n").split("\n") if clean(x)]
+    soups, mains = [], []
+    for ln in lines:
+        if "€" not in ln:
+            continue
+        if "|" in ln:
+            parts = [x.strip() for x in ln.split("|")]
+            left = parts[0]
+            mw = re.search(r"\s(\d+\s?g)\s*$", left)
+            weight = mw.group(1) if mw else ""
+            nm = clean(left[:mw.start()]) if mw else clean(left)
+            al = next((x for x in parts[1:-1] if "Al" in x), "")
+            mains.append({"name": nm, "price": clean(parts[-1]), "desc": "",
+                          "meta": " ".join(x for x in [weight, al] if x)})
+        else:
+            m = re.match(r"(.+?)\s*:\s*([\d,]+\s?l)\s*/\s*([\d,]+\s?€)", ln)
+            if m:
+                soups.append({"name": clean(m.group(1)), "price": clean(m.group(3)), "desc": "",
+                              "meta": clean(m.group(2))})
+    if not soups and not mains:
+        return None
+    groups = []
+    if soups:
+        groups.append({"title": "Polievky", "dishes": soups})
+    if mains:
+        groups.append({"title": "Hlavné jedlá", "dishes": mains})
+    # ponuka plati v pracovných dňoch týždňa, v ktorom bol web naposledy upravený
+    monday = mod.date() - timedelta(days=mod.weekday())
+    days = {}
+    for i in range(5):
+        dday = monday + timedelta(days=i)
+        days[dday.isoformat()] = {"label": SK_DAY_LABELS[i], "groups": groups, "note": "Týždenná ponuka"}
+    return {"id": "web:villaregia", "source": "villaregia.sk", "name": "Villa Regia",
+            "address": "Dominikánske námestie 3, 040 01 Košice",
+            "url": "https://villaregia.sk/denne-a-sezonne-menu/", "days": days, "weekly": True,
+            "hours": "Po–Pi 11:00–15:00", "website": "https://villaregia.sk",
+            "phone": "0911 614 914", "email": "penzion@villaregia.sk"}
+
+
+def _walk_find(o, key: str):
+    """Nájde prvý dict v štruktúre, ktorý má daný kľúč (list)."""
+    if isinstance(o, dict):
+        if key in o and isinstance(o[key], list):
+            return o
+        for v in o.values():
+            r = _walk_find(v, key)
+            if r is not None:
+                return r
+    elif isinstance(o, list):
+        for v in o:
+            r = _walk_find(v, key)
+            if r is not None:
+                return r
+    return None
+
+
+def scrape_bluebell_pivaren() -> dict | None:
+    """Piváreň BlueBell – vlastný web (ChoiceQR): sekcia 'Obedové menu' (Po–Pi 11:00–14:00)."""
+    url = "https://pivarenbluebell.sk/online-menu"
+    r = get(url)
+    if not r:
+        return None
+    soup = BeautifulSoup(r.text, "html.parser")
+    sc = soup.find("script", id="__NEXT_DATA__")
+    if not sc:
+        return None
+    try:
+        data = json.loads(sc.string or "")
+    except ValueError:
+        return None
+    root = _walk_find(data, "sections")
+    if not root:
+        return None
+    if ((root.get("currentSection") or {}).get("hurl") or "") != "section:obedove-menu":
+        return None
+    today = date.today()
+    sec = next((s for s in root.get("sections", []) if s.get("name") == "Obedové menu"), None)
+    if sec and sec.get("schedule"):
+        jsd = (today.weekday() + 1) % 7  # JS: 0 = nedeľa
+        if not any(d.get("dayOfWeek") == jsd and d.get("active") for d in sec["schedule"]):
+            return None
+    cats = {c.get("_id"): c.get("name", "") for c in root.get("categories", []) or []}
+    buckets: dict[str, list] = {}
+    for it in root.get("menu", []) or []:
+        name = clean(it.get("name"))
+        if not name:
+            continue
+        cat = cats.get(it.get("category"), "")
+        price = it.get("price")
+        price_s = (f"{price / 100:.2f} €").replace(".", ",") if isinstance(price, (int, float)) else ""
+        code = ""
+        m = re.match(r"(Špeciál menu\s*\d+)", cat, re.I)
+        if m:
+            code = m.group(1)
+        title = "Polievky" if "polievk" in cat.lower() else "Hlavné jedlá"
+        buckets.setdefault(title, []).append({
+            "name": name, "price": price_s, "desc": "",
+            "meta": " ".join(x for x in [code, clean(it.get("weight") or "")] if x),
+        })
+    groups = [{"title": t, "dishes": ds} for t, ds in buckets.items() if ds]
+    if not groups:
+        return None
+    return {"id": "web:pivaren-bluebell", "source": "pivarenbluebell.sk", "name": "Piváreň BlueBell",
+            "address": "Hlavná 24, 040 01 Košice", "url": url,
+            "days": {today.isoformat(): {"label": SK_DAY_LABELS[today.weekday()], "groups": groups, "note": ""}}}
+
+
+def scrape_bluebell_bistro_wolt() -> dict | None:
+    """Blue Bell Bistro – Wolt stránka, kategória 'TÝŽDENNÉ MENU' (Po–Pi)."""
+    url = "https://wolt.com/sk/svk/kosice/restaurant/bluebell-bistro"
+    r = get(url)
+    if not r:
+        return None
+    soup = BeautifulSoup(r.text, "html.parser")
+    sc = soup.find("script", class_="query-state")
+    if not sc:
+        return None
+    try:
+        data = json.loads(sc.string or "")
+    except ValueError:
+        return None
+    # nájdi query s kategóriami a položkami (venue-assortment)
+    cat = None
+    by_id: dict = {}
+    for q in data.get("queries", []):
+        st = (q.get("state") or {}).get("data")
+        if not (isinstance(st, dict) and isinstance(st.get("categories"), list) and isinstance(st.get("items"), list)):
+            continue
+        c = next((x for x in st["categories"] if "TÝŽDEN" in (x.get("name") or "").upper()), None)
+        if not c or not c.get("item_ids"):
+            continue
+        idx = {it.get("id"): it for it in st["items"] if isinstance(it, dict)}
+        picked = [idx[i] for i in c["item_ids"] if i in idx]
+        if picked:
+            cat, by_id = c, {it.get("id"): it for it in picked}
+            break
+    if cat is None:
+        return None
+    items = []
+    for iid in cat["item_ids"]:
+        it = by_id.get(iid)
+        if not it:
+            continue
+        name = clean(it.get("name"))
+        if not name:
+            continue
+        price = it.get("price")
+        price_s = (f"{price / 100:.2f} €").replace(".", ",") if isinstance(price, (int, float)) else ""
+        desc = (it.get("description") or "").split("\n")[0]
+        meta = re.sub(r"\s+-\s+", " · ", clean(desc))
+        items.append({"name": name, "price": price_s, "desc": "", "meta": meta})
+    if not items:
+        return None
+    today = date.today()
+    monday = today - timedelta(days=today.weekday())
+    days = {}
+    for i in range(5):
+        d2 = monday + timedelta(days=i)
+        days[d2.isoformat()] = {"label": SK_DAY_LABELS[i],
+                                "groups": [{"title": "Týždenné menu", "dishes": items}], "note": ""}
+    return {"id": "wolt:bluebell-bistro", "source": "wolt.com", "name": "Blue Bell Bistro",
+            "address": "Hlavná 22, 040 01 Košice", "url": url, "days": days, "weekly": True}
+
+
+# --------------------------------------------------------------------------
+# otváracie hodiny + kontakty z OpenStreetMap (Overpass), curated priradenie
+# --------------------------------------------------------------------------
+
+OSM_CACHE = DATA / "osm_kosice.json"
+# náš názov (_name_key) → názov POI v OSM (len overené zhody)
+OSM_MATCH = {
+    "vicolo ristorante": "Vicolo",
+    "slavia": "Slávia",
+    "kozlovna kosice": "Naša Kozlovna",
+    "frank restauracia": "Frank",
+    "restike": "ReštiKE",
+    "tu:jec chytra kantina": "TU:JEC",
+    "rosto steak house": "Rosto Steak House",
+    "blue bell bistro": "Blue Bell",
+    "pilsner urquell pub aupark": "Pilsner Urquell",
+    "stara sypka": "Stará sýpka",
+    "pivaren bluebell": "Blue Bell",
+    "restauracia pod lipou": "Reštaurácia pod Lipou",
+    "pizza cafe napoli": "Pizza café Napoli",
+    "central pub & restaurant": "Central Pub",
+    "restauracia stadion": "Štadión",
+    "andiamo express": "Andiamo Express",
+    "schnitzel": "Schnitzel",
+    "sedliacky dvor a csarda": "Sedliacky dvor",
+    "tahiti": "Tahiti",
+    "turkish kebap": "Turkish Kebap",
+    "andiamo pizza": "Andiamo Pizza",
+    "hokejka pub i": "Hokejka pub",
+    "stanicna pivaren": "Staničný Pivovar",
+}
+
+
+def _osm_hours_sk(h: str) -> str:
+    h = clean(h)
+    if not h:
+        return ""
+    for en, sk in {"Mo": "Po", "Tu": "Ut", "We": "St", "Th": "Št", "Fr": "Pi",
+                   "Sa": "So", "Su": "Ne", "off": "zatvorené"}.items():
+        h = re.sub(rf"\b{en}\b", sk, h)
+    h = re.sub(r"(\d{2}:\d{2})-(\d{2}:\d{2})", r"\1–\2", h)
+    h = re.sub(r"\b(Po|Ut|St|Št|Pi|So|Ne)-(?=(?:Po|Ut|St|Št|Pi|So|Ne)\b)", r"\1–", h)
+    return h
+
+
+def _load_osm() -> list[dict]:
+    """POI z OSM (Overpass) pre Košice, cache 7 dní."""
+    fresh = OSM_CACHE.exists() and (time.time() - OSM_CACHE.stat().st_mtime) < 7 * 86400
+    if not fresh:
+        q = ('[out:json][timeout:50];(nwr["amenity"~"restaurant|fast_food|cafe|pub"]'
+             '(48.68,21.18,48.76,21.31););out tags center;')
+        try:
+            r = SESSION.get("https://overpass-api.de/api/interpreter", params={"data": q},
+                            headers={"User-Agent": "obedy-kosice/1.0 (lunch menu aggregator)"}, timeout=70)
+            if r.status_code == 200 and r.text.lstrip().startswith("{"):
+                OSM_CACHE.write_text(r.text, encoding="utf-8")
+        except requests.RequestException:
+            pass
+    if not OSM_CACHE.exists():
+        return []
+    try:
+        els = json.loads(OSM_CACHE.read_text(encoding="utf-8")).get("elements", [])
+    except ValueError:
+        return []
+    out = []
+    for e in els:
+        t = e.get("tags") or {}
+        if t.get("name"):
+            out.append({"name": t["name"], "hours": t.get("opening_hours", ""),
+                        "phone": t.get("phone") or t.get("contact:phone") or ""})
+    return out
+
+
+def add_contacts(rests: list[dict]) -> None:
+    """Doplní hodiny (a chýbajúci telefón) z OSM; fallback na denné hodiny z menu."""
+    by_name: dict[str, list[dict]] = {}
+    for p in _load_osm():
+        by_name.setdefault(p["name"], []).append(p)
+    for r in rests:
+        osm_name = OSM_MATCH.get(_name_key(r.get("name", "")))
+        if osm_name and osm_name in by_name:
+            cands = by_name[osm_name]
+            poi = next((p for p in cands if p["hours"]), cands[0])
+            if not r.get("hours") and poi["hours"]:
+                r["hours"] = _osm_hours_sk(poi["hours"])
+            if not r.get("phone") and poi["phone"] and r.get("source") != "auparkkosice.sk":
+                r["phone"] = poi["phone"]
+        if not r.get("hours"):
+            cnt: dict[str, int] = {}
+            for day in r.get("days", {}).values():
+                h = (day.get("hours") or "").strip()
+                if h:
+                    cnt[h] = cnt.get(h, 0) + 1
+            if cnt:
+                r["hours"] = max(cnt, key=cnt.get)
+
+
+# --------------------------------------------------------------------------
+# geokódovanie adries (Nominatim) → lat/lon + vzdialenosť od centra Košíc
+# --------------------------------------------------------------------------
+
+CENTER = (48.72027, 21.25822)  # Dóm sv. Alžbety / Hlavná – centrum Košíc
+GEO_CACHE = DATA / "geocode.json"
+# adresy, ktoré Nominatim nevie nájsť (ručne dohľadané súradnice)
+GEO_SEED = {
+    "Myslavská cesta 2/B, 040 16 Košice": [48.7005769, 21.2229588],
+}
+
+
+def _dist_km(a, b) -> float:
+    import math
+    la1, lo1, la2, lo2 = map(math.radians, (a[0], a[1], b[0], b[1]))
+    dl, dg = la2 - la1, lo2 - lo1
+    h = math.sin(dl / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin(dg / 2) ** 2
+    return 2 * 6371.0 * math.asin(math.sqrt(h))
+
+
+def _nominatim(q: str):
+    try:
+        r = SESSION.get("https://nominatim.openstreetmap.org/search", params={
+            "q": q, "format": "jsonv2", "limit": 1, "countrycodes": "sk",
+            "viewbox": "21.10,48.65,21.40,48.80", "bounded": 1,
+        }, headers={"User-Agent": "obedy-kosice/1.0 (lunch menu aggregator)"}, timeout=25)
+        if r.status_code == 200 and r.json():
+            j = r.json()[0]
+            return float(j["lat"]), float(j["lon"])
+    except (requests.RequestException, ValueError, KeyError, IndexError):
+        pass
+    return None
+
+
+def add_geo(rests: list[dict]) -> None:
+    cache: dict = {}
+    if GEO_CACHE.exists():
+        try:
+            cache = json.loads(GEO_CACHE.read_text(encoding="utf-8"))
+        except ValueError:
+            cache = {}
+    changed = False
+    for r in rests:
+        addr = (r.get("address") or "").replace("(Aupark)", "").strip()
+        if not addr:
+            continue
+        if addr in GEO_SEED and addr not in cache:
+            cache[addr] = list(GEO_SEED[addr])
+            changed = True
+        if addr not in cache:
+            res = _nominatim(f"{addr}, Slovensko")
+            if not res:
+                alt = re.sub(r",?\s*\d{3}\s?\d{2}", "", addr)
+                res = _nominatim(f"{alt}, Slovensko")
+            time.sleep(1.1)
+            if not res:
+                print(f"  ! geokód zlyhal: {addr}", file=sys.stderr)
+                continue
+            cache[addr] = [res[0], res[1]]
+            changed = True
+        lat, lon = cache[addr]
+        r["lat"], r["lon"] = lat, lon
+        r["dist_km"] = round(_dist_km((lat, lon), CENTER), 2)
+    if changed:
+        GEO_CACHE.write_text(json.dumps(cache, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def _name_key(name: str) -> str:
+    import unicodedata
+    s = unicodedata.normalize("NFD", name or "")
+    s = "".join(c for c in s if not unicodedata.combining(c))
+    return s.casefold().strip()
+
+
+def merge_restaurants(rests: list[dict]) -> list[dict]:
+    """Zlúči záznamy tej istej reštaurácie z rôznych zdrojov (podľa názvu)."""
+    merged: dict[str, dict] = {}
+    for r in rests:
+        k = _name_key(r.get("name", ""))
+        if k not in merged:
+            merged[k] = r
+            continue
+        base = merged[k]
+        for iso, day in r["days"].items():
+            old = base["days"].get(iso)
+            if old is None or sum(len(g["dishes"]) for g in day["groups"]) >= sum(len(g["dishes"]) for g in old["groups"]):
+                base["days"][iso] = day
+        base["top"] = base.get("top") or r.get("top")
+        base["weekly"] = base.get("weekly") or r.get("weekly")
+        for k in ("phone", "email", "website", "hours"):
+            if not base.get(k) and r.get(k):
+                base[k] = r[k]
+        if not base.get("address") and r.get("address"):
+            base["address"] = r["address"]
+    return list(merged.values())
+
+
+# --------------------------------------------------------------------------
+
+def main() -> None:
+    print("moje-obedy.sk – zoznam reštaurácií…", file=sys.stderr)
+    slugs = moje_obedy_slugs()
+    print(f"  nájdených {len(slugs)} reštaurácií", file=sys.stderr)
+
+    restaurants: list[dict] = []
+    for i, slug in enumerate(slugs, 1):
+        res = scrape_moje_obedy_menu(slug)
+        print(f"  [{i}/{len(slugs)}] {slug}: {'OK, dní: ' + str(len(res['days'])) if res else 'ZLYHALO'}", file=sys.stderr)
+        if res and res["days"]:
+            restaurants.append(res)
+        time.sleep(0.25)
+
+    for slug in ("pizzacafenapoli", "bistromimi", "ikarus"):
+        res = scrape_menucia_menu(slug)
+        print(f"  [menucia] {slug}: {'OK, dní: ' + str(len(res['days'])) if res else 'ZLYHALO'}", file=sys.stderr)
+        if res and res["days"]:
+            restaurants.append(res)
+        time.sleep(0.25)
+
+    res = scrape_slavia_web()
+    print(f"  [web] slavia: {'OK, dní: ' + str(len(res['days'])) if res else 'ZLYHALO'}", file=sys.stderr)
+    if res and res["days"]:
+        restaurants.append(res)
+
+    res = scrape_podlipou_web()
+    print(f"  [web] podlipou: {'OK, dní: ' + str(len(res['days'])) if res else 'ZLYHALO'}", file=sys.stderr)
+    if res and res["days"]:
+        restaurants.append(res)
+
+    mk = scrape_menucka_kosice()
+    print(f"  [menucka] {len(mk)} reštaurácií", file=sys.stderr)
+    restaurants.extend(mk)
+
+    res = scrape_villaregia()
+    print(f"  [web] villaregia: {'OK, dní: ' + str(len(res['days'])) if res else 'ZLYHALO'}", file=sys.stderr)
+    if res and res["days"]:
+        restaurants.append(res)
+
+    for fn, label in ((scrape_centralpub, "centralpub"), (scrape_stadion, "stadion"),
+                      (scrape_kosicehotel, "kosicehotel")):
+        res = fn()
+        print(f"  [web] {label}: {'OK, dní: ' + str(len(res['days'])) if res else 'ZLYHALO'}", file=sys.stderr)
+        if res and res["days"]:
+            restaurants.append(res)
+
+    res = scrape_bluebell_pivaren()
+    print(f"  [web] pivaren bluebell: {'OK, dní: ' + str(len(res['days'])) if res else 'ZLYHALO'}", file=sys.stderr)
+    if res and res["days"]:
+        restaurants.append(res)
+
+    res = scrape_bluebell_bistro_wolt()
+    print(f"  [wolt] bluebell bistro: {'OK, dní: ' + str(len(res['days'])) if res else 'ZLYHALO'}", file=sys.stderr)
+    if res and res["days"]:
+        restaurants.append(res)
+
+    au = scrape_aupark()
+    print(f"  [aupark] {len(au)} prevádzok", file=sys.stderr)
+    restaurants.extend(au)
+
+    for r in restaurants:
+        r["top"] = r["id"] in TOP_IDS or _name_key(r.get("name")) in {"slavia", "villa regia"}
+    restaurants = merge_restaurants(restaurants)
+    add_geo(restaurants)
+    add_contacts(restaurants)
+
+    out = {
+        "generated_at": datetime.now().isoformat(timespec="seconds"),
+        "city": "Košice",
+        "restaurants": restaurants,
+    }
+    (DATA / "menus.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    (ROOT / "web").mkdir(exist_ok=True)
+    (ROOT / "web" / "data.js").write_text(
+        "window.OBEDY = " + json.dumps(out, ensure_ascii=True) + ";\n", encoding="utf-8")
+    days_total = sum(len(r["days"]) for r in restaurants)
+    print(f"Hotovo: {len(restaurants)} reštaurácií, {days_total} dní menu → {DATA/'menus.json'}", file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main()

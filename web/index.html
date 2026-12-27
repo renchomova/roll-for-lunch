@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="sk" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Obedy Košice</title>
+  <meta name="theme-color" content="#0b100d">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Obedy">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+
+  <header class="top">
+    <div class="wrap top-in">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">✦</span>
+        <span class="brand-name">Obedy <b>Košice</b></span>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="icon-btn" id="themeBtn" title="Prepnúť svetlú / tmavú tému" aria-label="Prepnúť tému">☀</button>
+        <button type="button" class="random-btn" id="randomBtn"><span>✦</span> Náhodne vyber</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="kicker">Denné menu · Košice</p>
+      <h1>Kde dnes <span class="grad">na obed?</span></h1>
+      <p class="hero-sub">Denné menu z kvalitných košických miest · vyber si zo zoznamu alebo nechaj rozhodnúť náhodu</p>
+
+      <div class="stats" id="stats" aria-label="Súhrn dňa">
+        <div class="stat"><span class="stat-num" id="statCount">–</span><span class="stat-lbl">reštaurácií</span></div>
+        <div class="stat"><span class="stat-num" id="statTop">–</span><span class="stat-lbl">top výber</span></div>
+        <div class="stat"><span class="stat-num" id="statPrice">–</span><span class="stat-lbl">najlacnejšie</span></div>
+      </div>
+
+      <div class="daybar" id="daybar" role="tablist" aria-label="Deň"></div>
+    </div>
+  </section>
+
+  <div class="bar">
+    <div class="wrap bar-in">
+      <div class="segmented" id="mode" role="group" aria-label="Filter">
+        <button type="button" data-mode="top" class="active">Top výber</button>
+        <button type="button" data-mode="all">Všetky</button>
+        <button type="button" data-mode="fav">♥ Obľúbené</button>
+      </div>
+      <div class="segmented prices" id="priceChips" role="group" aria-label="Maximálna cena">
+        <button type="button" data-price="" class="active">Ľubovoľná</button>
+        <button type="button" data-price="8">≤ 8 €</button>
+        <button type="button" data-price="10">≤ 10 €</button>
+        <button type="button" data-price="12">≤ 12 €</button>
+      </div>
+      <label class="search">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+        <input id="searchInput" type="search" placeholder="Hľadať reštauráciu…" autocomplete="off" aria-label="Hľadať reštauráciu">
+      </label>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section class="grid" id="list" aria-live="polite"></section>
+    <p class="empty" id="empty" hidden>Na tento deň zatiaľ nemáme žiadne menu. Skús iný deň alebo prepni na „Všetky“.</p>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>Zdroje: <a href="https://moje-obedy.sk/kosice/" target="_blank" rel="noopener">moje-obedy.sk</a> · <a href="https://menucia.sk" target="_blank" rel="noopener">menucia.sk</a></p>
+      <p class="fine" id="generated"></p>
+    </div>
+  </footer>
+
+  <div class="overlay" id="picker" hidden>
+    <div class="picker-card" role="dialog" aria-modal="true" aria-labelledby="pickerTitle">
+      <div class="picker-kicker">Náhodný výber</div>
+      <p class="picker-hint" id="pickerHint" hidden></p>
+      <div class="picker-roll" id="pickerRoll">…</div>
+      <div class="picker-result" id="pickerResult" hidden>
+        <h2 id="pickerTitle"></h2>
+        <p class="picker-address" id="pickerAddress"></p>
+        <p class="picker-contact" id="pickerContact" hidden></p>
+        <div class="picker-menu" id="pickerMenu"></div>
+        <a class="picker-map" id="pickerMap" target="_blank" rel="noopener">Otvoriť na mape ↗</a>
+      </div>
+      <div class="picker-actions">
+        <button type="button" class="primary" id="againBtn">✦ Znova</button>
+        <button type="button" class="ghost" id="closeBtn">Zavrieť</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
