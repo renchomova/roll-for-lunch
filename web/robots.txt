@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://renchomova.github.io/obedy-kosice/sitemap.xml
+Sitemap: https://renchomova.github.io/roll-for-lunch/sitemap.xml

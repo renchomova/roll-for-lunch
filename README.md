@@ -9,7 +9,7 @@ reštaurácií a umožňuje vybrať si náhodne.
 ## Štruktúra
 
 ```
-obedy-kosice/
+roll-for-lunch/
 ├── scraper.py        # sťahuje menu z moje-obedy.sk a menucia.sk → data/menus.json + web/data.js
 ├── data/menus.json   # dáta (reštaurácie → dni → skupiny → jedlá)
 └── web/
@@ -74,8 +74,8 @@ Web je čisto statický (bez buildu). Dáta obnovuje **GitHub Actions** (`.githu
 
 **Prvotné nastavenie (raz):**
 1. Prihlás sa do GitHub CLI: `gh auth login` (vyber GitHub.com → HTTPS → Login with a web browser).
-2. Spusť `./publish.sh` — vytvorí repo `obedy-kosice`, pushne kód a zapne GitHub Pages (`build_type=workflow`, deploy rieši `.github/workflows/pages.yml` z priečinka `web/`).
-3. Stránka bude na `https://<tvoj-username>.github.io/obedy-kosice/` (build trvá ~1 min). Teraz beží na **https://renchomova.github.io/obedy-kosice/**.
+2. Spusť `./publish.sh` — vytvorí repo `roll-for-lunch`, pushne kód a zapne GitHub Pages (`build_type=workflow`, deploy rieši `.github/workflows/pages.yml` z priečinka `web/`).
+3. Stránka bude na `https://<tvoj-username>.github.io/roll-for-lunch/` (build trvá ~1 min). Teraz beží na **https://renchomova.github.io/roll-for-lunch/** (pôvodné `obedy-kosice` URL už je po premenovaní repa 404).
 4. Na mobile otvor odkaz → **Pridať na plochu** → máš appku (fullscreen, ikona, offline).
 
 Alternatívy: **Netlify Drop** (<https://app.netlify.com/drop>, pretiahni `web/`), **Cloudflare Pages** (direct upload `web/`), lokálne `python3 -m http.server 8123 --directory web`.

@@ -9,7 +9,7 @@ if ! gh auth status >/dev/null 2>&1; then
 fi
 
 OWNER=$(gh api user -q .login)
-REPO="obedy-kosice"
+REPO="roll-for-lunch"
 
 if ! git remote get-url origin >/dev/null 2>&1; then
   gh repo create "$REPO" --public --source=. --remote=origin --push
