@@ -685,7 +685,7 @@
   const shareBtn = $('#shareBtn'), shareOverlay = $('#share'), qrBox = $('#qrBox'),
     shareUrlEl = $('#shareUrl'), shareCopy = $('#shareCopy'), shareNative = $('#shareNative'),
     shareClose = $('#shareClose'), shareTitleEl = $('#shareTitle'), shareTextEl = $('#shareText');
-  let shareData = { title: 'Pošli kolegovi na obed', text: '', url: '' };
+  let shareData = { title: 'Pošli kamošovi na obed', text: '', url: '' };
   const currentUrl = () => location.href.split('#')[0];
   function renderQr(url) {
     try {
@@ -694,7 +694,7 @@
     } catch (e) { qrBox.textContent = 'QR kód sa nepodarilo vygenerovať'; }
   }
   function openShare(data) {
-    shareData = Object.assign({ title: 'Pošli kolegovi na obed', text: '', url: currentUrl() }, data || {});
+    shareData = Object.assign({ title: 'Pošli kamošovi na obed', text: '', url: currentUrl() }, data || {});
     shareTitleEl.textContent = shareData.title;
     shareTextEl.textContent = shareData.text;
     shareTextEl.hidden = !shareData.text;
