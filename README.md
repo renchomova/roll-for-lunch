@@ -56,14 +56,19 @@ nahrať na GitHub Pages / Netlify / akýkoľvek statický hosting.
 - **otváracie hodiny + telefón na rezerváciu** – hodiny z OpenStreetMap (Overpass, ručne overené párovanie), telefón z moje-obedy JSON-LD / Menučky / OSM; v pickeri aj e-mail a web
 - **PWA** – `manifest.webmanifest`, `sw.js` (offline cache), ikona; po nasadení na HTTPS sa dá pridať na plochu telefónu
 
-## Nasadenie online
+## Nasadenie online (GitHub Actions + Pages)
 
-Web je čisto statický (bez buildu), stačí nahrať obsah priečinka `web/`:
+Web je čisto statický (bez buildu). Dáta obnovuje **GitHub Actions** (`.github/workflows/refresh.yml`) — v pracovné dni behá `scraper.py`, commitne `data/menus.json` + `web/data.js` a GitHub Pages hneď servírujú novú verziu. Mac nemusí byť zapnutý.
 
-- **Netlify Drop** – otvor <https://app.netlify.com/drop> a pretiahni priečinok `web/`
-- **GitHub Pages** – nahraj `web/` do repa, zapni Pages (branch `main` / `/web` alebo samostatný repo s obsahom `web/`)
-- **Cloudflare Pages** – direct upload priečinka `web/`
-- lokálne: `python3 -m http.server 8123 --directory web` → <http://127.0.0.1:8123>
+**Prvotné nastavenie (raz):**
+1. Prihlás sa do GitHub CLI: `gh auth login` (vyber GitHub.com → HTTPS → Login with a web browser).
+2. Spusť `./publish.sh` — vytvorí repo `obedy-kosice`, pushne kód a zapne GitHub Pages (branch `main`, priečinok `/web`).
+3. Stránka bude na `https://<tvoj-username>.github.io/obedy-kosice/` (build trvá ~1 min).
+4. Na mobile otvor odkaz → **Pridať na plochu** → máš appku (fullscreen, ikona, offline).
+
+Alternatívy: **Netlify Drop** (<https://app.netlify.com/drop>, pretiahni `web/`), **Cloudflare Pages** (direct upload `web/`), lokálne `python3 -m http.server 8123 --directory web`.
+
+Manuálne spustenie obnovy dát: GitHub → Actions → „Obnova menu (Obedy Košice)" → *Run workflow*.
 
 Dáta sa obnovujú lokálne (cron 9:00 a 11:00 pracovné dni) do `web/data.js`; po každej zmene stačí znovu nahrať `web/data.js` (alebo celý `web/`).
 
