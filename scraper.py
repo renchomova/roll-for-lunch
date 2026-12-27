@@ -1477,6 +1477,52 @@ def scrape_villaregia() -> dict | None:
             "phone": "0911 614 914", "email": "penzion@villaregia.sk"}
 
 
+BOLT_UA = "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"
+
+
+def scrape_bolt_venue(page_url: str, rid: str, name: str, address: str, *, website: str = "",
+                       phone: str = "", email: str = "", hours: str = "") -> dict | None:
+    """Týždenné menu z Bolt Food stránky podniku (stránka je SSR pre bot UA)."""
+    try:
+        r = SESSION.get(page_url, headers={"User-Agent": BOLT_UA}, timeout=25)
+    except requests.RequestException:
+        return None
+    if r.status_code != 200:
+        return None
+    soup = BeautifulSoup(r.text, "html.parser")
+    groups = []
+    for cat in soup.select(".provider-menu-category"):
+        t_el = cat.select_one(".provider-menu-category-title")
+        title = clean(t_el.get_text(" ", strip=True)) if t_el else ""
+        dishes = []
+        for d in cat.select(".provider-menu-dish"):
+            n_el = d.select_one(".provider-menu-dish-name")
+            p_el = d.select_one(".provider-menu-dish-price")
+            ds_el = d.select_one(".provider-menu-dish-description")
+            nm = clean(n_el.get_text(" ", strip=True)) if n_el else ""
+            if not nm:
+                continue
+            dishes.append({
+                "name": nm,
+                "price": clean(p_el.get_text(" ", strip=True)) if p_el else "",
+                "desc": clean(ds_el.get_text(" ", strip=True)) if ds_el else "",
+                "meta": "",
+            })
+        if dishes:
+            groups.append({"title": title or "Ponuka", "dishes": dishes})
+    if not groups:
+        return None
+    today = date.today()
+    monday = (today + timedelta(days=7 - today.weekday())) if today.weekday() >= 5 else (today - timedelta(days=today.weekday()))
+    days = {}
+    for i in range(5):
+        dd = monday + timedelta(days=i)
+        days[dd.isoformat()] = {"label": SK_DAY_LABELS[i], "groups": groups, "note": "Týždenné menu (Bolt Food)"}
+    return {"id": rid, "source": "food.bolt.eu", "name": name, "address": address, "url": page_url,
+            "days": days, "weekly": True, "hours": hours, "website": website,
+            "phone": phone, "email": email}
+
+
 def _walk_find(o, key: str):
     """Nájde prvý dict v štruktúre, ktorý má daný kľúč (list)."""
     if isinstance(o, dict):
@@ -2205,6 +2251,17 @@ def scrape_city(city: dict) -> list[dict]:
         au = scrape_aupark()
         print(f"  [aupark] {len(au)} prevádzok", file=sys.stderr)
         restaurants.extend(au)
+
+        nava = scrape_bolt_venue(
+            "https://food.bolt.eu/sk-sk/433-trnava/history/p/712651-nava-bistro-cafe/",
+            "bolt:nava-kosice", "NAVA Bistro & Café",
+            "Protifašistických bojovníkov 821/4 (plaváreň), 040 01 Košice",
+            website="https://navakosice.sk", phone="+421 914 604 888",
+            email="info@navakosice.sk", hours="Po–Pi 07:30–20:00; So–Ne 10:00–20:00",
+        )
+        print(f"  [bolt] nava: {'OK, dní: ' + str(len(nava['days'])) if nava else 'ZLYHALO'}", file=sys.stderr)
+        if nava:
+            restaurants.append(nava)
     elif key == "presov":
         for fn, label in ((scrape_soraya_presov, "soraya presov"),):
             res = fn()
