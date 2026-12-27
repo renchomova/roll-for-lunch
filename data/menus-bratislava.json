@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T22:04:36",
+ "generated_at": "2026-12-27T22:12:29",
  "city": "bratislava",
  "city_name": "Bratislava",
  "center": {
@@ -521,6 +521,580 @@
    "lat": 48.1951521,
    "lon": 17.052024,
    "dist_km": 7.03
+  },
+  {
+   "id": "menucka:pulitzer",
+   "source": "menu.pravda.sk (Menučka)",
+   "name": "Pulitzer ®",
+   "address": "Námestie SNP 2, 81103 Bratislava",
+   "url": "https://menu.pravda.sk/denne-menu/bratislava",
+   "days": {
+    "2026-12-28": {
+     "label": "Pondelok",
+     "groups": [
+      {
+       "title": "Polievky",
+       "dishes": [
+        {
+         "name": "Polievka: Špenátová polievka s vajíčkom a krutónmi (1,3,7,12), 0,3l",
+         "price": "",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "Polievka: Slepačí vývar so zeleninou a rezancami (1,3,9), 0,3l",
+         "price": "",
+         "desc": "",
+         "meta": ""
+        }
+       ]
+      },
+      {
+       "title": "Hlavné jedlá",
+       "dishes": [
+        {
+         "name": "I. Toskánske kuracie stehno s olivami, paradajkou a šalotkou, ryžou a listovým šalátom (7,12), 250g/200g",
+         "price": "10,99 €",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "II. Penne s kuracími prsiami, baby špenátom, lesnými hubami a ricottou (1,3,7,12), 320g",
+         "price": "10,99 €",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "Biznis menu: Vyprážaná aljašská treska v panko strúhanke s majonézovým šalátom a citrónom (1,3,4,7,12), 200g/200g",
+         "price": "15,99 €",
+         "desc": "",
+         "meta": ""
+        }
+       ]
+      }
+     ],
+     "note": ""
+    },
+    "2026-12-29": {
+     "label": "Utorok",
+     "groups": [
+      {
+       "title": "Polievky",
+       "dishes": [
+        {
+         "name": "Polievka: Tom Yum polievka s ryžovými rezancami (6), 0,3l",
+         "price": "",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "Polievka: Slepačí vývar so zeleninou a rezancami (1,3,9), 0,3l",
+         "price": "",
+         "desc": "",
+         "meta": ""
+        }
+       ]
+      },
+      {
+       "title": "Hlavné jedlá",
+       "dishes": [
+        {
+         "name": "I. Poľovnícky divinový guláš zo srnca a jeleňa na tymiane s parenou knedľou a brusnicami (1,3,7,12), 150g/150g",
+         "price": "10,99 €",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "II. Kurací wrap so zeleninou, syrom a bylinkovým dressingom v tortilla placke, hranolky a kečup (1,3,7,12), 270g/150g",
+         "price": "10,99 €",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "Biznis menu: Vyprážaná aljašská treska v panko strúhanke s majonézovým šalátom a citrónom (1,3,4,7,12), 200g/200g",
+         "price": "15,99 €",
+         "desc": "",
+         "meta": ""
+        }
+       ]
+      }
+     ],
+     "note": ""
+    },
+    "2026-12-30": {
+     "label": "Streda",
+     "groups": [
+      {
+       "title": "Polievky",
+       "dishes": [
+        {
+         "name": "Polievka: Toskánska fazuľová polievka s focacciou (1,9,12), 0,3l",
+         "price": "",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "Polievka: Slepačí vývar so zeleninou a rezancami (1,3,9), 0,3l",
+         "price": "",
+         "desc": "",
+         "meta": ""
+        }
+       ]
+      },
+      {
+       "title": "Hlavné jedlá",
+       "dishes": [
+        {
+         "name": "I. Porchetta z prasiatka s demiglace omáčkou, zemiakovou kašou a domácou čalamádou (7,12), 200g/200g",
+         "price": "10,99 €",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "II. Gnocchi s omáčkou z modrého syra, kuracími kúskami, vlašskými orechmi a rucolou (1,3,7,8,12), 320g",
+         "price": "10,99 €",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "Biznis menu: Vyprážaná aljašská treska v panko strúhanke s majonézovým šalátom a citrónom (1,3,4,7,12), 200g/200g",
+         "price": "15,99 €",
+         "desc": "",
+         "meta": ""
+        }
+       ]
+      }
+     ],
+     "note": ""
+    },
+    "2026-12-31": {
+     "label": "Štvrtok",
+     "groups": [
+      {
+       "title": "Polievky",
+       "dishes": [
+        {
+         "name": "Polievka: Dubákový krém so zemiakmi, tymianom a krutónmi (1,7,12), 0,3l",
+         "price": "",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "Polievka: Slepačí vývar so zeleninou a rezancami (1,3,9), 0,3l",
+         "price": "",
+         "desc": "",
+         "meta": ""
+        }
+       ]
+      },
+      {
+       "title": "Hlavné jedlá",
+       "dishes": [
+        {
+         "name": "I. Grilovaný kurací steak s krémovou syrovou omáčkou, hranolky a zelený šalát (7,12), 150g/200g",
+         "price": "10,99 €",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "II. Vyprážaná provensálska mozzarella s varenými zemiakmi, tatárska omáčka (1,3,7,12), 150g/200g",
+         "price": "10,99 €",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "Biznis menu: Vyprážaná aljašská treska v panko strúhanke s majonézovým šalátom a citrónom (1,3,4,7,12), 200g/200g",
+         "price": "15,99 €",
+         "desc": "",
+         "meta": ""
+        }
+       ]
+      }
+     ],
+     "note": ""
+    },
+    "2027-01-01": {
+     "label": "Piatok",
+     "groups": [
+      {
+       "title": "Polievky",
+       "dishes": [
+        {
+         "name": "otvorené od 12:00",
+         "price": "",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "Kolektív z reštaurácie Pulitzer Vám praje úspešný Nový rok 2027",
+         "price": "",
+         "desc": "",
+         "meta": ""
+        }
+       ]
+      }
+     ],
+     "note": ""
+    },
+    "2027-01-02": {
+     "label": "Sobota",
+     "groups": [
+      {
+       "title": "Hlavné jedlá",
+       "dishes": [
+        {
+         "name": "Biznis menu: Vyprážaná aljašská treska v panko strúhanke s majonézovým šalátom a citrónom (1,3,4,7,12), 200g/200g",
+         "price": "15,99 €",
+         "desc": "",
+         "meta": ""
+        }
+       ]
+      }
+     ],
+     "note": ""
+    },
+    "2027-01-03": {
+     "label": "Nedeľa",
+     "groups": [
+      {
+       "title": "Hlavné jedlá",
+       "dishes": [
+        {
+         "name": "Biznis menu: Vyprážaná aljašská treska v panko strúhanke s majonézovým šalátom a citrónom (1,3,4,7,12), 200g/200g",
+         "price": "15,99 €",
+         "desc": "",
+         "meta": ""
+        }
+       ]
+      }
+     ],
+     "note": ""
+    }
+   },
+   "weekly": false,
+   "phone": "0940 511 179",
+   "email": "restaurant@pulitzer.sk",
+   "website": "http://www.pulitzer.sk",
+   "city": "bratislava",
+   "lat": 48.1459816,
+   "lon": 17.1088438,
+   "dist_km": 0.22
+  },
+  {
+   "id": "menucka:santafe-od-prior-kamenne-namestie",
+   "source": "menu.pravda.sk (Menučka)",
+   "name": "SantaFe OD Prior Kamenné námestie",
+   "address": "Kamenné Námestie 1/A (OD Prešporok Bratislava, 1. poschodie), 811 08 Bratislava",
+   "url": "https://menu.pravda.sk/denne-menu/bratislava",
+   "days": {
+    "2026-12-27": {
+     "label": "Nedeľa",
+     "groups": [
+      {
+       "title": "Hlavné jedlá",
+       "dishes": [
+        {
+         "name": "Alebo Pepsi 0,33l cena k menu (bez menu 2,80€)",
+         "price": "1,50 €",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "varené zemiaky, brusnice",
+         "price": "7,80 €",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "hranolky, obloha",
+         "price": "8,00 €",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "zemiaková kaša, obloha",
+         "price": "8,40 €",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "hranolky, obloha",
+         "price": "8,80 €",
+         "desc": "",
+         "meta": ""
+        }
+       ]
+      }
+     ],
+     "note": ""
+    }
+   },
+   "weekly": false,
+   "phone": "0911 705 024",
+   "email": "santafe.presporok@santafe.cz",
+   "website": "http://prior.santafe.sk",
+   "city": "bratislava",
+   "lat": 48.1454564,
+   "lon": 17.1143714,
+   "dist_km": 0.5
+  },
+  {
+   "id": "menucka:stefanka-by-pulitzer",
+   "source": "menu.pravda.sk (Menučka)",
+   "name": "Štefánka by Pulitzer ®",
+   "address": "Palisády 59, 811 06 Bratislava",
+   "url": "https://menu.pravda.sk/denne-menu/bratislava",
+   "days": {
+    "2026-12-28": {
+     "label": "Pondelok",
+     "groups": [
+      {
+       "title": "Polievky",
+       "dishes": [
+        {
+         "name": "Polievka: Talianska paradajková polievka s mozzarellou a bazalkou (7,12), 0,3l",
+         "price": "",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "Polievka: Silný vývar z domáceho kohúta s mäsom, zeleninou a slížami (1,3,9,12), 0,3l",
+         "price": "",
+         "desc": "",
+         "meta": ""
+        }
+       ]
+      },
+      {
+       "title": "Hlavné jedlá",
+       "dishes": [
+        {
+         "name": "I. Grilovaný kurací steak s volským okom, hubovou omáčkou a ryžou (1,3,7,12), 150g/200g",
+         "price": "10,99 €",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "II. Vyprážaný oštiepok v zemiakovom cestíčku s pečenými zemiakmi a tatárskou omáčkou (1,3,7,12), 150g/200g",
+         "price": "10,99 €",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "III. Pečená kačica s červenou kapustou a zemiakovými lokšami (1,12), 600g/2ks",
+         "price": "15,99 €",
+         "desc": "",
+         "meta": ""
+        }
+       ]
+      }
+     ],
+     "note": ""
+    },
+    "2026-12-29": {
+     "label": "Utorok",
+     "groups": [
+      {
+       "title": "Polievky",
+       "dishes": [
+        {
+         "name": "Polievka: Brokolicová krémová polievka s krutónmi (1,7,12), 0,3l",
+         "price": "",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "Polievka: Silný vývar z domáceho kohúta s mäsom, zeleninou a slížami (1,3,9,12), 0,3l",
+         "price": "",
+         "desc": "",
+         "meta": ""
+        }
+       ]
+      },
+      {
+       "title": "Hlavné jedlá",
+       "dishes": [
+        {
+         "name": "I. Stroganov z bravčovej panenky so šampiňónmi, kyslou uhorkou a smotanou, ryža a zelený šalát (1,3,7,10,12), 150g/200g",
+         "price": "10,99 €",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "II. Lokál zemiakové halušky s hovädzou sviečkovou, lesnými hubami, tymiánom a strúhaným oštiepkom (1,3,7,12), 150g/200g",
+         "price": "10,99 €",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "III. Pečená kačica s červenou kapustou a zemiakovými lokšami (1,12), 600g/2ks",
+         "price": "15,99 €",
+         "desc": "",
+         "meta": ""
+        }
+       ]
+      }
+     ],
+     "note": ""
+    },
+    "2026-12-30": {
+     "label": "Streda",
+     "groups": [
+      {
+       "title": "Polievky",
+       "dishes": [
+        {
+         "name": "Polievka: Cesnakovo-cibuľová krémová polievka s krutónmi (1,7,12), 0,3l",
+         "price": "",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "Polievka: Silný vývar z domáceho kohúta s mäsom, zeleninou a slížami (1,3,9,12), 0,3l",
+         "price": "",
+         "desc": "",
+         "meta": ""
+        }
+       ]
+      },
+      {
+       "title": "Hlavné jedlá",
+       "dishes": [
+        {
+         "name": "I. Plnený bravčový rezeň so syrom, šunkou a šampiňónmi, pečené zemiaky a miešaný listový šalát s čerstvou zeleninou (1,3,7,12), 150g/200g",
+         "price": "10,99 €",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "II. Stefania kuracie rizoto so zeleninou, syrom a kyslou uhorkou (7,12), 350g",
+         "price": "10,99 €",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "III. Pečená kačica s červenou kapustou a zemiakovými lokšami (1,12), 600g/2ks",
+         "price": "15,99 €",
+         "desc": "",
+         "meta": ""
+        }
+       ]
+      }
+     ],
+     "note": ""
+    },
+    "2026-12-31": {
+     "label": "Štvrtok",
+     "groups": [
+      {
+       "title": "Polievky",
+       "dishes": [
+        {
+         "name": "Polievka: Zemiaková polievka na kyslo s klobásou, vajcom a rožkom (1,3,7,12), 0,3l",
+         "price": "",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "Polievka: Silný vývar z domáceho kohúta s mäsom, zeleninou a slížami (1,3,9,12), 0,3l",
+         "price": "",
+         "desc": "",
+         "meta": ""
+        }
+       ]
+      },
+      {
+       "title": "Hlavné jedlá",
+       "dishes": [
+        {
+         "name": "I. Bravčové líčka s demi glace omáčkou, zemiakovou kašou a viedenskou cibuľkou (17,12), 150g/200g",
+         "price": "10,99 €",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "II. Plnená paprika s paradajkovou omáčkou a parenou knedľou (1,3,12), 150g/150g",
+         "price": "10,99 €",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "III. Pečená kačica s červenou kapustou a zemiakovými lokšami (1,12), 600g/2ks",
+         "price": "15,99 €",
+         "desc": "",
+         "meta": ""
+        }
+       ]
+      }
+     ],
+     "note": ""
+    },
+    "2027-01-01": {
+     "label": "Piatok",
+     "groups": [
+      {
+       "title": "Polievky",
+       "dishes": [
+        {
+         "name": "ZATVORENÉ",
+         "price": "",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "kolektív z reštaurácie ŠTEFÁNKA by Pulitzer Vám praje úspešný Nový rok 2027",
+         "price": "",
+         "desc": "",
+         "meta": ""
+        }
+       ]
+      }
+     ],
+     "note": ""
+    },
+    "2027-01-02": {
+     "label": "Sobota",
+     "groups": [
+      {
+       "title": "Hlavné jedlá",
+       "dishes": [
+        {
+         "name": "III. Pečená kačica s červenou kapustou a zemiakovými lokšami (1,12), 600g/2ks",
+         "price": "15,99 €",
+         "desc": "",
+         "meta": ""
+        }
+       ]
+      }
+     ],
+     "note": ""
+    },
+    "2027-01-03": {
+     "label": "Nedeľa",
+     "groups": [
+      {
+       "title": "Hlavné jedlá",
+       "dishes": [
+        {
+         "name": "III. Pečená kačica s červenou kapustou a zemiakovými lokšami (1,12), 600g/2ks",
+         "price": "15,99 €",
+         "desc": "",
+         "meta": ""
+        }
+       ]
+      }
+     ],
+     "note": ""
+    }
+   },
+   "weekly": false,
+   "phone": "02 5262 0847",
+   "email": "info@stefankabypulitzer.sk",
+   "website": "http://www.stefankabypulitzer.sk ",
+   "city": "bratislava",
+   "lat": 48.1488371,
+   "lon": 17.1065327,
+   "dist_km": 0.54
   }
  ]
 }

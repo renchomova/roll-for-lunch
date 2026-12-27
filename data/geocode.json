@@ -266,5 +266,29 @@
  "Hlavná 25, 040 01 Košice": [
   48.7196885,
   21.259038
+ ],
+ "presov|Levočská 2, 080 01 Prešov": [
+  49.0016268,
+  21.2373459
+ ],
+ "zilina|Smreková 3502/33, 010 07 Žilina": [
+  49.1987077,
+  18.7362277
+ ],
+ "zilina|Smreková 3736/33, 010 01 Žilina": [
+  49.1971825,
+  18.7367267
+ ],
+ "bratislava|Námestie SNP 2, 81103 Bratislava": [
+  48.1459816,
+  17.1088438
+ ],
+ "bratislava|Kamenné Námestie 1/A (OD Prešporok Bratislava, 1. poschodie), 811 08 Bratislava": [
+  48.1454564,
+  17.1143714
+ ],
+ "bratislava|Palisády 59, 811 06 Bratislava": [
+  48.1488371,
+  17.1065327
  ]
 }

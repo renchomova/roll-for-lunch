@@ -40,6 +40,12 @@ CITY_BY_KEY = {c["key"]: c for c in CITIES}
 # vlastné zdroje / špeciálne parsery máme len pre Košice
 KOSICE_ONLY = {"kosice"}
 
+
+def _deaccent(s: str) -> str:
+    import unicodedata
+    s = unicodedata.normalize("NFD", s or "")
+    return "".join(c for c in s if not unicodedata.combining(c)).lower()
+
 # adresy pre reštaurácie z menucia.sk (na ich podstránkach sa nedajú spoľahlivo vyparsovať)
 MENUCIA_ADDRESSES = {
     "pizzacafenapoli": "Hlavná 82, 040 01 Košice",
@@ -1638,6 +1644,67 @@ def scrape_punjab_wolt() -> dict | None:
     }
 
 
+def scrape_soraya_presov() -> dict | None:
+    """Reštaurácia Soraya (Prešov) – vlastný web, denné menu podľa dňa (?den=YYYY-MM-DD), tabuľka s skupinami."""
+    base = "https://www.restauraciasoraya.sk/menuu/denne-menu/"
+    today = date.today()
+    days: dict[str, dict] = {}
+    for off in range(0, 7):
+        d = today + timedelta(days=off)
+        r = get(f"{base}?den={d.isoformat()}")
+        if not r:
+            continue
+        soup = BeautifulSoup(r.text, "html.parser")
+        h2 = soup.find("h2")
+        if not h2:
+            continue
+        m = re.search(r"(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})", h2.get_text(" "))
+        if not m:
+            continue
+        try:
+            iso = date(int(m.group(3)), int(m.group(2)), int(m.group(1))).isoformat()
+        except ValueError:
+            continue
+        groups: list[dict] = []
+        cur = None
+        for tr in soup.select("table.table-list tr"):
+            cls = tr.get("class") or []
+            if "heading" in cls:
+                h = tr.find(["h3", "h6"])
+                title = clean(h.get_text()) if h else ""
+                title = (title[:1].upper() + title[1:]) if title else ""
+                cur = {"title": title or "Denné menu", "dishes": []}
+                groups.append(cur)
+            elif "body-info" in cls and cur is not None:
+                tds = tr.find_all("td")
+                if len(tds) < 2:
+                    continue
+                name = clean(tds[0].get_text())
+                if not name:
+                    continue
+                al_raw = clean(tds[1].get_text())
+                al_nums = re.findall(r"\d+", al_raw) if "bez alerg" not in al_raw.lower() else []
+                weight = clean(tds[2].get_text()) if len(tds) > 2 else ""
+                price = clean(tds[3].get_text()) if len(tds) > 3 else ""
+                price = re.sub(r"\s*€$", " €", price) if price else ""
+                meta = " ".join(x for x in [weight, ("A:" + ",".join(al_nums)) if al_nums else ""] if x)
+                desc = ""
+                if len(tds) > 1 and tds[1].find("small") and not al_nums:
+                    desc = clean(tds[1].get_text()) if "bez alerg" in al_raw.lower() and len(al_raw) > 14 else ""
+                cur["dishes"].append({"name": name, "price": price, "desc": desc, "meta": meta})
+        groups = [g for g in groups if g["dishes"]]
+        if groups:
+            days[iso] = {"label": SK_DAY_LABELS[date.fromisoformat(iso).weekday()], "groups": groups, "note": ""}
+    if not days:
+        return None
+    return {
+        "id": "web:soraya-presov", "source": "restauraciasoraya.sk", "name": "Reštaurácia Soraya",
+        "address": "Levočská 2, 080 01 Prešov", "url": base,
+        "website": "https://www.restauraciasoraya.sk/", "phone": "+421 907 88 57 53",
+        "days": days,
+    }
+
+
 def scrape_bakos_bistro() -> dict | None:
     """Bakoš Bistro – vlastný web (bakosbistro.sk/menu/): sekcia #obedove-menu (tabuľka jedál)."""
     url = "https://www.bakosbistro.sk/menu/"
@@ -2042,12 +2109,19 @@ def scrape_city(city: dict) -> list[dict]:
         au = scrape_aupark()
         print(f"  [aupark] {len(au)} prevádzok", file=sys.stderr)
         restaurants.extend(au)
+    elif key == "presov":
+        for fn, label in ((scrape_soraya_presov, "soraya presov"),):
+            res = fn()
+            print(f"  [web] {label}: {'OK, dní: ' + str(len(res['days'])) if res else 'ZLYHALO'}", file=sys.stderr)
+            if res and res["days"]:
+                restaurants.append(res)
 
-    if key == "kosice":
-        # menu.pravda.sk (Menučka) má spoľahlivé bloky len pre Košice – ostatné mestá vracajú košické podniky
-        mk = scrape_menucka_kosice(key)
-        print(f"  [menucka] {len(mk)} reštaurácií", file=sys.stderr)
-        restaurants.extend(mk)
+    # menu.pravda.sk (menucka) – stránky mesta obsahujú aj podniky z iných miest → berieme len tie s adresou v tomto meste
+    mk_all = scrape_menucka_kosice(key)
+    cn = _deaccent(name)
+    mk = [r for r in mk_all if cn in _deaccent(r.get("address", ""))]
+    print(f"  [menucka] {len(mk)} reštaurácií ({name}; z {len(mk_all)} v regióne)", file=sys.stderr)
+    restaurants.extend(mk)
 
     for r in restaurants:
         r["city"] = key

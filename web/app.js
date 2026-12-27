@@ -27,6 +27,12 @@
 
   // predvolený deň je vždy dnešok (staršie dni sa nezobrazujú)
   const state = { date: TODAY, mode: 'all', maxPrice: null, query: '', veg: false, salad: false, sun: false, allergen: '' };
+  // ak mesto nemá menu na dnes, vyber najbližší deň s menu; ak nemá nič v budúcnosti, ukáž posledné dostupné (s hláškou)
+  if (!DATES.includes(TODAY)) {
+    const next = DATES.find(iso => iso >= TODAY);
+    if (next) state.date = next;
+    else if (DATES.length) state.date = DATES[DATES.length - 1];
+  }
   let animateNext = true;
 
   // deep link: ?r=<id>&d=<iso> (zdieľanie konkrétnej reštaurácie / dňa)
@@ -275,6 +281,19 @@
     renderDaybar();
     h1when.textContent = dayWhen(state.date);
     fitTitle();
+    // hláška pri starom dni (napr. mesto zatiaľ nemá zverejnené menu na dnes/ďalšie dni)
+    let oldNotice = document.getElementById('oldNotice');
+    if (state.date < TODAY) {
+      if (!oldNotice) {
+        oldNotice = document.createElement('p');
+        oldNotice.id = 'oldNotice';
+        oldNotice.className = 'notice';
+        list.parentNode.insertBefore(oldNotice, list);
+      }
+      oldNotice.textContent = `Pre ${CITY_NAME} zatiaľ nie sú zverejnené menu na dnes ani na ďalšie dni — zobrazujeme posledné dostupné menu (${dateShort(state.date)}).`;
+    } else if (oldNotice) {
+      oldNotice.remove();
+    }
     list.classList.toggle('anim', animateNext);
     animateNext = false;
     eligible = REST.filter(r => hasMenu(r, state.date))
