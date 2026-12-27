@@ -32,7 +32,7 @@ nahrať na GitHub Pages / Netlify / akýkoľvek statický hosting.
 - **Zdroj dát:**
   - [moje-obedy.sk](https://moje-obedy.sk/kosice/) — 24 košických reštaurácií (rôzne šablóny stránok)
   - [menucia.sk](https://menucia.sk) — Pizza Café Napoli, IKARUS, Bistro Mimi
-  - vlastné weby — `kaviarenslavia.sk` (Slávia), `podlipou.sk` (Pod Lipou), `pivarenbluebell.sk` (Piváreň BlueBell – ChoiceQR „Obedové menu“, Po–Pi 11:00–14:00), `wolt.com` (Blue Bell Bistro – kategória „Týždenné menu“)
+  - vlastné weby — `kaviarenslavia.sk` (Slávia), `podlipou.sk` (Pod Lipou), `pivarenbluebell.sk` (Piváreň BlueBell – ChoiceQR „Obedové menu“, Po–Pi 11:00–14:00), `bakosbistro.sk` (Bakoš Bistro – sekcia „Obedové menu“), `wolt.com` (Blue Bell Bistro – kategória „Týždenné menu“)
   - [menu.pravda.sk](https://menu.pravda.sk/denne-menu/kosice) (zrkadlo Menučka) — Halmi dvor, Hokejka Pub I, U Katky, U Kulinára
   - Scraper zvláda viac ako 10 šablón (parser chain v `scraper.py`) a záznamy tej istej reštaurácie z rôznych zdrojov zlučuje.
 - **Náhodný výber:** tlačidlo ✦ vyberie náhodnú reštauráciu z aktuálne

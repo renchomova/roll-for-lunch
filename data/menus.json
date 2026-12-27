@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T21:16:16",
+ "generated_at": "2026-12-27T21:29:32",
  "city": "kosice",
  "city_name": "Košice",
  "center": {
@@ -4196,6 +4196,83 @@
    "dist_km": 3.05
   },
   {
+   "id": "web:bakos-bistro",
+   "source": "bakosbistro.sk",
+   "name": "Bakoš Bistro",
+   "address": "Južná trieda 48 (Fabrika), 040 01 Košice",
+   "url": "https://www.bakosbistro.sk/menu/",
+   "website": "https://www.bakosbistro.sk",
+   "phone": "+421 901 733 035",
+   "email": "info@bakosbistro.sk",
+   "hours": "Po–St 7:30–16:00; Št–Pi 7:30–22:00; So 9:00–22:00; Ne 9:00–17:00",
+   "days": {
+    "2026-12-27": {
+     "label": "Nedeľa",
+     "groups": [
+      {
+       "title": "Obedové menu",
+       "dishes": [
+        {
+         "name": "TROCHU INAK OD BAKOŠA – CORDON BLEU",
+         "price": "14,90 €",
+         "desc": "Chrumkavé bravčové karé, sušená šunka, syr Volovec, zemiaková kaša s maslom, tatárska omáčka s kefírom a pažítkou",
+         "meta": "M01 350g A:1, 3, 7, 10"
+        },
+        {
+         "name": "JELEŇ / ŠÍPKOVÁ OMÁČKA",
+         "price": "15,90 €",
+         "desc": "Pomaly pečené mäso z mladého jeleňa, šípková omáčka, lardo slanina, žemľová plnka so špenátom, pečené ringloty s chilli",
+         "meta": "M02 350g A:1, 3, 7, 9, 12"
+        },
+        {
+         "name": "HOISIN UDON",
+         "price": "12,90 €",
+         "desc": "Udon rezance, naša hoisin omáčka, wok zelenina, chrumkavá cibuľka, koriander, limetka S TOFU VEGGIE S KURACÍMI PRSIAMI",
+         "meta": "M03 350g A:1, 6, 11"
+        },
+        {
+         "name": "PASTA LIMONE",
+         "price": "13,90 €",
+         "desc": "Semolinové cestoviny, krémová citrónová omáčka, šalvia, citrónové korenie, maslo, syr Grana Padano, pangrattato VEGGIE S KURACÍMI PRSIAMI",
+         "meta": "M04 330g A:1, 3, 7"
+        },
+        {
+         "name": "BATÁTY / OMÁČKA Z MODRÉHO SYRA",
+         "price": "15,90 €",
+         "desc": "Pyré z pečených batátov, fritované zemiaky grenaille, omáčka s modrým syrom, grilovaná cuketa, lieskovce",
+         "meta": "M05 350g A:7, 8, 12"
+        },
+        {
+         "name": "KIMCHI SENDVIČ",
+         "price": "15,90 €",
+         "desc": "Brioškový chlieb, trhané kuracie stehná v glazúre, ázijský coleslaw šalát s kimchi, cheddar, zemiakové hranolky, aioli omáčka",
+         "meta": "M06 350g A:1, 3, 6, 7, 10"
+        },
+        {
+         "name": "CHEF ŠPECIÁL BY VLADIS – STEAK",
+         "price": "21,90 €",
+         "desc": "Zemiaková baba s oštiepkom, brusnicové chutney, omáčka z cibule, hľuzovky a demi-glace, pečený ružičkový kel",
+         "meta": "M07 350g A:1, 3, 7, 9, 12"
+        },
+        {
+         "name": "ŠPECIÁL PODĽA DENNEJ PONUKY",
+         "price": "13,90 €",
+         "desc": "Viac informácií vám povie naša obsluha.",
+         "meta": "M08 350g"
+        }
+       ]
+      }
+     ],
+     "note": ""
+    }
+   },
+   "city": "kosice",
+   "top": false,
+   "lat": 48.7057584,
+   "lon": 21.2626505,
+   "dist_km": 1.65
+  },
+  {
    "id": "aupark:andiamo-express",
    "source": "auparkkosice.sk",
    "name": "Andiamo Express",
@@ -6241,6 +6318,256 @@
    "lat": 48.650896,
    "lon": 21.2906718,
    "dist_km": 8.07
+  },
+  {
+   "id": "menucka:barn-club",
+   "source": "menu.pravda.sk (Menučka)",
+   "name": "Barn Club",
+   "address": "Francisciho 19, 058 01 Poprad",
+   "url": "https://menu.pravda.sk/denne-menu/kosice",
+   "days": {
+    "2026-12-28": {
+     "label": "Pondelok",
+     "groups": [
+      {
+       "title": "Hlavné jedlá",
+       "dishes": [
+        {
+         "name": "Hrášková s krupicovými haluškami ( 1 )",
+         "price": "1,00 €",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "Fazuľovica s údeným a klobáskou, chlieb (1)",
+         "price": "4,90 €",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "Bravčové výpečky na cibuľovom základe s pučenými zemiakmi, čalamáda (1,3,7)",
+         "price": "7,20 €",
+         "desc": "",
+         "meta": "1. 130g"
+        },
+        {
+         "name": "Domáce bryndzové pirohy, slaninka, kyslá smotana (1,3,7)",
+         "price": "7,20 €",
+         "desc": "",
+         "meta": "2. 350g"
+        },
+        {
+         "name": "Burger s trhaným bravčovým mäsom a hranolkami (1,7,10,11) (trhané br. mäso, cheddar, cesnakový dressing, kyslá uhorka, šalát mix slanina, paradajka, červená cibuľka, maslo)",
+         "price": "8,90 €",
+         "desc": "",
+         "meta": "3. 410g"
+        },
+        {
+         "name": "Miešaný zeleninový šalát s Balkánskym syrom, med. horči. dres, toust (1,7,10)",
+         "price": "7,20 €",
+         "desc": "",
+         "meta": "4. 300g"
+        },
+        {
+         "name": "Vyprážaný kurací rezeň so zemiakmi a kyslou uhorkou (1,3,7,10)",
+         "price": "7,50 €",
+         "desc": "",
+         "meta": "5. 150g"
+        },
+        {
+         "name": "Polievka dňa ako porcia naviac alebo samostatne",
+         "price": "2,20 €",
+         "desc": "",
+         "meta": ""
+        }
+       ]
+      }
+     ],
+     "note": ""
+    },
+    "2026-12-29": {
+     "label": "Utorok",
+     "groups": [
+      {
+       "title": "Hlavné jedlá",
+       "dishes": [
+        {
+         "name": "Zapražená s vajíčkom, krutóny (1,3)",
+         "price": "1,00 €",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "Fazuľovica s údeným a klobáskou, chlieb (1,7)",
+         "price": "4,90 €",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "Bravčová panenka na prírodno s pečenými zemiakmi a domácou tatárskou omáčkou (1,3,7,10 )",
+         "price": "7,90 €",
+         "desc": "",
+         "meta": "1. 130g"
+        },
+        {
+         "name": "Cestovinový šalát s kuracím mäsom a zeleninou (1,3,7)",
+         "price": "7,20 €",
+         "desc": "",
+         "meta": "2. 350g"
+        },
+        {
+         "name": "Burger s trhaným bravčovým mäsom a hranolkami (1,7,10,11) (trhané br. mäso, cheddar, cesnakový dressing, kyslá uhorka, šalát mix slanina, paradajka, červená cibuľka, maslo)",
+         "price": "8,90 €",
+         "desc": "",
+         "meta": "3. 410g"
+        },
+        {
+         "name": "Miešaný zeleninový šalát s Balkánskym syrom, med. horči. dres, toust (1,7,10)",
+         "price": "7,20 €",
+         "desc": "",
+         "meta": "4. 300g"
+        },
+        {
+         "name": "Vyprážaný kurací rezeň so zemiakmi a kyslou uhorkou (1,3,7,10)",
+         "price": "7,50 €",
+         "desc": "",
+         "meta": "5. 150g"
+        },
+        {
+         "name": "Polievka dňa ako porcia naviac alebo samostatne",
+         "price": "2,20 €",
+         "desc": "",
+         "meta": ""
+        }
+       ]
+      }
+     ],
+     "note": ""
+    },
+    "2026-12-30": {
+     "label": "Streda",
+     "groups": [
+      {
+       "title": "Hlavné jedlá",
+       "dishes": [
+        {
+         "name": "Zeleninová (9)",
+         "price": "1,00 €",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "Fazuľovica s údeným a klobáskou, chlieb (1,7)",
+         "price": "4,90 €",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "“Pulled pork“ trhané bravčové so šalátom, pečenými zemiakmi, údeným syrom a pikantným dressingom (7)",
+         "price": "7,50 €",
+         "desc": "",
+         "meta": "1. 130g"
+        },
+        {
+         "name": "Knedličky plnené marhuľovou náplňou s pečenou strúhankou a marhuľovou omáčkou ( 1,3,7 )",
+         "price": "7,20 €",
+         "desc": "",
+         "meta": "2. 400g"
+        },
+        {
+         "name": "Burger s trhaným bravčovým mäsom a hranolkami (1,7,10,11) (trhané br. mäso, cheddar, cesnakový dressing, kyslá uhorka, šalát mix slanina, paradajka, červená cibuľka, maslo)",
+         "price": "8,90 €",
+         "desc": "",
+         "meta": "3. 410g"
+        },
+        {
+         "name": "Miešaný zeleninový šalát s Balkánskym syrom, med. horči. dres, toust (1,7,10)",
+         "price": "7,20 €",
+         "desc": "",
+         "meta": "4. 300g"
+        },
+        {
+         "name": "Vyprážaný kurací rezeň so zemiakmi a kyslou uhorkou (1,3,7,10)",
+         "price": "7,50 €",
+         "desc": "",
+         "meta": "5. 150g"
+        },
+        {
+         "name": "Polievka dňa ako porcia naviac alebo samostatne",
+         "price": "2,20 €",
+         "desc": "",
+         "meta": ""
+        }
+       ]
+      }
+     ],
+     "note": ""
+    },
+    "2026-12-31": {
+     "label": "Štvrtok",
+     "groups": [
+      {
+       "title": "Polievky",
+       "dishes": [
+        {
+         "name": "Obedové menu nevaríme – SILVESTER",
+         "price": "",
+         "desc": "",
+         "meta": ""
+        }
+       ]
+      }
+     ],
+     "note": ""
+    },
+    "2027-01-01": {
+     "label": "Piatok",
+     "groups": [
+      {
+       "title": "Polievky",
+       "dishes": [
+        {
+         "name": "ZATVORENÉ – NOVÝ ROK 2027",
+         "price": "",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "Dnes nevaríme – čerpáme silu do nového roka!",
+         "price": "",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "Milí naši stáli aj noví hostia, ďakujeme za každý váš obed u nás. Do roka 2027 vám prajeme hlavne veľa zdravia, spokojnosti a žiadne prázdne žalúdky.",
+         "price": "",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "Prvý novoročný obed pre vás pripravíme v pondelok 04.01.2027.",
+         "price": "",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "Tešíme sa na vás!",
+         "price": "",
+         "desc": "",
+         "meta": ""
+        }
+       ]
+      }
+     ],
+     "note": ""
+    }
+   },
+   "weekly": false,
+   "phone": "052/772 12 00",
+   "email": "barnclubpp@gmail.com",
+   "website": "http://www.barnclub.sk",
+   "city": "kosice",
+   "top": false
   }
  ]
 }

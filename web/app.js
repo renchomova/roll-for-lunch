@@ -10,6 +10,7 @@
   const pad = n => String(n).padStart(2, '0');
   const now = new Date();
   const TODAY = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+  const TOMORROW = (() => { const t = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1); return `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}`; })();
   const d = iso => new Date(iso + 'T12:00:00');
 
   const CLOSED = /^(zatvoren[éý]|dnes zatvoren[éý]|zavret[éý]|closed)[.!]*$/i;
@@ -195,8 +196,9 @@
   }
 
   function chipLabel(iso) {
-    const base = dateShort(iso);
-    return iso === TODAY ? 'Dnes · ' + base : base;
+    if (iso === TODAY) return 'Dnes · ' + dateShort(iso);
+    if (iso === TOMORROW) return 'Zajtra · ' + dateShort(iso);
+    return dateShort(iso);
   }
 
   function renderDaybar() {
@@ -625,7 +627,7 @@
   }
   function shareRestaurant(r, fromRandom) {
     const day = r.days[state.date] || {};
-    const dstr = state.date === TODAY ? 'dnes' : dateShort(state.date);
+    const dstr = state.date === TODAY ? 'dnes' : state.date === TOMORROW ? 'zajtra' : dateShort(state.date);
     const addr = r.address ? ' – ' + r.address : '';
     const lead = fromRandom
       ? `Dnes mi náhodný výber vybral: ${r.name}${addr}`

@@ -1487,6 +1487,55 @@ def _walk_find(o, key: str):
     return None
 
 
+def scrape_bakos_bistro() -> dict | None:
+    """Bakoš Bistro – vlastný web (bakosbistro.sk/menu/): sekcia #obedove-menu (tabuľka jedál)."""
+    url = "https://www.bakosbistro.sk/menu/"
+    r = get(url)
+    if not r:
+        return None
+    soup = BeautifulSoup(r.text, "html.parser")
+    sec = soup.find(id="obedove-menu")
+    if not sec:
+        return None
+    dishes = []
+    for tr in sec.select("table.menu tr"):
+        title_el = tr.select_one(".title")
+        if not title_el:
+            continue
+        name = clean(title_el.get_text())
+        if not name or name.lower().startswith("alergén"):
+            continue
+        num_el = tr.select_one(".number")
+        num = clean(num_el.get_text()) if num_el else ""
+        w_el = tr.select_one(".weight")
+        w = clean(w_el.get_text()) if w_el else ""
+        p_el = tr.select_one(".price")
+        price = re.sub(r"\s*EUR$", " €", clean(p_el.get_text())) if p_el else ""
+        sub_el = tr.select_one(".sub-title")
+        desc, al = "", ""
+        if sub_el:
+            full = clean(sub_el.get_text(" "))
+            m = re.search(r"A:\s*([\d,\s]+)", full)
+            if m:
+                al = clean(m.group(1))
+                full = full.split("A:")[0]
+            desc = clean(re.sub(r"\d+\s?g\s*/\s*\d+,\d+\s*€", "", full))[:220]
+        meta = " ".join(x for x in [("M" + num) if num else "", w, ("A:" + al) if al else ""] if x)
+        dishes.append({"name": name, "price": price, "desc": desc, "meta": meta})
+    if not dishes:
+        return None
+    today = date.today()
+    return {
+        "id": "web:bakos-bistro", "source": "bakosbistro.sk", "name": "Bakoš Bistro",
+        "address": "Južná trieda 48 (Fabrika), 040 01 Košice", "url": url,
+        "website": "https://www.bakosbistro.sk", "phone": "+421 901 733 035",
+        "email": "info@bakosbistro.sk",
+        "hours": "Po–St 7:30–16:00; Št–Pi 7:30–22:00; So 9:00–22:00; Ne 9:00–17:00",
+        "days": {today.isoformat(): {"label": SK_DAY_LABELS[today.weekday()],
+                  "groups": [{"title": "Obedové menu", "dishes": dishes}], "note": ""}},
+    }
+
+
 def scrape_bluebell_pivaren() -> dict | None:
     """Piváreň BlueBell – vlastný web (ChoiceQR): sekcia 'Obedové menu' (Po–Pi 11:00–14:00)."""
     url = "https://pivarenbluebell.sk/online-menu"
@@ -1703,6 +1752,7 @@ GEO_CACHE = DATA / "geocode.json"
 # adresy, ktoré Nominatim nevie nájsť (ručne dohľadané súradnice)
 GEO_SEED = {
     "Myslavská cesta 2/B, 040 16 Košice": [48.7005769, 21.2229588],
+    "Južná trieda 48 (Fabrika), 040 01 Košice": [48.7057584, 21.2626505],
 }
 
 
@@ -1750,6 +1800,9 @@ def add_geo(rests: list[dict]) -> None:
             if not res:
                 alt = re.sub(r",?\s*\d{3}\s?\d{2}", "", addr)
                 res = _nominatim(f"{alt}, {city['name']}, Slovensko", city["bbox"])
+            if not res:
+                alt2 = re.sub(r",?\s*\d{3}\s?\d{2}", "", re.sub(r"\s*\([^)]*\)", "", addr))
+                res = _nominatim(f"{alt2}, {city['name']}, Slovensko", city["bbox"])
             time.sleep(1.1)
             if not res:
                 print(f"  ! geokód zlyhal: {addr}", file=sys.stderr)
@@ -1821,7 +1874,7 @@ def scrape_city(city: dict) -> list[dict]:
         for fn, label in ((scrape_slavia_web, "slavia"), (scrape_podlipou_web, "podlipou"),
                           (scrape_villaregia, "villaregia"), (scrape_centralpub, "centralpub"),
                           (scrape_stadion, "stadion"), (scrape_kosicehotel, "kosicehotel"),
-                          (scrape_bluebell_pivaren, "pivaren bluebell")):
+                          (scrape_bakos_bistro, "bakos bistro"), (scrape_bluebell_pivaren, "pivaren bluebell")):
             res = fn()
             print(f"  [web] {label}: {'OK, dní: ' + str(len(res['days'])) if res else 'ZLYHALO'}", file=sys.stderr)
             if res and res["days"]:
