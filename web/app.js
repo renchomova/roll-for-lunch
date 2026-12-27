@@ -247,20 +247,8 @@
   function fitTitle() {
     const el = document.querySelector('.hero h1');
     if (!el) return;
-    el.style.fontSize = '';
-    el.style.whiteSpace = '';
-    if (window.innerWidth < 760) return;
-    el.style.whiteSpace = 'nowrap';
-    let size = parseFloat(getComputedStyle(el).fontSize);
-    let guard = 0;
-    while (el.scrollWidth > el.clientWidth + 1 && size > 22 && guard++ < 90) {
-      size -= 1;
-      el.style.fontSize = size + 'px';
-    }
-    if (el.scrollWidth > el.clientWidth + 1) {
-      el.style.whiteSpace = '';
-      el.style.fontSize = '';
-    }
+    // nadpis sa nezmenšuje na jeden riadok – dlhší dátum sa zalomí na 2 riadky, len mierne zmenší písmo
+    el.classList.toggle('long', el.textContent.trim().length > 26);
   }
   window.addEventListener('resize', () => requestAnimationFrame(fitTitle));
   let resizeRelayoutTimer = null;
