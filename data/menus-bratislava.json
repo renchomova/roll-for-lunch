@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T09:53:41",
+ "generated_at": "2026-12-28T10:26:38",
  "city": "bratislava",
  "city_name": "Bratislava",
  "center": {
@@ -431,82 +431,6 @@
    "lat": 48.1480596,
    "lon": 17.1309396,
    "dist_km": 1.76
-  },
-  {
-   "id": "mo:trojka-lamac",
-   "source": "moje-obedy.sk",
-   "name": "Reštaurácia Trojka",
-   "address": "Malokarpatské námestie 3, 841 03 Bratislava",
-   "url": "https://moje-obedy.sk/menus/trojka-lamac.html",
-   "days": {
-    "2026-12-22": {
-     "label": "Utorok",
-     "groups": [
-      {
-       "title": "Denné menu",
-       "dishes": [
-        {
-         "name": "Lúsková polievka na kyslo",
-         "price": "",
-         "desc": "",
-         "meta": "(1, 7)"
-        },
-        {
-         "name": "Špenátové halušky so syrovou omáčkou a slaninovým chipsom",
-         "price": "8,90 €",
-         "desc": "",
-         "meta": "(1, 3, 7)"
-        },
-        {
-         "name": "Pečené kuracie stehno na pive a mede, šťouchané zemiaky, listový šalát",
-         "price": "9,90 €",
-         "desc": "",
-         "meta": "(12)"
-        },
-        {
-         "name": "Vyprážaný bravčový rezeň, slovenský zemiakový šalát",
-         "price": "10,90 €",
-         "desc": "",
-         "meta": "(1, 3, 7, 10)"
-        },
-        {
-         "name": "Slepačí vývar s mäsom a rezancami",
-         "price": "",
-         "desc": "",
-         "meta": "(1, 3, 9)"
-        },
-        {
-         "name": "Plnená paprika v paradajkovej omáčke, domáca parená knedľa",
-         "price": "8,90 €",
-         "desc": "",
-         "meta": "(1, 3, 7)"
-        },
-        {
-         "name": "Vyprážaný syr, varené zemiaky, domáca tatárska omáčka",
-         "price": "9,90 €",
-         "desc": "",
-         "meta": "(1, 3, 7)"
-        },
-        {
-         "name": "Vyprážaný bravčový rezeň, slovenský zemiakový šalát",
-         "price": "10,90 €",
-         "desc": "",
-         "meta": "(1, 3, 7, 10)"
-        }
-       ]
-      }
-     ],
-     "note": ""
-    }
-   },
-   "weekly": false,
-   "phone": "",
-   "website": "https://restauracie.sme.sk/restauracia/restauracia-trojka_2841-lamac_278/denne-menu",
-   "city": "bratislava",
-   "lat": 48.194541,
-   "lon": 17.0525667,
-   "dist_km": 6.95,
-   "hours": "Ne–Št 11:00–22:00; Pi,So 11:00–23:00"
   },
   {
    "id": "mo:vrsok-lamac",

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T09:53:24",
+ "generated_at": "2026-12-28T10:26:25",
  "city": "zilina",
  "city_name": "Žilina",
  "center": {
@@ -972,6 +972,253 @@
        "dishes": [
         {
          "name": "Jedlá a la carte",
+         "price": "",
+         "desc": "",
+         "meta": ""
+        }
+       ]
+      }
+     ],
+     "note": ""
+    },
+    "2027-01-04": {
+     "label": "Pondelok",
+     "groups": [
+      {
+       "title": "Polievky",
+       "dishes": [
+        {
+         "name": "Polievka:",
+         "price": "",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "Slepačí vývar s mäsom, zeleninou a rezancami 0,25",
+         "price": "",
+         "desc": "",
+         "meta": "",
+         "allergens": "1,3,9"
+        },
+        {
+         "name": "Hlavné jedlo:",
+         "price": "",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "Bravčová panenka, brusnicová omáčka, hranolky 12,00 € 130/400",
+         "price": "",
+         "desc": "",
+         "meta": "1."
+        },
+        {
+         "name": "Hovädzí plátok, hríbová omáčka, ryža 12,00 € 150/400",
+         "price": "",
+         "desc": "",
+         "meta": "2."
+        },
+        {
+         "name": "Grilovaný syrový duet, varené zemiaky, tatárska omáčka 11,00 € 150/400",
+         "price": "",
+         "desc": "",
+         "meta": "3.",
+         "allergens": "7"
+        },
+        {
+         "name": "Dezert: podľa dennej ponuky",
+         "price": "",
+         "desc": "",
+         "meta": ""
+        }
+       ]
+      }
+     ],
+     "note": ""
+    },
+    "2027-01-05": {
+     "label": "Utorok",
+     "groups": [
+      {
+       "title": "Polievky",
+       "dishes": [
+        {
+         "name": "Polievka:",
+         "price": "",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "Slepačí vývar s mäsom, zeleninou a rezancami 0,25",
+         "price": "",
+         "desc": "",
+         "meta": "",
+         "allergens": "1,3,9"
+        },
+        {
+         "name": "Hlavné jedlo:",
+         "price": "",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "Pomaly dusené hovädzie líčka na burgundský spôsob so zemiakovou kašou 13,00 € 150/400",
+         "price": "",
+         "desc": "",
+         "meta": "1.",
+         "allergens": "7"
+        },
+        {
+         "name": "Grilované kuracie prsia, kuriatková omáčka, špecle 11,50 € 150/400",
+         "price": "",
+         "desc": "",
+         "meta": "2.",
+         "allergens": "1,3,7"
+        },
+        {
+         "name": "Šalát Coleslaw s kuracím mäsom 10,50 € 350",
+         "price": "",
+         "desc": "",
+         "meta": "3.",
+         "allergens": "1,3,7,8"
+        },
+        {
+         "name": "Dezert: podľa dennej ponuky",
+         "price": "",
+         "desc": "",
+         "meta": ""
+        }
+       ]
+      }
+     ],
+     "note": ""
+    },
+    "2027-01-06": {
+     "label": "Streda",
+     "groups": [
+      {
+       "title": "Polievky",
+       "dishes": [
+        {
+         "name": "Štátny sviatok",
+         "price": "",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "výber jedál z karty",
+         "price": "",
+         "desc": "",
+         "meta": ""
+        }
+       ]
+      }
+     ],
+     "note": ""
+    },
+    "2027-01-07": {
+     "label": "Štvrtok",
+     "groups": [
+      {
+       "title": "Polievky",
+       "dishes": [
+        {
+         "name": "Polievka:",
+         "price": "",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "Slepačí vývar s mäsom, zeleninou a rezancami 0,25",
+         "price": "",
+         "desc": "",
+         "meta": "",
+         "allergens": "1,3,9"
+        },
+        {
+         "name": "Hlavné jedlo:",
+         "price": "",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "Hovädzie kocky na čiernom korení podávané s ryžou, kyslá uhorka 11,50 € 150/400",
+         "price": "",
+         "desc": "",
+         "meta": "1."
+        },
+        {
+         "name": "Grilovaná bravčová krkovička s fritovanou cibuľou, zemiaková kaša 11,50 € 150/400",
+         "price": "",
+         "desc": "",
+         "meta": "2.",
+         "allergens": "1,3,10"
+        },
+        {
+         "name": "Zeleninový šalát s tuniakom, vajíčko, bruschetta, dressing 10,50 € 350",
+         "price": "",
+         "desc": "",
+         "meta": "3.",
+         "allergens": "1,3,7"
+        },
+        {
+         "name": "Dezert: podľa dennej ponuky",
+         "price": "",
+         "desc": "",
+         "meta": ""
+        }
+       ]
+      }
+     ],
+     "note": ""
+    },
+    "2027-01-08": {
+     "label": "Piatok",
+     "groups": [
+      {
+       "title": "Polievky",
+       "dishes": [
+        {
+         "name": "Polievka:",
+         "price": "",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "Slepačí vývar s mäsom, zeleninou a rezancami 0,25",
+         "price": "",
+         "desc": "",
+         "meta": "",
+         "allergens": "1,3,9"
+        },
+        {
+         "name": "Hlavné jedlo:",
+         "price": "",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "Bravčová panenka v prosciutte, americké zemiaky, bylinkový demiglace 12,00 € 150/400",
+         "price": "",
+         "desc": "",
+         "meta": "1."
+        },
+        {
+         "name": "Grilované kuracie prsia, syrová omáčka, ryža 11,50 € 150/400",
+         "price": "",
+         "desc": "",
+         "meta": "2.",
+         "allergens": "7"
+        },
+        {
+         "name": "Šalát z grilovanej zeleniny s marinovaným lososom, dip 11,50 € 350",
+         "price": "",
+         "desc": "",
+         "meta": "3.",
+         "allergens": "4,7"
+        },
+        {
+         "name": "Dezert: podľa dennej ponuky",
          "price": "",
          "desc": "",
          "meta": ""
