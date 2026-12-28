@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T23:57:38",
+ "generated_at": "2026-12-28T08:25:03",
  "city": "presov",
  "city_name": "Prešov",
  "center": {
@@ -2729,6 +2729,181 @@
    "lat": 49.0016268,
    "lon": 21.2373459,
    "dist_km": 0.38
+  },
+  {
+   "id": "menucka:steakhouse-preshow",
+   "source": "menu.pravda.sk (Menučka)",
+   "name": "Steakhouse Preshow",
+   "address": "Na Tablách 1, 08006 Prešov",
+   "url": "https://menu.pravda.sk/denne-menu/presov",
+   "days": {
+    "2026-12-28": {
+     "label": "Pondelok",
+     "groups": [
+      {
+       "title": "Hlavné jedlá",
+       "dishes": [
+        {
+         "name": "Polievka: Šampiňónová krémová s opečeným chlebom (0,4 l)",
+         "price": "2,60 €",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "➊ Kurací steak s parenou zeleninou, dusená ryža (350 g)",
+         "price": "8,20 €",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "➋ Granatiersky pochod s kyslou uhorkou (350 g)",
+         "price": "8,20 €",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "➌ Cestoviny chow mein s kúskami hovädzej sviečkovice (350 g)",
+         "price": "10,90 €",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "Dezert: Anglický krém s karamelizovanými jablkami (80 g)",
+         "price": "3,10 €",
+         "desc": "",
+         "meta": ""
+        }
+       ]
+      }
+     ],
+     "note": ""
+    },
+    "2026-12-29": {
+     "label": "Utorok",
+     "groups": [
+      {
+       "title": "Hlavné jedlá",
+       "dishes": [
+        {
+         "name": "Polievka: Guľášová s chlebom (0,4 l)",
+         "price": "2,60 €",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "➊ Pečená krkovička s červenou kapustou, parená knedľa (350 g)",
+         "price": "8,20 €",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "➋ Bryndzové halušky so slaninkou (350 g)",
+         "price": "8,20 €",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "➌ Cestoviny chow mein s kúskami hovädzej sviečkovice (350 g)",
+         "price": "10,90 €",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "Dezert: Anglický krém s karamelizovanými jablkami (80 g)",
+         "price": "3,10 €",
+         "desc": "",
+         "meta": ""
+        }
+       ]
+      }
+     ],
+     "note": ""
+    },
+    "2026-12-30": {
+     "label": "Streda",
+     "groups": [
+      {
+       "title": "Hlavné jedlá",
+       "dishes": [
+        {
+         "name": "Polievka: Hovädzí vývar s rezancami a zeleninou (0,4 l)",
+         "price": "2,60 €",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "➊ Bravčové medailóniky na červenej fazuli s volským okom a zemiakmi (350 g)",
+         "price": "8,20 €",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "➋ Rybacie fašírky s cuketovými plackami a kôprovým dipom (350 g)",
+         "price": "8,20 €",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "➌ Cestoviny chow mein s kúskami hovädzej sviečkovice (350 g)",
+         "price": "10,90 €",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "Dezert: Anglický krém s karamelizovanými jablkami (80 g)",
+         "price": "3,10 €",
+         "desc": "",
+         "meta": ""
+        }
+       ]
+      }
+     ],
+     "note": ""
+    },
+    "2026-12-31": {
+     "label": "Štvrtok",
+     "groups": [
+      {
+       "title": "Polievky",
+       "dishes": [
+        {
+         "name": "DENNÉ MENU NEPODÁVAME",
+         "price": "",
+         "desc": "",
+         "meta": ""
+        }
+       ]
+      }
+     ],
+     "note": ""
+    },
+    "2027-01-01": {
+     "label": "Piatok",
+     "groups": [
+      {
+       "title": "Polievky",
+       "dishes": [
+        {
+         "name": "ZATVORENÉ",
+         "price": "",
+         "desc": "",
+         "meta": ""
+        }
+       ]
+      }
+     ],
+     "note": ""
+    }
+   },
+   "weekly": false,
+   "phone": "0917 106 107",
+   "email": "info@steakhousepo.sk",
+   "website": "http://www.steakhousepo.sk",
+   "city": "presov",
+   "lat": 49.019363,
+   "lon": 21.2726311,
+   "dist_km": 3.38,
+   "hours": "Po–Št 10:00–22:00; Pi 10:00–23:00; So 11:00–23:00; Ne 11:00–22:00"
   }
  ]
 }
