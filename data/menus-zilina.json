@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T10:05:52",
+ "generated_at": "2026-12-28T09:53:24",
  "city": "zilina",
  "city_name": "Žilina",
  "center": {
@@ -14,7 +14,7 @@
    "address": "Poštová 1, 010 08 Žilina",
    "url": "https://moje-obedy.sk/menus/kantina-postova.html",
    "days": {
-    "2026-12-21": {
+    "2026-12-02": {
      "label": "Pondelok",
      "groups": [
       {
@@ -60,7 +60,7 @@
      ],
      "note": ""
     },
-    "2026-12-22": {
+    "2026-12-03": {
      "label": "Utorok",
      "groups": [
       {
@@ -106,18 +106,12 @@
      ],
      "note": ""
     },
-    "2026-12-23": {
+    "2026-12-04": {
      "label": "Streda",
      "groups": [
       {
        "title": "Polievky",
        "dishes": [
-        {
-         "name": "Šošovicová so zemiakom",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
         {
          "name": "Domáci kurací vývar s mäsom a rezancami",
          "price": "",
@@ -130,34 +124,28 @@
        "title": "Hlavné jedlá",
        "dishes": [
         {
-         "name": "Kurací steak so slaninkou a volským okom – ½ ryža ½ americké zemiaky",
+         "name": "Vyprážaný kurací rezeň, varené zemiačky, tatárska omáčka",
          "price": "8,49 €",
          "desc": "",
-         "meta": "M1"
+         "meta": "M1 A:1,3,7"
         },
         {
-         "name": "Domáca jaternica od nášho mäsiara, pučené zemiaky s cibuľkou, čalamáda",
+         "name": "Bravčový plátok, horčicová omáčka, volské oko, ½ ryža, ½ hranolky",
          "price": "8,49 €",
          "desc": "",
-         "meta": "M2 A:1"
+         "meta": "M2 A:3,10"
         },
         {
-         "name": "Gnocchi s paradajkovým pestom, restované kuracie kúsky, rukola, parmezán",
+         "name": "Zeleninový šalát s grilovaným enciánom a brusnicami",
          "price": "8,49 €",
          "desc": "",
-         "meta": "M3 A:7,8"
+         "meta": "M3 A:7"
         },
         {
-         "name": "Cézar šalát (kuracie mäsko, slanina, ančovičky, krutóny)",
+         "name": "Šúľance plnené makom, preliate slivkovou omáčkou",
          "price": "8,49 €",
          "desc": "",
-         "meta": "M4 A:1,3,4,7"
-        },
-        {
-         "name": "T, Sviečková na smotane s brusnicovým terčom, domáca parená knedľa",
-         "price": "8,99 €",
-         "desc": "",
-         "meta": "A:1,3,7,9"
+         "meta": "M4 A:1,3,7"
         }
        ]
       }
@@ -478,86 +466,14 @@
    "address": "Hlinská 14/2592, 010 01 Žilina",
    "url": "https://moje-obedy.sk/menus/cierny-kohut.html",
    "days": {
-    "2026-12-21": {
+    "2026-12-28": {
      "label": "Pondelok",
      "groups": [
       {
        "title": "Denné menu",
        "dishes": [
         {
-         "name": "Paradajková polievka so syrom, focaccia",
-         "price": "",
-         "desc": "",
-         "meta": "(1, 7, 9)"
-        },
-        {
-         "name": "Slepačí vývar so zeleninou a rezancami",
-         "price": "",
-         "desc": "",
-         "meta": "(1, 3, 9)"
-        },
-        {
-         "name": "Segedínsky guláš, domáca parená knedľa",
-         "price": "8,30 €",
-         "desc": "",
-         "meta": "(1, 3, 7, 9, 12)"
-        },
-        {
-         "name": "Kuracie prsia gordon bleu, zemiaková kaša, kompót",
-         "price": "8,40 €",
-         "desc": "",
-         "meta": "(1, 3, 7)"
-        },
-        {
-         "name": "Rezňové DUO na prírodno /kuracie prsia, bravčové karé/, hubovo-smotanová omáčka, zemiakový rost, dusená ryža, miešaný zeleninový šalát",
-         "price": "8,60 €",
-         "desc": "",
-         "meta": "(1, 3, 7, 9)"
-        },
-        {
-         "name": "Menu pizza Milánska / par.drť, eidam, mozzarella, milánska saláma, jalapenos",
-         "price": "8,70 €",
-         "desc": "",
-         "meta": "(1, 7, 9, 12)"
-        },
-        {
-         "name": "Špenátová polievka s vajíčkom, pizza pečivo",
-         "price": "",
-         "desc": "",
-         "meta": "(1, 3, 7, 9)"
-        },
-        {
-         "name": "Slepačí vývar so zeleninou a rezancami",
-         "price": "",
-         "desc": "",
-         "meta": "(1, 3, 9)"
-        },
-        {
-         "name": "Hovädzie dusené, kôprová omáčka, domáca parená knedľa",
-         "price": "8,50 €",
-         "desc": "",
-         "meta": "(1, 3, 7, 9)"
-        },
-        {
-         "name": "Kurací gyros, hranolčeky, tzatziky",
-         "price": "8,40 €",
-         "desc": "",
-         "meta": "(7, 9)"
-        },
-        {
-         "name": "Rezňové DUO na prírodno /kuracie prsia, bravčové karé/, hubovo-smotanová omáčka, zemiakový rost, dusená ryža, miešaný zeleninový šalát",
-         "price": "8,60 €",
-         "desc": "",
-         "meta": "(1, 3, 7, 9)"
-        },
-        {
-         "name": "Menu pizza Milánska / par.drť, eidam, mozzarella, milánska saláma, jalapenos",
-         "price": "8,70 €",
-         "desc": "",
-         "meta": "(1, 7, 9, 12)"
-        },
-        {
-         "name": "Francúzska cibuľačka, chlebové krutóny",
+         "name": "Kapustnica s mäsom, klobáskou a hubami, chlieb",
          "price": "",
          "desc": "",
          "meta": "(1, 9)"
@@ -569,28 +485,100 @@
          "meta": "(1, 3, 9)"
         },
         {
-         "name": "Obrátený bravčový rezeň, pučené zemiaky, čalamáda",
+         "name": "Zapekané bravčové karé so syrom, šunkou a volským okom, hrášková ryža, kyslá uhorka",
          "price": "8,40 €",
          "desc": "",
-         "meta": "(1, 3, 7, 9, 10)"
+         "meta": "(1, 3, 7)"
         },
         {
-         "name": "Kuracie prsia, chorizo- smotanová omáčka, ½ americké zemiaky, ½ dusená ryža",
+         "name": "Vyprážaný kurací rezeň v panko strúhanke, varené zemiaky s maslom, tatárska omáčka",
          "price": "8,40 €",
+         "desc": "",
+         "meta": "(1, 3, 7, 9, 10, 12)"
+        },
+        {
+         "name": "Cestoviny s kuracím mäsom, syrovo-smot. omáčkou a slaninkou, parmezán",
+         "price": "8,40 €",
+         "desc": "",
+         "meta": "(1, 3, 7)"
+        },
+        {
+         "name": "Menu Pizza šunková s olivami",
+         "price": "8,70 €",
+         "desc": "",
+         "meta": "(1, 7, 12)"
+        },
+        {
+         "name": "Francúzska polievka s cestovinou",
+         "price": "",
+         "desc": "",
+         "meta": "(1, 3, 9)"
+        },
+        {
+         "name": "Slepačí vývar so zeleninou a rezancami",
+         "price": "",
+         "desc": "",
+         "meta": "(1, 3, 9)"
+        },
+        {
+         "name": "Maďarský guláš, domáca parená knedľa",
+         "price": "8,50 €",
+         "desc": "",
+         "meta": "(1, 3, 7, 9)"
+        },
+        {
+         "name": "Bravčový rezeň v pivnom cestíčku, varené zemiaky, uhorkový šalát",
+         "price": "8,40 €",
+         "desc": "",
+         "meta": "(1, 3, 7)"
+        },
+        {
+         "name": "Zeleninové rizoto s morčacím mäsom a strúhaným syrom, zaváraná cvikla",
+         "price": "8,40 €",
+         "desc": "",
+         "meta": "(7, 9, 12)"
+        },
+        {
+         "name": "Menu Pizza šunková s kukuricou",
+         "price": "8,70 €",
+         "desc": "",
+         "meta": "(1, 7, 12)"
+        },
+        {
+         "name": "Šampiňónový krém, pizza pečivo",
+         "price": "",
          "desc": "",
          "meta": "(1, 7, 9)"
         },
         {
-         "name": "Tagliatelle Cacio e Pepe s tatarákom z údeného lososa a parmezánom",
-         "price": "9,50 €",
+         "name": "Slepačí vývar so zeleninou a rezancami",
+         "price": "",
          "desc": "",
-         "meta": "(1, 3, 4, 7, 9)"
+         "meta": "(1, 3, 9)"
         },
         {
-         "name": "Menu pizza Milánska / par.drť, eidam, mozzarella, milánska saláma, jalapenos",
+         "name": "Pečená bravčová krkovička, dusená červené kapusta, domáca parená knedľa",
+         "price": "8,40 €",
+         "desc": "",
+         "meta": "(1, 3, 7, 9)"
+        },
+        {
+         "name": "Vykostené kuracie stehno na zelených fazuľkách, dusená ryža, miešaný zeleninový šalát",
+         "price": "8,40 €",
+         "desc": "",
+         "meta": "(1, 9)"
+        },
+        {
+         "name": "Vyprážaný syr, varené zemiaky, tatárska omáčka",
+         "price": "8,50 €",
+         "desc": "",
+         "meta": "(1, 3, 7, 9, 10, 12)"
+        },
+        {
+         "name": "Menu Pizza šunková s kukuricou",
          "price": "8,70 €",
          "desc": "",
-         "meta": "(1, 7, 9, 12)"
+         "meta": "(1, 7, 12)"
         }
        ]
       }
@@ -613,8 +601,8 @@
    "address": "Centrálna 2, 010 07 Žilina",
    "url": "https://moje-obedy.sk/menus/restaurant-skala.html",
    "days": {
-    "2026-12-22": {
-     "label": "Utorok",
+    "2026-12-28": {
+     "label": "Pondelok",
      "groups": [
       {
        "title": "Denné menu",
@@ -626,28 +614,28 @@
          "meta": "(1, 3, 9)"
         },
         {
-         "name": "Krupková polievka so zeleninou",
+         "name": "Brokolicový krém s chlebovými krutónmi",
          "price": "1,90 €",
          "desc": "",
-         "meta": "(1, 9)"
+         "meta": "(1, 7, 9)"
         },
         {
-         "name": "Rezance z hovädzej sviečkovice podávané na čerstvých tagliatellách so sugom pomodoro a strúhaným grana padanom",
-         "price": "9,90 €",
-         "desc": "",
-         "meta": "(1, 3, 7, 9, 10)"
-        },
-        {
-         "name": "Grilované kuracie medajlónky s čedarovou omáčkou podávané s ½ ryžou a ½ hranolkami",
+         "name": "Bravčová grilovaná panenka podávaná so smotanovou omáčkou zo sušených húb a potlačenými zemiakmi",
          "price": "8,90 €",
          "desc": "",
          "meta": "(1, 7, 9)"
         },
         {
-         "name": "Vyprážaný syr Gouda s tatarskou omáčkou podávaný so zemiakmi s maslom",
+         "name": "Jemné rizoto s kuracím mäsom, karotkou a hráškom podávané so strúhaným syrom a uhorkovým šalátom",
          "price": "8,90 €",
          "desc": "",
-         "meta": "(1, 3, 7, 9, 10)"
+         "meta": "(7, 9)"
+        },
+        {
+         "name": "Bryndzové halušky podávané s opraženou slaninkou",
+         "price": "8,90 €",
+         "desc": "",
+         "meta": "(1, 3, 7, 9)"
         },
         {
          "name": "Jablkový koláč s pyré, šľahačkou a karamelom",
@@ -677,7 +665,7 @@
    "address": "Sad SNP 663/18, 010 01 Žilina",
    "url": "https://moje-obedy.sk/menus/central-park-zilina.html",
    "days": {
-    "2026-12-21": {
+    "2026-12-28": {
      "label": "Pondelok",
      "groups": [
       {
@@ -690,22 +678,22 @@
          "meta": "(1, 3, 9)"
         },
         {
-         "name": "Sviečková na smotane s knedľou",
+         "name": "Hovädzí plátok so šunkou a vajíčkom, ryža",
+         "price": "12,00 €",
+         "desc": "",
+         "meta": "(3, 10)"
+        },
+        {
+         "name": "Kurací gyros, hranolky a tzatziky dressing",
          "price": "11,50 €",
          "desc": "",
-         "meta": "(1, 3, 7)"
+         "meta": "(3, 7)"
         },
         {
-         "name": "Hríbové krémové rizoto Arborio",
-         "price": "11,00 €",
+         "name": "Listový šalát s kuracím mäsom, cherry paradajkami, mozzarellou, bruschetta",
+         "price": "10,50 €",
          "desc": "",
-         "meta": "(7)"
-        },
-        {
-         "name": "Cézar šalát s kuracím mäsom",
-         "price": "11,00 €",
-         "desc": "",
-         "meta": "(1, 3, 4, 7)"
+         "meta": "(1, 7)"
         },
         {
          "name": "Dezert: podľa dennej ponuky",
@@ -720,79 +708,82 @@
          "meta": "(1, 3, 9)"
         },
         {
-         "name": "Bravčová panenka v prosciutte, americké zemiaky, bylinkový demiglace",
+         "name": "Hovädzie medajlónky, dijon omáčka, pečené zemiaky",
+         "price": "11,50 €",
+         "desc": "",
+         "meta": "(7, 10)"
+        },
+        {
+         "name": "Bravčové soté z panenky s wok zeleninou, ryža",
          "price": "12,00 €",
          "desc": "",
          "meta": ""
         },
         {
-         "name": "Grilované kuracie prsia, syrová omáčka, ryža",
-         "price": "11,50 €",
+         "name": "Pestrý zeleninový šalát s grilovaným syrom halloumi, bylinkový dip",
+         "price": "11,00 €",
          "desc": "",
-         "meta": "(7)"
-        },
-        {
-         "name": "Šalát z grilovanej zeleniny s marinovaným lososom, dip",
-         "price": "11,50 €",
-         "desc": "",
-         "meta": "(4, 7)"
+         "meta": "(1, 7)"
         },
         {
          "name": "Dezert: podľa dennej ponuky",
          "price": "",
          "desc": "",
          "meta": ""
-        }
-       ]
-      }
-     ],
-     "note": ""
-    },
-    "2026-12-28": {
-     "label": "Pondelok",
-     "groups": [
-      {
-       "title": "Polievky",
-       "dishes": [
+        },
         {
-         "name": "Polievka:",
+         "name": "Slepačí vývar s mäsom, zeleninou a rezancami",
+         "price": "",
+         "desc": "",
+         "meta": "(1, 3, 9)"
+        },
+        {
+         "name": "Hovädzí Stroganov podávaný s ryžou",
+         "price": "11,50 €",
+         "desc": "",
+         "meta": "(7)"
+        },
+        {
+         "name": "Kuracie prsia, fazuľka, slanina, americké zemiaky",
+         "price": "11,50 €",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "Zeleninový šalát s vyprážanými šampiňónmi, jogurtový dip",
+         "price": "10,50 €",
+         "desc": "",
+         "meta": "(1, 3, 7)"
+        },
+        {
+         "name": "Dezert: podľa dennej ponuky",
          "price": "",
          "desc": "",
          "meta": ""
         },
         {
-         "name": "Slepačí vývar s mäsom, zeleninou a rezancami 0,25",
+         "name": "Slepačí vývar s mäsom, zeleninou a rezancami",
          "price": "",
          "desc": "",
-         "meta": "",
-         "allergens": "1,3,9"
+         "meta": "(1, 3, 9)"
         },
         {
-         "name": "Hlavné jedlá:",
-         "price": "",
+         "name": "Hovädzie pečené v celku, čierna šošovica, pečené zemiaky",
+         "price": "12,00 €",
+         "desc": "",
+         "meta": "(7)"
+        },
+        {
+         "name": "Morčacie prsia s cisárskou zeleninou, ryža",
+         "price": "11,50 €",
          "desc": "",
          "meta": ""
         },
         {
-         "name": "Hovädzí plátok so šunkou a vajíčkom, ryža 12,00 € 150/400",
-         "price": "",
+         "name": "Šalát pasta s kukuricou a kuracím mäsom",
+         "price": "11,00 €",
          "desc": "",
-         "meta": "1.",
-         "allergens": "3,10"
-        },
-        {
-         "name": "Kurací gyros, hranolky a tzatziky dressing 11,50 € 150/400",
-         "price": "",
-         "desc": "",
-         "meta": "2.",
-         "allergens": "3,7"
-        },
-        {
-         "name": "Listový šalát s kuracím mäsom, cherry paradajkami, mozzarellou, bruschetta 10,50 € 350",
-         "price": "",
-         "desc": "",
-         "meta": "3.",
-         "allergens": "1,7"
+         "meta": "(1, 3, 7)"
         },
         {
          "name": "Dezert: podľa dennej ponuky",
@@ -1009,17 +1000,17 @@
    "address": "Mariánske námestie 2, 010 01 Žilina",
    "url": "https://moje-obedy.sk/menus/plznicka.html",
    "days": {
-    "2026-12-21": {
+    "2026-12-28": {
      "label": "Pondelok",
      "groups": [
       {
        "title": "Denné menu",
        "dishes": [
         {
-         "name": "Zeleninová krémová polievka, tekvicové jadierka",
+         "name": "Brokolicový krém, krutony",
          "price": "1,50 €",
          "desc": "",
-         "meta": "(7)"
+         "meta": "(1)"
         },
         {
          "name": "Kurací vývar s mäsom, zeleninou a rezancami",
@@ -1028,34 +1019,28 @@
          "meta": "(1, 3, 9, 10)"
         },
         {
-         "name": "Kapustnica, údené mäso, klobása, sušené hríby, chlieb",
-         "price": "4,90 €",
+         "name": "Hustá držková, chlieb",
+         "price": "3,50 €",
          "desc": "",
          "meta": "(1)"
         },
         {
-         "name": "Gnocchi s lososom, krémová omáčka z pečených paradajok, gril. losos, petržlenová vňať",
-         "price": "7,50 €",
-         "desc": "",
-         "meta": "(1, 4, 7)"
-        },
-        {
-         "name": "Holandský rezeň, mleté mäso, gouda, šťuchané zemiaky so slaninou, kyslá uhorka",
+         "name": "Vyprážaný syr, varené zemiaky s maslom, domáca tatárska omáčka",
          "price": "7,00 €",
          "desc": "",
          "meta": "(1, 3, 7)"
         },
         {
-         "name": "Tortilla s trhaným kuracím mäsom a hranolkami, cheddar, kukurica, majonéza, rukola, paradajka, cesnakový dip",
+         "name": "Špagety Milanese, kuracie mäso, smotana, sušené paradajky, gorgonzola, cesnak, parmezán",
          "price": "7,50 €",
          "desc": "",
          "meta": "(1, 3, 7)"
         },
         {
-         "name": "Hovädzia sviečková na smotane, varené hovädzie mäso, domáca knedľa, brusnicový terč",
-         "price": "8,00 €",
+         "name": "Beef burrito chilli con carne, limetkový dip, hovädzie mäso, ryža, čierna fazuľa, kukurica, cheddar, tortilla",
+         "price": "7,50 €",
          "desc": "",
-         "meta": "(1, 7, 9)"
+         "meta": "(1, 7)"
         },
         {
          "name": "Jablkový koláč s karamelom a šľahačkou, karamelový toping",
@@ -1064,10 +1049,10 @@
          "meta": "(1, 3, 7)"
         },
         {
-         "name": "Fazuľová s koreňovou zeleninou a našou domácou klobáskou",
+         "name": "Fazuľová s klobásou",
          "price": "1,50 €",
          "desc": "",
-         "meta": "(1)"
+         "meta": ""
         },
         {
          "name": "Kurací vývar s mäsom, rezancami a zeleninou",
@@ -1076,46 +1061,34 @@
          "meta": "(1, 9)"
         },
         {
-         "name": "Kapustnica, údené mäso, klobása, sušené hríby, chlieb",
-         "price": "4,90 €",
+         "name": "Hustá držková, chlieb",
+         "price": "3,50 €",
          "desc": "",
          "meta": "(1)"
         },
         {
-         "name": "Domáce zemiakové šúľance, mletý mak, spenené maslo, cukor",
+         "name": "Vyprážané šampiňóny, zemiaková kaša, domáca tatárska omáčka",
          "price": "7,00 €",
-         "desc": "",
-         "meta": "(1, 7, 8)"
-        },
-        {
-         "name": "Maďarský bravčový guláš, jemne pikantný guláš, domáca parená knedľa",
-         "price": "7,00 €",
-         "desc": "",
-         "meta": "(1, 9)"
-        },
-        {
-         "name": "Kurací steak, kuracie prsia s bylinkovou krustou, dijónska omáčka, ryža, volské oko",
-         "price": "7,50 €",
          "desc": "",
          "meta": "(1, 3, 7, 10)"
         },
         {
-         "name": "Fish and chips, vyprážaná treska v trojobale, batátové hranolky, limetkový dressing",
+         "name": "Kurací steak zapečený s hermelínom, anglická zelenina, jazmínová ryža, krémová dijonská omáčka",
+         "price": "7,50 €",
+         "desc": "",
+         "meta": "(7, 10)"
+        },
+        {
+         "name": "Pečené bravčové rebrá, BBQ bochník, coleslaw šalát, cibuľové krúžky, cesnakový dip, kyslá uhorka",
          "price": "8,00 €",
          "desc": "",
-         "meta": "(1, 3, 4, 7)"
+         "meta": ""
         },
         {
          "name": "Jablkový koláč s karamelom a šľahačkou, karamelový toping",
-         "price": "1,50 €",
+         "price": "3,50 €",
          "desc": "",
          "meta": "(1, 3, 7)"
-        },
-        {
-         "name": "Hríbová krémová so slaninkou",
-         "price": "1,50 €",
-         "desc": "",
-         "meta": "(7)"
         },
         {
          "name": "Kurací vývar s mäsom, rezancami a zeleninou",
@@ -1124,38 +1097,32 @@
          "meta": "(1, 9)"
         },
         {
-         "name": "Kapustnica, údené mäso, klobása, sušené hríby, chlieb",
-         "price": "4,90 €",
+         "name": "Hustá držková, chlieb",
+         "price": "3,50 €",
          "desc": "",
          "meta": "(1)"
         },
         {
-         "name": "Domáce bryndzové halušky, domáce zemiakové halušky, bryndza, opečená slanina, jarná cibuľka",
+         "name": "Vyprážaný údený oštiepok, pečené zemiakové štvrte, domáca tatárska omáčka, listový šalátik",
          "price": "7,00 €",
-         "desc": "",
-         "meta": "(1, 3, 7)"
-        },
-        {
-         "name": "Tarhoňové rizoto, kuracie prsia, mrkva, hrášok, cviklový šalát, strúhaný syr",
-         "price": "7,00 €",
-         "desc": "",
-         "meta": "(1, 7)"
-        },
-        {
-         "name": "Steak z bravčovej krkovičky, cheddarová omáčka, pečené zemiaky, vyprážaný cibuľový krúžok",
-         "price": "7,50 €",
-         "desc": "",
-         "meta": "(1, 3, 7)"
-        },
-        {
-         "name": "Cheeseburger s hranolkami, hovädzie mäso, cheddar, tasty majonéza, paradajka, šalát, čer.cibuľa",
-         "price": "8,00 €",
          "desc": "",
          "meta": "(1, 3, 7, 10)"
         },
         {
+         "name": "Kuracie prsia teriyaki, teriyaková omáčka, jazmínová ryža, ázijský šalátik, jarná cibuľka",
+         "price": "7,50 €",
+         "desc": "",
+         "meta": "(6, 11)"
+        },
+        {
+         "name": "American bacon burger s hranolkami, hovädzie mäso, slanina, cheddar, paradajka, šalát, cibuľa, naša omáčka",
+         "price": "8,00 €",
+         "desc": "",
+         "meta": "(1, 3, 7)"
+        },
+        {
          "name": "Jablkový koláč s karamelom a šľahačkou, karamelový toping",
-         "price": "1,50 €",
+         "price": "3,50 €",
          "desc": "",
          "meta": "(1, 3, 7)"
         }
@@ -1181,93 +1148,123 @@
    "address": "Mariánske námestie 28/51, 010 01 Žilina",
    "url": "https://moje-obedy.sk/menus/radnicna-zilina.html",
    "days": {
-    "2026-12-21": {
+    "2026-12-28": {
      "label": "Pondelok",
      "groups": [
       {
        "title": "Denné menu",
        "dishes": [
         {
-         "name": "Šošovicová s údeným mäsom",
+         "name": "Paradajková so syrom",
          "price": "",
+         "desc": "",
+         "meta": "(1, 7)"
+        },
+        {
+         "name": "Kurací vývar s mäsom a rezancami",
+         "price": "",
+         "desc": "",
+         "meta": "(1, 3, 9)"
+        },
+        {
+         "name": "Maďarský hovädzí guláš podávaný s domácou parenou knedľou",
+         "price": "7,80 €",
+         "desc": "",
+         "meta": "(1, 3, 7)"
+        },
+        {
+         "name": "Kurací steak zapekaný so šunkou, brokolicou a syrom, prírodná šťava, ½ ryža ½ hranolky",
+         "price": "7,50€",
+         "desc": "",
+         "meta": "(1, 7)"
+        },
+        {
+         "name": "Bryndzové halušky s opraženou gazdovskou slaninkou posypané jarnou cibuľkou",
+         "price": "7,50€",
+         "desc": "",
+         "meta": "(1, 3, 7)"
+        },
+        {
+         "name": "Kulajda",
+         "price": "",
+         "desc": "",
+         "meta": "(1, 3, 7)"
+        },
+        {
+         "name": "Kurací vývar s mäsom a rezancami",
+         "price": "",
+         "desc": "",
+         "meta": "(1, 3, 9)"
+        },
+        {
+         "name": "Pomaly pečená bravčová krkovička preliata dijonskou omáčkou, tlačené zemiaky, viedenská cibuľka",
+         "price": "7,50€",
+         "desc": "",
+         "meta": "(1, 10)"
+        },
+        {
+         "name": "Kuracie prsia RETRO so šunkou, broskyňou a syrom, prírodná omáčka, ½ ryža ½ hranolky",
+         "price": "7,50€",
+         "desc": "",
+         "meta": "(1, 7)"
+        },
+        {
+         "name": "Penne Valentino s kuracími rezančekmi, kukuricou, cesnakom, nivou a smotanou",
+         "price": "7,50€",
+         "desc": "",
+         "meta": "(1, 3, 7)"
+        },
+        {
+         "name": "Fazuľová s údeným",
+         "price": "",
+         "desc": "",
+         "meta": "(1, 7)"
+        },
+        {
+         "name": "Kurací vývar s mäsom a rezancami",
+         "price": "",
+         "desc": "",
+         "meta": "(1, 3, 9)"
+        },
+        {
+         "name": "Bravčový steak z krkovice preliaty chrenovou omáčkou, pečené zemiaky so slaninkou",
+         "price": "7,50 €",
+         "desc": "",
+         "meta": "(1, 7)"
+        },
+        {
+         "name": "Kuracia pečienka podávaná s dusenou ryžou a kyslou uhorkou",
+         "price": "7,50€",
          "desc": "",
          "meta": "(1)"
         },
         {
-         "name": "Slepačí vývar s rezancami",
+         "name": "Vyprážaný karfiol podávaný s varenými zemiakmi a domácou tatárskou omáčkou",
+         "price": "7,50€",
+         "desc": "",
+         "meta": "(1, 3, 7)"
+        },
+        {
+         "name": "Kurací vývar s mäsom a rezancami",
          "price": "",
          "desc": "",
          "meta": "(1, 3, 9)"
         },
         {
-         "name": "Bravčové stehno špikované slaninou, preliate hríbovou omáčkou, dusená tarhoňa",
-         "price": "7,50 €",
+         "name": "Vyprážaný bravčový rezeň z karé podávaný so zemiakovou kašou a paradajkovo- cibuľkovým šalátikom",
+         "price": "7,50€",
          "desc": "",
-         "meta": "(1)"
+         "meta": "(1, 3, 7)"
         },
         {
-         "name": "Kuracie prsia plnené mozzarellou a sušenými paradajkami na prírodnej omáčke, ½ dusená ryža ½ hranolky",
-         "price": "7,50 €",
+         "name": "Kuracie medailónky preliate quattro-formaggi omáčkou, ½ ryža ½ hranolky",
+         "price": "7,50€",
          "desc": "",
          "meta": "(1, 7)"
         },
         {
-         "name": "Vyprážané šampiňóny plnené nivou podávané varenými zemiakmi, domáca tatárska omáčka",
-         "price": "7,50 €",
-         "desc": "",
-         "meta": "(1, 3, 7)"
-        },
-        {
-         "name": "Cesnakový krém s krutónmi",
-         "price": "",
-         "desc": "",
-         "meta": "(1, 3, 7)"
-        },
-        {
-         "name": "Kurací vývar s rezancami",
-         "price": "",
-         "desc": "",
-         "meta": "(1, 3, 9)"
-        },
-        {
-         "name": "Bravčová krkovička s karamelizovanou červenou kapustou a domácou parenou knedľou",
-         "price": "7,50 €",
-         "desc": "",
-         "meta": "(1, 3, 7)"
-        },
-        {
-         "name": "Važecká pochúťka v domácej zemiakovej placke posypaná údeným syrom",
-         "price": "7,50 €",
-         "desc": "",
-         "meta": "(1, 3, 7)"
-        },
-        {
-         "name": "Kuracie prsia na fazuľkových luskoch grilovaných so slaninkou, prírodná šťava, ½ dusená ryža ½ hranolky",
-         "price": "7,50 €",
-         "desc": "",
-         "meta": "(1, 7)"
-        },
-        {
-         "name": "Kurací vývar s mäsom, zeleninou a rezancami",
-         "price": "",
-         "desc": "",
-         "meta": "(1, 3, 9)"
-        },
-        {
-         "name": "Marinovaná bravčová krkovička na čerstvých bylinkách preliata pórkovým krémom, tlačené zemiaky s cibuľkou",
-         "price": "7,50 €",
-         "desc": "",
-         "meta": "(1, 7)"
-        },
-        {
-         "name": "Kurací steak so šunkou a volským okom, ½ ryža ½ hranolky, mrkvový šalátik",
-         "price": "7,50 €",
-         "desc": "",
-         "meta": "(1, 3)"
-        },
-        {
-         "name": "Vyprážané syrové DUO / údený, eidam/ s varenými zemiakmi a domácou tatárskou omáčkou",
-         "price": "7,50 €",
+         "name": "Domáci langoš s trhaným bravčovým mäskom, čedarovou omáčkou a jarnou cibuľkou",
+         "price": "7,50€",
          "desc": "",
          "meta": "(1, 3, 7)"
         }
@@ -1293,141 +1290,129 @@
    "address": "Mariánske námestie 13, 010 01 Žilina",
    "url": "https://moje-obedy.sk/menus/blackdog-zilina.html",
    "days": {
-    "2026-12-21": {
+    "2026-12-28": {
      "label": "Pondelok",
      "groups": [
       {
        "title": "Denné menu",
        "dishes": [
         {
-         "name": "Cícerový krém s petržlenovým maslom a cesnakovými krutónmi",
-         "price": "1,50€",
+         "name": "Polievka zo žltého hrachu s chlebovými cesnakovými krutónmi",
+         "price": "1,50 €",
          "desc": "",
-         "meta": "(7)"
+         "meta": "(1, 3, 7)"
         },
         {
          "name": "Kurací vývar s mäsom, zeleninou a rezancami",
-         "price": "1,50€",
+         "price": "1,50 €",
          "desc": "",
          "meta": "(1, 3, 9, 10)"
         },
         {
-         "name": "“Mexico chicken wrap” – marinované kuracie trhané mäso, cesnaková majo, kukurica, rukola, paradajka, hranolky, slaninkový dressing",
-         "price": "7,50€",
+         "name": "Kuracie kúsky v Teryiaki omáčke na jazmínovej ryži s jarnou cibuľkou a mungo klíčkami",
+         "price": "7,00 €",
+         "desc": "",
+         "meta": "(6, 11)"
+        },
+        {
+         "name": "Pečená filetovaná bravčová panenka na omáčke z červeného vína na tekvicovo - zemiakovom pyré, grilované kúsky tekvice Hokaido",
+         "price": "7,70 €",
+         "desc": "",
+         "meta": "(7)"
+        },
+        {
+         "name": "Jablkový koláč s karamelom a šľahačkou, karamelový toping",
+         "price": "3,50 €",
+         "desc": "",
+         "meta": "(1, 3, 7)"
+        },
+        {
+         "name": "Horúci čokoládový koláč so šľahačkou",
+         "price": "3,50 €",
+         "desc": "",
+         "meta": "(1, 3, 7)"
+        },
+        {
+         "name": "Francúzska cibuľová s opečeným toastom so syrom",
+         "price": "1,50 €",
+         "desc": "",
+         "meta": "(1, 3, 7)"
+        },
+        {
+         "name": "Kurací vývar s mäsom, zeleninou a rezancami",
+         "price": "1,50 €",
+         "desc": "",
+         "meta": "(1, 3, 9, 10)"
+        },
+        {
+         "name": "Vyprážaný karfiól na varených zemiakoch s maslom a petržlenovou vňaťou, tatárska omáčka",
+         "price": "7,00 €",
+         "desc": "",
+         "meta": "(1, 3, 7)"
+        },
+        {
+         "name": "Gyros z kuracích pŕs marinované v Gyros korení s pečenými baby zemiakmi, tzatziky",
+         "price": "7,00 €",
+         "desc": "",
+         "meta": "(7)"
+        },
+        {
+         "name": "Španielský hovädzí vtáčik plnený vajíčkom, slaninkou a uhorkou, ryža, kyslá uhorka",
+         "price": "7,50 €",
+         "desc": "",
+         "meta": "(3, 10)"
+        },
+        {
+         "name": "Jablkový koláč s karamelom a šľahačkou, karamelový toping",
+         "price": "3,50 €",
+         "desc": "",
+         "meta": "(1, 3, 7)"
+        },
+        {
+         "name": "Horúci čokoládový koláč so šľahačkou",
+         "price": "3,50 €",
+         "desc": "",
+         "meta": "(1, 3, 7)"
+        },
+        {
+         "name": "Kulajda s hubami, zemiakmi, s kôprom a vareným vajíčkom",
+         "price": "1,50 €",
+         "desc": "",
+         "meta": "(3, 7)"
+        },
+        {
+         "name": "Kurací vývar s mäsom, zeleninou a rezancami",
+         "price": "1,50 €",
+         "desc": "",
+         "meta": "(1, 3, 9, 10)"
+        },
+        {
+         "name": "Vyprážaný pastiersky syr s varenými zemiakmi s maslom a pažítkou",
+         "price": "7,00 €",
+         "desc": "",
+         "meta": "(1, 3, 7)"
+        },
+        {
+         "name": "Krémové šafránové rizoto s marinovanými kuracími kúskami v bylinkách, nakladaná cuketa s cesnakom a tymiánom",
+         "price": "7,50 €",
+         "desc": "",
+         "meta": "(7)"
+        },
+        {
+         "name": "Buritto plnené marinovaným trhaným hovädzím mäsom, s mexickou ryžou, červenou fazuľou, syrom Cheddar, ľadový šalát, paradajka, kyslá smotana, guacamolle",
+         "price": "7,50 €",
          "desc": "",
          "meta": "(1, 7)"
         },
         {
-         "name": "Grilovaný kurací steak marinovaný v gréckom jogurte na pečených zemiakoch s rozmarínom, kokteilový dressing",
-         "price": "7,00€",
-         "desc": "",
-         "meta": "(7)"
-        },
-        {
-         "name": "Pulled pork – dlhopečené trhané bravčové na pečenom zemiaku s bylinkami a cesnakom, cheddarová omáčka, coleslaw",
-         "price": "7,70€",
-         "desc": "",
-         "meta": "(7)"
-        },
-        {
-         "name": "Dlhodusené hovädzie kúsky na slaninke a hubách s dusenou ryžou, kyslá uhorka",
-         "price": "7,50€",
-         "desc": "",
-         "meta": "(1)"
-        },
-        {
          "name": "Jablkový koláč s karamelom a šľahačkou, karamelový toping",
-         "price": "3,90€",
+         "price": "3,50 €",
          "desc": "",
          "meta": "(1, 3, 7)"
         },
         {
          "name": "Horúci čokoládový koláč so šľahačkou",
-         "price": "3,90€",
-         "desc": "",
-         "meta": "(1, 3, 7)"
-        },
-        {
-         "name": "Boršč s alebo bez kyslej smotany",
-         "price": "1,50€",
-         "desc": "",
-         "meta": "(7)"
-        },
-        {
-         "name": "Kurací vývar s mäsom, zeleninou a rezancami",
-         "price": "1,50€",
-         "desc": "",
-         "meta": "(1, 3, 9, 10)"
-        },
-        {
-         "name": "Krémové gnocchi na špenátovom peste so cherry paradajkami, prosciuttom a syrom parmezán",
-         "price": "7,00€",
-         "desc": "",
-         "meta": "(1, 3, 7)"
-        },
-        {
-         "name": "Gordon Bleu z kuracích pŕs na zemiakovej kaši s uhorkovým šalátikom",
-         "price": "7,50€",
-         "desc": "",
-         "meta": "(1, 3, 7)"
-        },
-        {
-         "name": "Pražená ryža Basmati s grilovanými kúskami lososa, zeleninou, s mungo klíčkami a drvenými arašidami, Kewpie majo",
-         "price": "8,00€",
-         "desc": "",
-         "meta": "(4, 5)"
-        },
-        {
-         "name": "Sviečková na smotane s domácou parenou knedľou, brusnice",
-         "price": "7,70€",
-         "desc": "",
-         "meta": "(1, 3, 7)"
-        },
-        {
-         "name": "Jablkový koláč s karamelom a šľahačkou, karamelový toping",
-         "price": "3,90€",
-         "desc": "",
-         "meta": "(1, 3, 7)"
-        },
-        {
-         "name": "Horúci čokoládový koláč so šľahačkou",
-         "price": "3,90€",
-         "desc": "",
-         "meta": "(1, 3, 7)"
-        },
-        {
-         "name": "Fazuľová s domácou klobáskou a zemiakmi",
-         "price": "1,50€",
-         "desc": "",
-         "meta": "(7)"
-        },
-        {
-         "name": "Kurací vývar s mäsom, zeleninou a rezancami",
-         "price": "1,50€",
-         "desc": "",
-         "meta": "(1, 3, 9, 10)"
-        },
-        {
-         "name": "Pečené kuracie stehno s pečienkovo- žemľovou plnkou s bylinkami, ryža, nakladané ovocie",
-         "price": "7,50€",
-         "desc": "",
-         "meta": "(1, 3)"
-        },
-        {
-         "name": "Medajlónky z bravčovej panenky na slivkovej omáčke, zemiaková kaša",
-         "price": "7,50€",
-         "desc": "",
-         "meta": "(7)"
-        },
-        {
-         "name": "Jablkový koláč s karamelom a šľahačkou, karamelový toping",
-         "price": "3,90€",
-         "desc": "",
-         "meta": "(1, 3, 7)"
-        },
-        {
-         "name": "Horúci čokoládový koláč so šľahačkou",
-         "price": "3,90€",
+         "price": "3,50 €",
          "desc": "",
          "meta": "(1, 3, 7)"
         }
@@ -1453,83 +1438,83 @@
    "address": "Námestie Andreja Hlinku 7B, 010 01 Žilina",
    "url": "https://moje-obedy.sk/menus/habibi-zilina.html",
    "days": {
-    "2026-12-22": {
-     "label": "Utorok",
+    "2026-12-28": {
+     "label": "Pondelok",
      "groups": [
       {
        "title": "Denné menu",
        "dishes": [
         {
-         "name": "Kelová polievka so zemiakmi",
+         "name": "Hrášková polievka s haluškami",
          "price": "1,90 €",
+         "desc": "",
+         "meta": "(1)"
+        },
+        {
+         "name": "Shish taouk špíz – kuracie mäso, paprika, cibuľa, cuketa, opekané zemiaky, cesnakový dresing",
+         "price": "8,49 €",
          "desc": "",
          "meta": ""
         },
         {
-         "name": "Kurací steak s nivovou omáčkou, ryža, čerstvá zelenina",
+         "name": "Shawarma Ugarit – arab.chlieb, hovädzie mäso, ľadový šalát, paradajka, cibuľa, cesnakový dresing, hranolky, kečup",
+         "price": "7,49 €",
+         "desc": "",
+         "meta": "(1, 3)"
+        },
+        {
+         "name": "Rukolový šalát – rukola, ľadový šalát, paradajky, vajíčko, parmezán, olivový olej",
+         "price": "6,49 €",
+         "desc": "",
+         "meta": "(3, 7)"
+        },
+        {
+         "name": "Paradajková polievka so syrom",
+         "price": "1,90 €",
+         "desc": "",
+         "meta": "(7)"
+        },
+        {
+         "name": "Kuracie soté so zeleninou, ryža, čerstvá zelenina",
          "price": "8,49 €",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "Toška – arabský chlieb plnený mletým hovädzím mäsom a syrom, jogurt",
+         "price": "7,49 €",
          "desc": "",
          "meta": "(1, 7)"
         },
         {
-         "name": "Falafel sendvič–falafel (cícerová fašírka), arab. chlieb, ľadový šalát, paradajky, uhorky, hranolky, cesnak. dresing",
-         "price": "7,49 €",
-         "desc": "",
-         "meta": "(1, 3, 11)"
-        },
-        {
-         "name": "Damašek šalát – šalát z miešanej zeleniny s mätou, olivy, fetta syr",
+         "name": "Šalát feta syrom – ľadový šalát, uhorka, paradajka, čierne olivy, feta syr",
          "price": "6,49 €",
          "desc": "",
          "meta": "(7)"
         },
         {
-         "name": "Šošovicová polievka na kyslo",
+         "name": "Arabská šošovicová polievka s hriankami z arabského chleba",
          "price": "1,90 €",
+         "desc": "",
+         "meta": "(1)"
+        },
+        {
+         "name": "Mujaddara Sýria – kurací steak, ryža so šošovicou, vyprážaná chrumkavá cibuľa, zeleninový šalát",
+         "price": "8,49 €",
          "desc": "",
          "meta": ""
         },
         {
-         "name": "Vyprážaný kurací rezeň s opekanými zemiakmi, cesnakový dresing, kyslé uhorky",
-         "price": "8,49 €",
-         "desc": "",
-         "meta": "(1, 3)"
-        },
-        {
-         "name": "Grilovaný syr hermelín, batatové hranolky, cesnakový dresing, čerstvá zelenina",
+         "name": "Shawarma Tatmur – hovädzie mäso, majonéza, cibuľa, kukurica, syr, šampiňóny, hranolky, kečup",
          "price": "7,49 €",
          "desc": "",
          "meta": "(1, 7)"
         },
         {
-         "name": "Orient šalát - mix listový šalát, orientálne korenie citrónová šťava, olivový olej",
+         "name": "Hommos s falafelom, arabský chlieb, čerstvá zelenina",
          "price": "6,49 €",
          "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "Polievka zo strúhanej zeleniny",
-         "price": "1,90 €",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "Dusená kuracia pečienka so zeleninou, ryža, čerstvá zelenina",
-         "price": "8,49 €",
-         "desc": "",
-         "meta": "(1)"
-        },
-        {
-         "name": "Toška- arabský chlieb plnený mletým hovädzím mäsom a syrom, jogurt",
-         "price": "7,49 €",
-         "desc": "",
-         "meta": "(1, 3, 7)"
-        },
-        {
-         "name": "Fatoush šalát – miešaná zelenina s hriankami z arabského chleba, dresing z granátového jablka",
-         "price": "6,49 €",
-         "desc": "",
-         "meta": "(1)"
+         "meta": "(1, 11)"
         }
        ]
       }
