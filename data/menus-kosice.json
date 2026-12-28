@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T08:24:41",
+ "generated_at": "2026-12-28T10:05:25",
  "city": "kosice",
  "city_name": "Košice",
  "center": {
@@ -4948,6 +4948,390 @@
    "dist_km": 0.52
   },
   {
+   "id": "web:villasandy-emoti",
+   "source": "villasandyresort.com",
+   "name": "EMOTI – Villa Sandy",
+   "address": "Mestský park 7, 040 01 Košice",
+   "url": "https://www.villasandyresort.com/wp-content/uploads/sites/74/2026/12/EMOTI_Obedove_Lunch_menu_28.12.2026-3.1.2027.pdf",
+   "days": {
+    "2026-12-28": {
+     "label": "Pondelok",
+     "groups": [
+      {
+       "title": "Polievky",
+       "dishes": [
+        {
+         "name": "Kapustnica · kyslá smotana",
+         "price": "5,90 €",
+         "desc": "",
+         "meta": "0,25 l",
+         "allergens": "1,7,9"
+        }
+       ]
+      },
+      {
+       "title": "Prvé jedlá",
+       "dishes": [
+        {
+         "name": "Parmigiana di melanzane · baklažán mozzarela paradajka",
+         "price": "6,90 €",
+         "desc": "",
+         "meta": "150 g",
+         "allergens": "1,3,7,9"
+        }
+       ]
+      },
+      {
+       "title": "Šalát · Rizoto · Pasta",
+       "dishes": [
+        {
+         "name": "Pasta · cuketa · pesto paradajka vršatec",
+         "price": "13,90 €",
+         "desc": "",
+         "meta": "280 g",
+         "allergens": "1,7,8,9"
+        },
+        {
+         "name": "Risoto tekvica · prsia kačica",
+         "price": "13,90 €",
+         "desc": "",
+         "meta": "280 g",
+         "allergens": "7,12"
+        }
+       ]
+      },
+      {
+       "title": "Mäso",
+       "dishes": [
+        {
+         "name": "Trhané bravčové · plnená paprika · pparadajková omáčka · zemiaková kaša",
+         "price": "12,90 €",
+         "desc": "",
+         "meta": "150/200 g",
+         "allergens": "1,3,7"
+        }
+       ]
+      },
+      {
+       "title": "Dezert",
+       "dishes": [
+        {
+         "name": "„venček“ · karamel lieskový orech",
+         "price": "4,90 €",
+         "desc": "",
+         "meta": "100 g",
+         "allergens": "1,3,7,8"
+        }
+       ]
+      }
+     ],
+     "note": "Týždenné menu"
+    },
+    "2026-12-29": {
+     "label": "Utorok",
+     "groups": [
+      {
+       "title": "Polievky",
+       "dishes": [
+        {
+         "name": "Kapustnica · kyslá smotana",
+         "price": "5,90 €",
+         "desc": "",
+         "meta": "0,25 l",
+         "allergens": "1,7,9"
+        }
+       ]
+      },
+      {
+       "title": "Prvé jedlá",
+       "dishes": [
+        {
+         "name": "Parmigiana di melanzane · baklažán mozzarela paradajka",
+         "price": "6,90 €",
+         "desc": "",
+         "meta": "150 g",
+         "allergens": "1,3,7,9"
+        }
+       ]
+      },
+      {
+       "title": "Šalát · Rizoto · Pasta",
+       "dishes": [
+        {
+         "name": "Pasta · cuketa · pesto paradajka vršatec",
+         "price": "13,90 €",
+         "desc": "",
+         "meta": "280 g",
+         "allergens": "1,7,8,9"
+        },
+        {
+         "name": "Risoto tekvica · prsia kačica",
+         "price": "13,90 €",
+         "desc": "",
+         "meta": "280 g",
+         "allergens": "7,12"
+        }
+       ]
+      },
+      {
+       "title": "Mäso",
+       "dishes": [
+        {
+         "name": "Trhané bravčové · plnená paprika · pparadajková omáčka · zemiaková kaša",
+         "price": "12,90 €",
+         "desc": "",
+         "meta": "150/200 g",
+         "allergens": "1,3,7"
+        }
+       ]
+      },
+      {
+       "title": "Dezert",
+       "dishes": [
+        {
+         "name": "„venček“ · karamel lieskový orech",
+         "price": "4,90 €",
+         "desc": "",
+         "meta": "100 g",
+         "allergens": "1,3,7,8"
+        }
+       ]
+      }
+     ],
+     "note": "Týždenné menu"
+    },
+    "2026-12-30": {
+     "label": "Streda",
+     "groups": [
+      {
+       "title": "Polievky",
+       "dishes": [
+        {
+         "name": "Kapustnica · kyslá smotana",
+         "price": "5,90 €",
+         "desc": "",
+         "meta": "0,25 l",
+         "allergens": "1,7,9"
+        }
+       ]
+      },
+      {
+       "title": "Prvé jedlá",
+       "dishes": [
+        {
+         "name": "Parmigiana di melanzane · baklažán mozzarela paradajka",
+         "price": "6,90 €",
+         "desc": "",
+         "meta": "150 g",
+         "allergens": "1,3,7,9"
+        }
+       ]
+      },
+      {
+       "title": "Šalát · Rizoto · Pasta",
+       "dishes": [
+        {
+         "name": "Pasta · cuketa · pesto paradajka vršatec",
+         "price": "13,90 €",
+         "desc": "",
+         "meta": "280 g",
+         "allergens": "1,7,8,9"
+        },
+        {
+         "name": "Risoto tekvica · prsia kačica",
+         "price": "13,90 €",
+         "desc": "",
+         "meta": "280 g",
+         "allergens": "7,12"
+        }
+       ]
+      },
+      {
+       "title": "Mäso",
+       "dishes": [
+        {
+         "name": "Trhané bravčové · plnená paprika · pparadajková omáčka · zemiaková kaša",
+         "price": "12,90 €",
+         "desc": "",
+         "meta": "150/200 g",
+         "allergens": "1,3,7"
+        }
+       ]
+      },
+      {
+       "title": "Dezert",
+       "dishes": [
+        {
+         "name": "„venček“ · karamel lieskový orech",
+         "price": "4,90 €",
+         "desc": "",
+         "meta": "100 g",
+         "allergens": "1,3,7,8"
+        }
+       ]
+      }
+     ],
+     "note": "Týždenné menu"
+    },
+    "2026-12-31": {
+     "label": "Štvrtok",
+     "groups": [
+      {
+       "title": "Polievky",
+       "dishes": [
+        {
+         "name": "Kapustnica · kyslá smotana",
+         "price": "5,90 €",
+         "desc": "",
+         "meta": "0,25 l",
+         "allergens": "1,7,9"
+        }
+       ]
+      },
+      {
+       "title": "Prvé jedlá",
+       "dishes": [
+        {
+         "name": "Parmigiana di melanzane · baklažán mozzarela paradajka",
+         "price": "6,90 €",
+         "desc": "",
+         "meta": "150 g",
+         "allergens": "1,3,7,9"
+        }
+       ]
+      },
+      {
+       "title": "Šalát · Rizoto · Pasta",
+       "dishes": [
+        {
+         "name": "Pasta · cuketa · pesto paradajka vršatec",
+         "price": "13,90 €",
+         "desc": "",
+         "meta": "280 g",
+         "allergens": "1,7,8,9"
+        },
+        {
+         "name": "Risoto tekvica · prsia kačica",
+         "price": "13,90 €",
+         "desc": "",
+         "meta": "280 g",
+         "allergens": "7,12"
+        }
+       ]
+      },
+      {
+       "title": "Mäso",
+       "dishes": [
+        {
+         "name": "Trhané bravčové · plnená paprika · pparadajková omáčka · zemiaková kaša",
+         "price": "12,90 €",
+         "desc": "",
+         "meta": "150/200 g",
+         "allergens": "1,3,7"
+        }
+       ]
+      },
+      {
+       "title": "Dezert",
+       "dishes": [
+        {
+         "name": "„venček“ · karamel lieskový orech",
+         "price": "4,90 €",
+         "desc": "",
+         "meta": "100 g",
+         "allergens": "1,3,7,8"
+        }
+       ]
+      }
+     ],
+     "note": "Týždenné menu"
+    },
+    "2027-01-01": {
+     "label": "Piatok",
+     "groups": [
+      {
+       "title": "Polievky",
+       "dishes": [
+        {
+         "name": "Kapustnica · kyslá smotana",
+         "price": "5,90 €",
+         "desc": "",
+         "meta": "0,25 l",
+         "allergens": "1,7,9"
+        }
+       ]
+      },
+      {
+       "title": "Prvé jedlá",
+       "dishes": [
+        {
+         "name": "Parmigiana di melanzane · baklažán mozzarela paradajka",
+         "price": "6,90 €",
+         "desc": "",
+         "meta": "150 g",
+         "allergens": "1,3,7,9"
+        }
+       ]
+      },
+      {
+       "title": "Šalát · Rizoto · Pasta",
+       "dishes": [
+        {
+         "name": "Pasta · cuketa · pesto paradajka vršatec",
+         "price": "13,90 €",
+         "desc": "",
+         "meta": "280 g",
+         "allergens": "1,7,8,9"
+        },
+        {
+         "name": "Risoto tekvica · prsia kačica",
+         "price": "13,90 €",
+         "desc": "",
+         "meta": "280 g",
+         "allergens": "7,12"
+        }
+       ]
+      },
+      {
+       "title": "Mäso",
+       "dishes": [
+        {
+         "name": "Trhané bravčové · plnená paprika · pparadajková omáčka · zemiaková kaša",
+         "price": "12,90 €",
+         "desc": "",
+         "meta": "150/200 g",
+         "allergens": "1,3,7"
+        }
+       ]
+      },
+      {
+       "title": "Dezert",
+       "dishes": [
+        {
+         "name": "„venček“ · karamel lieskový orech",
+         "price": "4,90 €",
+         "desc": "",
+         "meta": "100 g",
+         "allergens": "1,3,7,8"
+        }
+       ]
+      }
+     ],
+     "note": "Týždenné menu"
+    }
+   },
+   "weekly": true,
+   "hours": "Po–Pi 11:00–14:30",
+   "website": "https://www.villasandyresort.com/sk/restauracie/emoti/",
+   "phone": "+421 55 2857 700",
+   "email": "villasandyresort@villasandyresort.com",
+   "city": "kosice",
+   "top": false,
+   "lat": 48.722923,
+   "lon": 21.2633998,
+   "dist_km": 0.48
+  },
+  {
    "id": "menucka:restauracia-halmi-dvor",
    "source": "menu.pravda.sk (Menučka)",
    "name": "Reštaurácia Halmi dvor",
@@ -5326,33 +5710,10 @@
        "title": "Polievky",
        "dishes": [
         {
-         "name": "Polievka : kosťový vývar 330 ml",
+         "name": "Z technických príšin zatvorené",
          "price": "",
          "desc": "",
          "meta": ""
-        }
-       ]
-      },
-      {
-       "title": "Hlavné jedlá",
-       "dishes": [
-        {
-         "name": "kuracie prsia vo vlastnek šťave, tarhoňa 1,3,7",
-         "price": "7,50 €",
-         "desc": "",
-         "meta": "1. 120g"
-        },
-        {
-         "name": "vyprážaný karfiol , tatárska omáčka , hranolky 1,3,7",
-         "price": "7,50 €",
-         "desc": "",
-         "meta": "2. 230g"
-        },
-        {
-         "name": "vyprážaný syr , tatárska omáčka , hranolky 1,3,7",
-         "price": "7,50 €",
-         "desc": "",
-         "meta": "3. 120g"
         }
        ]
       }

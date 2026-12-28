@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T08:25:03",
+ "generated_at": "2026-12-28T10:05:40",
  "city": "presov",
  "city_name": "Prešov",
  "center": {
@@ -2900,8 +2900,8 @@
    "email": "info@steakhousepo.sk",
    "website": "http://www.steakhousepo.sk",
    "city": "presov",
-   "lat": 49.019363,
-   "lon": 21.2726311,
+   "lat": 49.0194789,
+   "lon": 21.2724451,
    "dist_km": 3.38,
    "hours": "Po–Št 10:00–22:00; Pi 10:00–23:00; So 11:00–23:00; Ne 11:00–22:00"
   }

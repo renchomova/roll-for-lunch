@@ -1525,6 +1525,137 @@ def scrape_bolt_venue(page_url: str, rid: str, name: str, address: str, *, websi
             "phone": phone, "email": email}
 
 
+def scrape_villasandy_emoti() -> dict | None:
+    """EMOTI Sharefood Tavern (Villa Sandy) – týždenné obedové menu z PDF na villasandyresort.com."""
+    try:
+        from pypdf import PdfReader
+    except ImportError:
+        return None
+    page = get("https://www.villasandyresort.com/sk/obedove-menu/")
+    if page is None:
+        return None
+    pdf_url = ""
+    for a in BeautifulSoup(page.text, "html.parser").find_all("a", href=True):
+        h = a["href"]
+        if re.search(r"EMOTI[^\"']*obed[^\"']*\.pdf", h, re.I):
+            pdf_url = h
+            break
+    if not pdf_url:
+        return None
+    try:
+        r = SESSION.get(pdf_url, timeout=30)
+    except requests.RequestException:
+        return None
+    if r.status_code != 200 or not r.content.startswith(b"%PDF"):
+        return None
+    try:
+        import io
+        text = PdfReader(io.BytesIO(r.content)).pages[0].extract_text(extraction_mode="layout") or ""
+    except Exception:  # noqa: BLE001
+        return None
+
+    def sec_of(line: str) -> str | None:
+        s = clean(line).upper()
+        if s.startswith("POLIEVKA"):
+            return "Polievky"
+        if s.startswith("PRVÉ JEDLÁ"):
+            return "Prvé jedlá"
+        if s.startswith("ŠALÁT") and "RIZOTO" in s:
+            return "Šalát · Rizoto · Pasta"
+        if s.startswith("MÄSO"):
+            return "Mäso"
+        if s.startswith("DEZERT"):
+            return "Dezert"
+        return None
+
+    groups: dict[str, list[dict]] = {}
+    order: list[str] = []
+    cur, pending_al, pending_qp, last_open = None, "", None, False
+    for raw in text.splitlines():
+        ln = raw.strip()
+        if not ln:
+            continue
+        sec = sec_of(ln)
+        if sec:
+            cur = sec
+            if sec not in groups:
+                groups[sec] = []
+                order.append(sec)
+            pending_al, pending_qp, last_open = "", None, False
+            mqp = re.search(r"((?:\d[\d\s|]*)\s*g|\d[\d,]*\s*l)\s*\|\s*(\d[\d,]*)\s*$", raw)
+            if mqp:
+                pending_qp = (mqp.group(1), mqp.group(2))
+            continue
+        if re.match(r"^(FIRST COURSE|SALAD\b|SOUP\b|MEAT\b|DESSERT\b|MENU\b|OBED\s*\|)", ln, re.I):
+            continue
+        if re.fullmatch(r"\d{1,2}(?:[, ]\d{1,2})*", ln):
+            pending_al = ln.replace(" ", "")
+            continue
+        if cur is None:
+            continue
+        md = re.match(r"^\s{3,}(.+?)\s{2,}((?:\d[\d\s|]*)\s*g|\d[\d,]*\s*l)\s*\|\s*(\d[\d,]*)\s*$", raw)
+        if md:
+            raw_name = clean(md.group(1))
+            qty = re.sub(r"\s+", " ", md.group(2)).replace(" | ", "/").strip()
+            dish = {"name": raw_name.rstrip("|").strip(), "price": md.group(3).replace(".", ",") + " €",
+                    "desc": "", "meta": qty}
+            if pending_al:
+                dish["allergens"] = pending_al
+            groups[cur].append(dish)
+            last_open = raw_name.endswith("|")
+            pending_al, pending_qp = "", None
+            continue
+        if raw.startswith("      ") and not re.match(r"^[a-záäčďéíĺľňóôŕšťúýž]", ln):
+            parts = re.split(r"\s{2,}", ln)
+            nm, al = parts[0].strip(), ""
+            if len(parts) > 1 and re.fullmatch(r"\d{1,2}(?:[, ]\d{1,2})*", parts[1].strip()):
+                al = parts[1].replace(" ", "")
+            if last_open and groups[cur]:
+                last = groups[cur][-1]
+                last["name"] = (last["name"].rstrip("|").strip() + " · " + nm).strip()
+                if al and not last.get("allergens"):
+                    last["allergens"] = al
+                last_open = False
+                continue
+            if pending_qp:
+                qty = re.sub(r"\s+", " ", pending_qp[0]).replace(" | ", "/").strip()
+                dish = {"name": nm, "price": pending_qp[1].replace(".", ",") + " €", "desc": "", "meta": qty}
+                if al or pending_al:
+                    dish["allergens"] = al or pending_al
+                groups[cur].append(dish)
+                pending_al, pending_qp = "", None
+    # úprava názvov: ALLCAPS → veta, "|" → " · "
+    for dlist in groups.values():
+        for dish in dlist:
+            nm = dish["name"]
+            if nm and nm == nm.upper() and len(nm) > 3:
+                nm = nm[0] + nm[1:].lower()
+            dish["name"] = re.sub(r"\s*\|\s*", " · ", nm).strip(" ·")
+        dlist[:] = [d for d in dlist if d["name"]]
+    groups = {k: v for k, v in groups.items() if v}
+    if not groups:
+        return None
+
+    m = re.search(r"(\d{1,2})\.\s*(\d{1,2})\.\s*[-–]\s*(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})", text)
+    if not m:
+        return None
+    d1, mo1, d2, mo2, yr = (int(x) for x in m.groups())
+    start = date(yr if mo1 <= mo2 else yr - 1, mo1, d1)
+    end = date(yr, mo2, d2)
+    days = {}
+    dd = start
+    while dd <= end:
+        if dd.weekday() < 5:  # obedové menu je Po–Pi (víkend neuvádzame)
+            days[dd.isoformat()] = {"label": SK_DAY_LABELS[dd.weekday()],
+                                    "groups": [{"title": k, "dishes": groups[k]} for k in order if k in groups],
+                                    "note": "Týždenné menu"}
+        dd += timedelta(days=1)
+    return {"id": "web:villasandy-emoti", "source": "villasandyresort.com", "name": "EMOTI – Villa Sandy",
+            "address": "Mestský park 7, 040 01 Košice", "url": pdf_url, "days": days, "weekly": True,
+            "hours": "Po–Pi 11:00–14:30", "website": "https://www.villasandyresort.com/sk/restauracie/emoti/",
+            "phone": "+421 55 2857 700", "email": "villasandyresort@villasandyresort.com"}
+
+
 def _walk_find(o, key: str):
     """Nájde prvý dict v štruktúre, ktorý má daný kľúč (list)."""
     if isinstance(o, dict):
@@ -2264,6 +2395,11 @@ def scrape_city(city: dict) -> list[dict]:
         print(f"  [bolt] nava: {'OK, dní: ' + str(len(nava['days'])) if nava else 'ZLYHALO'}", file=sys.stderr)
         if nava:
             restaurants.append(nava)
+
+        em = scrape_villasandy_emoti()
+        print(f"  [pdf] emoti (Villa Sandy): {'OK, dní: ' + str(len(em['days'])) if em else 'ZLYHALO'}", file=sys.stderr)
+        if em and em["days"]:
+            restaurants.append(em)
     elif key == "presov":
         for fn, label in ((scrape_soraya_presov, "soraya presov"),):
             res = fn()
