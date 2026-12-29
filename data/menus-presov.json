@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T08:04:39",
+ "generated_at": "2026-12-29T09:45:36",
  "city": "presov",
  "city_name": "Prešov",
  "center": {
@@ -1352,56 +1352,80 @@
    "address": "Budovateľská 14, 080 01 Prešov",
    "url": "https://moje-obedy.sk/menus/hotel-lineas.html",
    "days": {
-    "2026-12-21": {
-     "label": "Pondelok",
+    "2026-12-29": {
+     "label": "Utorok",
      "groups": [
       {
        "title": "Denné menu",
        "dishes": [
         {
-         "name": "Hovädzí vývar s niťovkami/ bezlepkovou cestovinou a zeleninou",
+         "name": "Slepačí vývar s cestovinou a zeleninou",
          "price": "",
          "desc": "",
          "meta": "(1, 9)"
         },
         {
-         "name": "Kurací plátok s kukuricou na masle, dusená ryža",
+         "name": "Kuracie soté na zelenine, dusená ryža /bezlepkové/ (pôvod mäsa: Poľsko)",
          "price": "7,90 €",
          "desc": "",
-         "meta": "(1, 7)"
+         "meta": ""
         },
         {
-         "name": "Sladký tanier, preliaty opraženým maslom a strúhankou (pirohy, šúľance, knedličky)",
+         "name": "Buchty na pare s maslom, posypané grankom",
          "price": "7,90 €",
          "desc": "",
          "meta": "(1, 3, 7)"
         },
         {
-         "name": "Bravčové slonie ucho, mastené zemiaky, tzatniki",
+         "name": "Bravčové slonie ucho, mastené zemiaky, tzatniki (pôvod mäsa: Slovensko)",
          "price": "13,00 €",
          "desc": "",
          "meta": "(1, 3, 7)"
         },
         {
-         "name": "Hovädzí vývar s niťovkami/ bezlepkovou cestovinou a zeleninou",
+         "name": "Slepačí vývar s cestovinou a zeleninou",
          "price": "",
          "desc": "",
          "meta": "(1, 9)"
         },
         {
-         "name": "Bravčový steak, anglická zelenina, ryža/opekané zemiaky",
+         "name": "Bravčová kapsa plnená šunkou a syrom, ryža/americké zemiaky (pôvod mäsa: Poľsko)",
          "price": "7,90 €",
          "desc": "",
-         "meta": "(6)"
+         "meta": "(1, 7)"
         },
         {
-         "name": "Hubové rizoto s parmezánom",
+         "name": "Bryndzové halušky so slaninkou a cibuľkou",
          "price": "7,90 €",
          "desc": "",
-         "meta": "(7)"
+         "meta": "(1, 7)"
         },
         {
-         "name": "Bravčové slonie ucho, mastené zemiaky, tzatniki",
+         "name": "Bravčové slonie ucho, mastené zemiaky, tzatniki (pôvod mäsa: Slovensko)",
+         "price": "13,00 €",
+         "desc": "",
+         "meta": "(1, 3, 7)"
+        },
+        {
+         "name": "Slepačí vývar s cestovinou a zeleninou",
+         "price": "",
+         "desc": "",
+         "meta": "(1, 9)"
+        },
+        {
+         "name": "Kuracie rezeň v cornflakesoch, zemiaková kaša, čalamáda (pôvod mäsa: Poľsko)",
+         "price": "7,90 €",
+         "desc": "",
+         "meta": "(1, 3, 7)"
+        },
+        {
+         "name": "Šúľance s posypkou",
+         "price": "7,90 €",
+         "desc": "",
+         "meta": "(1, 3, 7)"
+        },
+        {
+         "name": "Bravčové slonie ucho, mastené zemiaky, tzatniki (pôvod mäsa: Slovensko)",
          "price": "13,00 €",
          "desc": "",
          "meta": "(1, 3, 7)"

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T08:04:56",
+ "generated_at": "2026-12-29T09:45:52",
  "city": "zilina",
  "city_name": "Žilina",
  "center": {
@@ -601,38 +601,38 @@
    "address": "Centrálna 2, 010 07 Žilina",
    "url": "https://moje-obedy.sk/menus/restaurant-skala.html",
    "days": {
-    "2026-12-28": {
-     "label": "Pondelok",
+    "2026-12-29": {
+     "label": "Utorok",
      "groups": [
       {
        "title": "Denné menu",
        "dishes": [
         {
-         "name": "Hydinový vývar s mäsom, zeleninou a rezancami",
+         "name": "Staročeská kulajda so strateným vajíčkom",
          "price": "2,90 €",
          "desc": "",
-         "meta": "(1, 3, 9)"
+         "meta": "(1, 7, 9)"
         },
         {
-         "name": "Brokolicový krém s chlebovými krutónmi",
+         "name": "Hydinový vývar so zeleninou a rezancami",
          "price": "1,90 €",
          "desc": "",
-         "meta": "(1, 7, 9)"
+         "meta": "(1, 9)"
         },
         {
-         "name": "Bravčová grilovaná panenka podávaná so smotanovou omáčkou zo sušených húb a potlačenými zemiakmi",
+         "name": "Maďarský hovädzí guláš podávaný s karlovarským knedlíkom",
+         "price": "8,90 €",
+         "desc": "",
+         "meta": "(1, 3, 7, 9)"
+        },
+        {
+         "name": "Grilované kuracie prsia zapekané so šunkou a syrom podávané s ½ ryžou a ½ hranolkami",
          "price": "8,90 €",
          "desc": "",
          "meta": "(1, 7, 9)"
         },
         {
-         "name": "Jemné rizoto s kuracím mäsom, karotkou a hráškom podávané so strúhaným syrom a uhorkovým šalátom",
-         "price": "8,90 €",
-         "desc": "",
-         "meta": "(7, 9)"
-        },
-        {
-         "name": "Bryndzové halušky podávané s opraženou slaninkou",
+         "name": "Čerstvé tagliatelle all´Cardinale s mandľami a bazalkou a mozzarellou",
          "price": "8,90 €",
          "desc": "",
          "meta": "(1, 3, 7, 9)"

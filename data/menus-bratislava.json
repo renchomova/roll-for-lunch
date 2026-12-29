@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T08:05:09",
+ "generated_at": "2026-12-29T09:46:04",
  "city": "bratislava",
  "city_name": "Bratislava",
  "center": {
@@ -1390,13 +1390,7 @@
          "meta": ""
         },
         {
-         "name": "varené zemiaky, tatárska omáčka",
-         "price": "7,80 €",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "ryža",
+         "name": "syr, kyslá uhorka",
          "price": "7,90 €",
          "desc": "",
          "meta": ""
@@ -1408,14 +1402,20 @@
          "meta": ""
         },
         {
+         "name": "varené zemiaky, tatárska omáčka",
+         "price": "8,40 €",
+         "desc": "",
+         "meta": ""
+        },
+        {
          "name": "zemiaková kaša, obloha",
          "price": "8,40 €",
          "desc": "",
          "meta": ""
         },
         {
-         "name": "zemiakový šalát",
-         "price": "9,70 €",
+         "name": "opekané zemiaky, obloha",
+         "price": "8,80 €",
          "desc": "",
          "meta": ""
         }

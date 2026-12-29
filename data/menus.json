@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T08:04:19",
+ "generated_at": "2026-12-29T09:45:16",
  "city": "kosice",
  "city_name": "Košice",
  "center": {
@@ -435,9 +435,9 @@
        "dishes": [
         {
          "name": "Slepačí vývar s koreňovou zeleninou, rezancami a petržlenovou vňaťou",
-         "price": "3,00€",
+         "price": "3,00 €",
          "desc": "",
-         "meta": "0,25l (1,3,9)"
+         "meta": "Polievka / 0,25l (1,3,9)"
         }
        ]
       },
@@ -446,21 +446,21 @@
        "dishes": [
         {
          "name": "Pečené kuracie stehno, dusená ryža, ovocný kompót, hydinový jus",
-         "price": "11,90€",
+         "price": "11,90 €",
          "desc": "",
-         "meta": "Hlavný chod 1 150g (9)"
+         "meta": "Hlavný chod 1 / 150g (9)"
         },
         {
          "name": "Vyprážaný syr gouda, varené zemiaky s maslom a petržlenovou vňaťou, tatárska omáčka",
-         "price": "10,90€",
+         "price": "10,90 €",
          "desc": "",
-         "meta": "Hlavný chod 2 230g (1,3,7,10)"
+         "meta": "Hlavný chod 2 / 230g (1,3,7,10)"
         },
         {
          "name": "Juhoamerický striploin steak, pečené zemiaky grenaille, omáčka zo zeleného korenia, grilovaná cuketa",
-         "price": "19,90€",
+         "price": "19,90 €",
          "desc": "",
-         "meta": "Hlavný chod 3 150g (7,9)"
+         "meta": "Hlavný chod 3 / 150g (7,9)"
         }
        ]
       }
@@ -475,9 +475,9 @@
        "dishes": [
         {
          "name": "Krémová cesnaková polievka s údeným syrom a bylinkovými krutónmi",
-         "price": "3,00€",
+         "price": "3,00 €",
          "desc": "",
-         "meta": "0,25l (1,7)"
+         "meta": "Polievka / 0,25l (1,7)"
         }
        ]
       },
@@ -486,21 +486,21 @@
        "dishes": [
         {
          "name": "Morčacie prsia, maslový kuskus s pečenou zeleninou, tymianový jus",
-         "price": "11,90€",
+         "price": "11,90 €",
          "desc": "",
-         "meta": "Hlavný chod 1 150g (1,7,9)"
+         "meta": "Hlavný chod 1 / 150g (1,7,9)"
         },
         {
          "name": "Vyprážaný syr gouda, varené zemiaky s maslom a petržlenovou vňaťou, tatárska omáčka",
-         "price": "10,90€",
+         "price": "10,90 €",
          "desc": "",
-         "meta": "Hlavný chod 2 230g (1,3,7,10)"
+         "meta": "Hlavný chod 2 / 230g (1,3,7,10)"
         },
         {
          "name": "Juhoamerický striploin steak, pečené zemiaky grenaille, omáčka zo zeleného korenia, grilovaná cuketa",
-         "price": "19,90€",
+         "price": "19,90 €",
          "desc": "",
-         "meta": "Hlavný chod 3 150g (7,9)"
+         "meta": "Hlavný chod 3 / 150g (7,9)"
         }
        ]
       }
@@ -515,9 +515,9 @@
        "dishes": [
         {
          "name": "Tradičná kyslá šošovicová polievka s údeným mäsom, smotanou a bobkovým listom",
-         "price": "3,00€",
+         "price": "3,00 €",
          "desc": "",
-         "meta": "0,25l (1,7)"
+         "meta": "Polievka / 0,25l (1,7)"
         }
        ]
       },
@@ -526,21 +526,21 @@
        "dishes": [
         {
          "name": "Hovädzie na červenom víne, zemiaková kaša, glazovaná šalotka, hovädzia šťava",
-         "price": "12,90€",
+         "price": "12,90 €",
          "desc": "",
-         "meta": "Hlavný chod 1 150g (7,9)"
+         "meta": "Hlavný chod 1 / 150g (7,9)"
         },
         {
          "name": "Vyprážaný syr gouda, varené zemiaky s maslom a petržlenovou vňaťou, tatárska omáčka",
-         "price": "10,90€",
+         "price": "10,90 €",
          "desc": "",
-         "meta": "Hlavný chod 2 230g (1,3,7,10)"
+         "meta": "Hlavný chod 2 / 230g (1,3,7,10)"
         },
         {
          "name": "Juhoamerický striploin steak, pečené zemiaky grenaille, omáčka zo zeleného korenia, grilovaná cuketa",
-         "price": "19,90€",
+         "price": "19,90 €",
          "desc": "",
-         "meta": "Hlavný chod 3 150g (7,9)"
+         "meta": "Hlavný chod 3 / 150g (7,9)"
         }
        ]
       }
@@ -582,7 +582,7 @@
      "note": ""
     }
    },
-   "weekly": null,
+   "weekly": false,
    "phone": "+421 903 653 636",
    "website": "https://www.kaviarenslavia.sk/chefs-special-menu/",
    "city": "kosice",
@@ -2481,23 +2481,17 @@
    "address": "Fejova 1, 040 01 Košice",
    "url": "https://moje-obedy.sk/menus/stara-sypka-kosice.html",
    "days": {
-    "2026-12-23": {
-     "label": "Streda",
+    "2026-12-29": {
+     "label": "Utorok",
      "groups": [
       {
        "title": "Denné menu",
        "dishes": [
         {
-         "name": "Minestrone (-)",
-         "price": "1,50 €",
+         "name": "Slepačí vývar s mäsom, zeleninou a rezancami",
+         "price": "1,90 €",
          "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "Kapustnica (-)",
-         "price": "3,90 €",
-         "desc": "",
-         "meta": ""
+         "meta": "(1, 3)"
         },
         {
          "name": "Bravčový čiernohorský rezeň z panenky, pučené zemiaky s cibuľkou, domáca tatárska omáčka",
@@ -2506,10 +2500,10 @@
          "meta": "(1, 3, 7, 10)"
         },
         {
-         "name": "Grilované kuracie rezance na omáčke quatro formaggi, dusená ryža, opekané zemiaky",
+         "name": "Kurací stroganov, dusená ryža, opekané zemiaky, domáca tatárska omáčka",
          "price": "8,90 €",
          "desc": "",
-         "meta": "(7)"
+         "meta": "(3, 7, 10)"
         },
         {
          "name": "Maďarský guláš, domáci kysnutý knedlík",
@@ -2518,10 +2512,10 @@
          "meta": "(1, 3, 7)"
         },
         {
-         "name": "Vyprážaný karfiol, varené zemiaky s maslom, domáca tatárska omáčka",
-         "price": "8,90 €",
+         "name": "Bryndzové halušky so smotanou a slaninkou",
+         "price": "8,20 €",
          "desc": "",
-         "meta": "(1, 3, 7, 10)"
+         "meta": "(1, 3, 7)"
         },
         {
          "name": "Vyprážaný syr s chrumkavými hranolkami a domácou tatárskou omáčkou",
@@ -2642,6 +2636,12 @@
        "dishes": [
         {
          "name": "Kurací Vývar",
+         "price": "2,00 €",
+         "desc": "",
+         "meta": "0,33"
+        },
+        {
+         "name": "Francúzska s Mušličkami",
          "price": "2,00 €",
          "desc": "",
          "meta": "0,33"
@@ -3905,7 +3905,7 @@
          "meta": ""
         },
         {
-         "name": "Mix menu: Chicken Curry 🌶🌶 / Butter Chicken + Mix Vegetable + Cuketa Veg+Daal Fry+ Rice +Naan",
+         "name": "Mix menu: Chicken Madras 🌶🌶 / Chicken Tikka Masala + Sweet Potato Curry + Rajma Masala+Daal Fry+ Rice +Naan",
          "price": "8,50 €",
          "desc": "",
          "meta": ""
@@ -3933,26 +3933,26 @@
    "phone": "+421 950 821 746",
    "hours": "Po–Ne 11:00–21:30",
    "days": {
-    "2027-01-04": {
-     "label": "Pondelok",
+    "2026-12-29": {
+     "label": "Utorok",
      "groups": [
       {
        "title": "Hlavné jedlá",
        "dishes": [
         {
-         "name": "Kuracie menu: Chicken curry ,rice,naan +Daal soup",
-         "price": "11,50 €",
-         "desc": "Chicken curry ,rice,naan",
-         "meta": ""
-        },
-        {
-         "name": "Vegetarianske menu: Rajmah masala+rice+naan+Daal soup",
+         "name": "Kuracie menu: Chicken tikka masala ,rice , naan plus veg soup",
          "price": "11,50 €",
          "desc": "",
          "meta": ""
         },
         {
-         "name": "Mix menu: Chicken curry+Rajmah masala+rice+naan+Daal Soup",
+         "name": "Vegetarianske menu: Chana Masala +rice+ naan+veg soup",
+         "price": "11,50 €",
+         "desc": "Authentic street-style flavors captured in a bowl - smoky, tangy, and deeply savory Chana Masala prepared with traditional precision.",
+         "meta": ""
+        },
+        {
+         "name": "Mix menu: Chicken tikka masala+channa masala +rice+naan+veg soup",
          "price": "11,50 €",
          "desc": "",
          "meta": ""
