@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T10:26:38",
+ "generated_at": "2026-12-29T08:05:09",
  "city": "bratislava",
  "city_name": "Bratislava",
  "center": {
@@ -439,50 +439,20 @@
    "address": "Malokarpatské námestie 2, 841 03 Bratislava",
    "url": "https://moje-obedy.sk/menus/vrsok-lamac.html",
    "days": {
-    "2026-12-22": {
-     "label": "Utorok",
+    "2026-12-28": {
+     "label": "Pondelok",
      "groups": [
       {
        "title": "Denné menu",
        "dishes": [
         {
-         "name": "Šošovicová na kyslo",
+         "name": "Šampiňónový krém s kôprom",
          "price": "",
          "desc": "",
          "meta": "(1, 7, 9)"
         },
         {
-         "name": "Bravčový Katúv šleh, hranolky",
-         "price": "",
-         "desc": "",
-         "meta": "(1, 7, 9)"
-        },
-        {
-         "name": "Vyprážané vykostené kuracie stehno, zemiaková kaša, listový šalát",
-         "price": "",
-         "desc": "",
-         "meta": "(1, 3, 7, 9)"
-        },
-        {
-         "name": "Vyprážaný bravčový rezeň, slovenský šalát",
-         "price": "",
-         "desc": "",
-         "meta": "(1, 3, 7, 9)"
-        },
-        {
-         "name": "Hrášková s mrveničkou",
-         "price": "",
-         "desc": "",
-         "meta": "(1, 3, 7, 9)"
-        },
-        {
-         "name": "Kuracie soté po čínsky, dusená ryža",
-         "price": "",
-         "desc": "",
-         "meta": "(1, 3, 7, 9)"
-        },
-        {
-         "name": "Hovädzie varené, kôprová omáčka, knedľa",
+         "name": "Kurací steak Broskyňa (šunka, syr), dusená ryža",
          "price": "",
          "desc": "",
          "meta": "(1, 7, 9)"
@@ -494,25 +464,37 @@
          "meta": "(1, 3, 7, 9)"
         },
         {
-         "name": "Kurací vývar",
-         "price": "",
-         "desc": "",
-         "meta": "(1, 7, 9)"
-        },
-        {
-         "name": "Vyprážaný Hermelín, varené zemiaky, tatárska omáčka",
+         "name": "Hrášková s cestovinou",
          "price": "",
          "desc": "",
          "meta": "(1, 3, 7, 9)"
         },
         {
-         "name": "Bravčové medailónky, omáčka zelené korenie, opekané zemiaky",
+         "name": "Hovädzí guláš, parená knedľa",
          "price": "",
          "desc": "",
          "meta": "(1, 7, 9)"
         },
         {
-         "name": "Vyprážaný bravčový rezeň, slovenský šalát",
+         "name": "Vyprážaný bravčový rezeň, dusená ryža, kyslé uhorky",
+         "price": "",
+         "desc": "",
+         "meta": "(1, 3, 7, 9)"
+        },
+        {
+         "name": "Lusková na kyslo",
+         "price": "",
+         "desc": "",
+         "meta": "(1, 7, 9)"
+        },
+        {
+         "name": "Kurací steak, šampiňónová smotanová omáčka, pečené zemiaky",
+         "price": "",
+         "desc": "",
+         "meta": "(1, 7, 9)"
+        },
+        {
+         "name": "Vyprážaný bravčový rezeň, dusená ryža, kyslé uhorky",
          "price": "",
          "desc": "",
          "meta": "(1, 3, 7, 9)"
@@ -539,35 +521,6 @@
    "address": "Sedlárska 6, 81101 Bratislava",
    "url": "https://menu.pravda.sk/denne-menu/bratislava",
    "days": {
-    "2026-12-28": {
-     "label": "Pondelok",
-     "groups": [
-      {
-       "title": "Polievky",
-       "dishes": [
-        {
-         "name": "Polievka: Karfiolová so zemiakmi",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "Kuracie krídla s pečenými zemiakmi, so smotanou, čalamáda",
-         "price": "",
-         "desc": "",
-         "meta": "1."
-        },
-        {
-         "name": "Vyprážaný syr, hranolky, tatárska omáčka",
-         "price": "",
-         "desc": "",
-         "meta": "2."
-        }
-       ]
-      }
-     ],
-     "note": ""
-    },
     "2026-12-29": {
      "label": "Utorok",
      "groups": [
@@ -672,52 +625,6 @@
    "address": "Námestie SNP 2, 81103 Bratislava",
    "url": "https://menu.pravda.sk/denne-menu/bratislava",
    "days": {
-    "2026-12-28": {
-     "label": "Pondelok",
-     "groups": [
-      {
-       "title": "Polievky",
-       "dishes": [
-        {
-         "name": "Polievka: Špenátová polievka s vajíčkom a krutónmi (1,3,7,12), 0,3l",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "Polievka: Slepačí vývar so zeleninou a rezancami (1,3,9), 0,3l",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        }
-       ]
-      },
-      {
-       "title": "Hlavné jedlá",
-       "dishes": [
-        {
-         "name": "I. Toskánske kuracie stehno s olivami, paradajkou a šalotkou, ryžou a listovým šalátom (7,12), 250g/200g",
-         "price": "10,99 €",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "II. Penne s kuracími prsiami, baby špenátom, lesnými hubami a ricottou (1,3,7,12), 320g",
-         "price": "10,99 €",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "Biznis menu: Vyprážaná aljašská treska v panko strúhanke s majonézovým šalátom a citrónom (1,3,4,7,12), 200g/200g",
-         "price": "15,99 €",
-         "desc": "",
-         "meta": ""
-        }
-       ]
-      }
-     ],
-     "note": ""
-    },
     "2026-12-29": {
      "label": "Utorok",
      "groups": [
@@ -931,59 +838,6 @@
    "address": "Námestie SNP, 81108 Bratislava",
    "url": "https://menu.pravda.sk/denne-menu/bratislava",
    "days": {
-    "2026-12-28": {
-     "label": "Pondelok",
-     "groups": [
-      {
-       "title": "Polievky",
-       "dishes": [
-        {
-         "name": "Paradajková polievka so syrom 0,3l/7/",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "1, Kurací perkelt 110g,domáce prílohové halušky 200g/1,3,7/",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "2, Bravčový Cordon Bleu 110g,zemiaková kaša 200g,zeleninový šalát/1,3,7/",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "3, Zeleninové rizoto so strúhaným syrom 300g,kyslá uhorka/7/",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "Denné ponuky bez polievky:",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "A, Segedínsky bravčový guláš 110g,parená knedľa 120g/1,3,7/",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "B, Kurací steak 110g,opekané zemiaky 200g,zeleninový šalát",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        }
-       ]
-      }
-     ],
-     "note": ""
-    },
     "2026-12-29": {
      "label": "Utorok",
      "groups": [
@@ -1166,23 +1020,6 @@
    "address": "Dunajská 2, 81108 Bratislava",
    "url": "https://menu.pravda.sk/denne-menu/bratislava",
    "days": {
-    "2026-12-28": {
-     "label": "Pondelok",
-     "groups": [
-      {
-       "title": "Polievky",
-       "dishes": [
-        {
-         "name": "Zatvorené -radi vás obslúžime v prevádzke Gastro u Jakuba",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        }
-       ]
-      }
-     ],
-     "note": ""
-    },
     "2026-12-29": {
      "label": "Utorok",
      "groups": [
@@ -1532,6 +1369,70 @@
    "lon": 17.1140239,
    "dist_km": 0.45,
    "hours": "Po–Pi 08:00–22:00; So 10:00–21:00"
+  },
+  {
+   "id": "menucka:santafe-od-prior-kamenne-namestie",
+   "source": "menu.pravda.sk (Menučka)",
+   "name": "SantaFe OD Prior Kamenné námestie",
+   "address": "Kamenné Námestie 1/A (OD Prešporok Bratislava, 1. poschodie), 811 08 Bratislava",
+   "url": "https://menu.pravda.sk/denne-menu/bratislava",
+   "days": {
+    "2026-12-29": {
+     "label": "Utorok",
+     "groups": [
+      {
+       "title": "Hlavné jedlá",
+       "dishes": [
+        {
+         "name": "Alebo Pepsi 0,33l cena k menu (bez menu 2,80€)",
+         "price": "1,50 €",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "varené zemiaky, tatárska omáčka",
+         "price": "7,80 €",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "ryža",
+         "price": "7,90 €",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "hranolky, obloha",
+         "price": "8,00 €",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "zemiaková kaša, obloha",
+         "price": "8,40 €",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "zemiakový šalát",
+         "price": "9,70 €",
+         "desc": "",
+         "meta": ""
+        }
+       ]
+      }
+     ],
+     "note": ""
+    }
+   },
+   "weekly": false,
+   "phone": "0911 705 024",
+   "email": "santafe.presporok@santafe.cz",
+   "website": "http://prior.santafe.sk",
+   "city": "bratislava",
+   "lat": 48.1454564,
+   "lon": 17.1143714,
+   "dist_km": 0.5
   }
  ]
 }
