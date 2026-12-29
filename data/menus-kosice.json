@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T09:45:16",
+ "generated_at": "2026-12-29T10:22:14",
  "city": "kosice",
  "city_name": "Košice",
  "center": {
@@ -435,9 +435,9 @@
        "dishes": [
         {
          "name": "Slepačí vývar s koreňovou zeleninou, rezancami a petržlenovou vňaťou",
-         "price": "3,00 €",
+         "price": "3,00€",
          "desc": "",
-         "meta": "Polievka / 0,25l (1,3,9)"
+         "meta": "0,25l (1,3,9)"
         }
        ]
       },
@@ -446,21 +446,21 @@
        "dishes": [
         {
          "name": "Pečené kuracie stehno, dusená ryža, ovocný kompót, hydinový jus",
-         "price": "11,90 €",
+         "price": "11,90€",
          "desc": "",
-         "meta": "Hlavný chod 1 / 150g (9)"
+         "meta": "Hlavný chod 1 150g (9)"
         },
         {
          "name": "Vyprážaný syr gouda, varené zemiaky s maslom a petržlenovou vňaťou, tatárska omáčka",
-         "price": "10,90 €",
+         "price": "10,90€",
          "desc": "",
-         "meta": "Hlavný chod 2 / 230g (1,3,7,10)"
+         "meta": "Hlavný chod 2 230g (1,3,7,10)"
         },
         {
          "name": "Juhoamerický striploin steak, pečené zemiaky grenaille, omáčka zo zeleného korenia, grilovaná cuketa",
-         "price": "19,90 €",
+         "price": "19,90€",
          "desc": "",
-         "meta": "Hlavný chod 3 / 150g (7,9)"
+         "meta": "Hlavný chod 3 150g (7,9)"
         }
        ]
       }
@@ -475,9 +475,9 @@
        "dishes": [
         {
          "name": "Krémová cesnaková polievka s údeným syrom a bylinkovými krutónmi",
-         "price": "3,00 €",
+         "price": "3,00€",
          "desc": "",
-         "meta": "Polievka / 0,25l (1,7)"
+         "meta": "0,25l (1,7)"
         }
        ]
       },
@@ -486,21 +486,21 @@
        "dishes": [
         {
          "name": "Morčacie prsia, maslový kuskus s pečenou zeleninou, tymianový jus",
-         "price": "11,90 €",
+         "price": "11,90€",
          "desc": "",
-         "meta": "Hlavný chod 1 / 150g (1,7,9)"
+         "meta": "Hlavný chod 1 150g (1,7,9)"
         },
         {
          "name": "Vyprážaný syr gouda, varené zemiaky s maslom a petržlenovou vňaťou, tatárska omáčka",
-         "price": "10,90 €",
+         "price": "10,90€",
          "desc": "",
-         "meta": "Hlavný chod 2 / 230g (1,3,7,10)"
+         "meta": "Hlavný chod 2 230g (1,3,7,10)"
         },
         {
          "name": "Juhoamerický striploin steak, pečené zemiaky grenaille, omáčka zo zeleného korenia, grilovaná cuketa",
-         "price": "19,90 €",
+         "price": "19,90€",
          "desc": "",
-         "meta": "Hlavný chod 3 / 150g (7,9)"
+         "meta": "Hlavný chod 3 150g (7,9)"
         }
        ]
       }
@@ -515,9 +515,9 @@
        "dishes": [
         {
          "name": "Tradičná kyslá šošovicová polievka s údeným mäsom, smotanou a bobkovým listom",
-         "price": "3,00 €",
+         "price": "3,00€",
          "desc": "",
-         "meta": "Polievka / 0,25l (1,7)"
+         "meta": "0,25l (1,7)"
         }
        ]
       },
@@ -526,21 +526,21 @@
        "dishes": [
         {
          "name": "Hovädzie na červenom víne, zemiaková kaša, glazovaná šalotka, hovädzia šťava",
-         "price": "12,90 €",
+         "price": "12,90€",
          "desc": "",
-         "meta": "Hlavný chod 1 / 150g (7,9)"
+         "meta": "Hlavný chod 1 150g (7,9)"
         },
         {
          "name": "Vyprážaný syr gouda, varené zemiaky s maslom a petržlenovou vňaťou, tatárska omáčka",
-         "price": "10,90 €",
+         "price": "10,90€",
          "desc": "",
-         "meta": "Hlavný chod 2 / 230g (1,3,7,10)"
+         "meta": "Hlavný chod 2 230g (1,3,7,10)"
         },
         {
          "name": "Juhoamerický striploin steak, pečené zemiaky grenaille, omáčka zo zeleného korenia, grilovaná cuketa",
-         "price": "19,90 €",
+         "price": "19,90€",
          "desc": "",
-         "meta": "Hlavný chod 3 / 150g (7,9)"
+         "meta": "Hlavný chod 3 150g (7,9)"
         }
        ]
       }
@@ -582,7 +582,7 @@
      "note": ""
     }
    },
-   "weekly": false,
+   "weekly": null,
    "phone": "+421 903 653 636",
    "website": "https://www.kaviarenslavia.sk/chefs-special-menu/",
    "city": "kosice",
@@ -2641,7 +2641,7 @@
          "meta": "0,33"
         },
         {
-         "name": "Francúzska s Mušličkami",
+         "name": "Francúzska s Cestovinou",
          "price": "2,00 €",
          "desc": "",
          "meta": "0,33"
