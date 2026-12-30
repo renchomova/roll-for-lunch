@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T10:22:34",
+ "generated_at": "2026-12-30T07:59:24",
  "city": "presov",
  "city_name": "Prešov",
  "center": {
@@ -100,88 +100,6 @@
    "lon": 21.2307641,
    "dist_km": 0.62,
    "hours": "Po–Št 09:00–22:00; Pi–So 09:00–23:00; Ne 09:00–22:00"
-  },
-  {
-   "id": "mo:dangelo",
-   "source": "moje-obedy.sk",
-   "name": "Ristorante D'Angelo",
-   "address": "Štúrova 3676/2, 080 01 Prešov",
-   "url": "https://moje-obedy.sk/menus/dangelo.html",
-   "days": {
-    "2026-12-23": {
-     "label": "Streda",
-     "groups": [
-      {
-       "title": "Denné menu",
-       "dishes": [
-        {
-         "name": "Morčací vývar",
-         "price": "2,50 €",
-         "desc": "",
-         "meta": "(1, 3, 7, 9)"
-        },
-        {
-         "name": "Hlivová",
-         "price": "3,50 €",
-         "desc": "",
-         "meta": "(7)"
-        },
-        {
-         "name": "Lasagne",
-         "price": "9 €",
-         "desc": "",
-         "meta": "(1, 4, 7)"
-        },
-        {
-         "name": "Trofie s krabím mäsom",
-         "price": "9 €",
-         "desc": "",
-         "meta": "(1)"
-        },
-        {
-         "name": "Penne s paradajkovou omáčkou",
-         "price": "6 €",
-         "desc": "",
-         "meta": "(1)"
-        },
-        {
-         "name": "Filet pražmy grilovaný",
-         "price": "15 €",
-         "desc": "",
-         "meta": "(4)"
-        },
-        {
-         "name": "Morčacia rolada",
-         "price": "10 €",
-         "desc": "",
-         "meta": "(1, 7)"
-        },
-        {
-         "name": "Prírodné bravčové na hríboch",
-         "price": "10 €",
-         "desc": "",
-         "meta": "(1, 7)"
-        },
-        {
-         "name": "Zapekané zemiaky a šalát",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        }
-       ]
-      }
-     ],
-     "note": ""
-    }
-   },
-   "weekly": false,
-   "phone": "+421919268294",
-   "website": "https://www.facebook.com/ristorantedangelo/?locale=sk_SK",
-   "city": "presov",
-   "lat": 48.9862829,
-   "lon": 21.2457769,
-   "dist_km": 1.44,
-   "hours": "Ut–So 11:00–21:00"
   },
   {
    "id": "mo:diktator",
@@ -2474,14 +2392,14 @@
    "website": "https://www.restauraciasoraya.sk/",
    "phone": "+421 907 88 57 53",
    "days": {
-    "2026-12-29": {
-     "label": "Utorok",
+    "2026-12-30": {
+     "label": "Streda",
      "groups": [
       {
        "title": "Polievky",
        "dishes": [
         {
-         "name": "Slepačí vývar s domácimi rezancami",
+         "name": "Hovädzí vývar s haluškami",
          "price": "0,90 €",
          "desc": "",
          "meta": "0,33l A:1,3,9"
@@ -2492,16 +2410,16 @@
        "title": "Hlavné jedlo",
        "dishes": [
         {
-         "name": "Kuracie prsia, volské oko, ryža - zemiakové hranolky",
+         "name": "Kurací stroganov, ryža a zemiakové plátky",
          "price": "6,40 €",
          "desc": "",
-         "meta": "120g/200g A:3"
+         "meta": "120g/200g A:7"
         },
         {
-         "name": "Hovädzí maďarský guláš, knedle",
-         "price": "7,99 €",
+         "name": "Zemiaky na kyslo, fašírka, chlieb",
+         "price": "6,40 €",
          "desc": "",
-         "meta": "120g/200g A:1,3,7"
+         "meta": "200g/120g A:1,3,7"
         }
        ]
       },
@@ -2509,10 +2427,66 @@
        "title": "Bezmäsité jedlo",
        "dishes": [
         {
-         "name": "Bryndzové halušky",
-         "price": "6,60 €",
+         "name": "Buchty na pare so slivkovým lekvárom",
+         "price": "6,40 €",
          "desc": "",
-         "meta": "400g A:1,3,7"
+         "meta": "300g A:1,3,7"
+        }
+       ]
+      },
+      {
+       "title": "Múčnik",
+       "dishes": [
+        {
+         "name": "Domáca štrúdľa",
+         "price": "3,10 €",
+         "desc": "",
+         "meta": "1 ks A:1,3,7"
+        },
+        {
+         "name": "Broskyňový pohár s gaštanovým pyré",
+         "price": "3,10 €",
+         "desc": "",
+         "meta": "1 ks A:7"
+        }
+       ]
+      }
+     ],
+     "note": ""
+    },
+    "2026-12-31": {
+     "label": "Štvrtok",
+     "groups": [
+      {
+       "title": "Polievky",
+       "dishes": [
+        {
+         "name": "Cesnaková s opraženou žemľou a syrom",
+         "price": "0,90 €",
+         "desc": "",
+         "meta": "0,33l A:1,3,7,12"
+        }
+       ]
+      },
+      {
+       "title": "Hlavné jedlo",
+       "dishes": [
+        {
+         "name": "Kuracie medailónky na zelenej fazuľke, ryža a zemiakové hranolky",
+         "price": "6,40 €",
+         "desc": "",
+         "meta": "120g/200g A:7"
+        }
+       ]
+      },
+      {
+       "title": "Bezmäsité jedlo",
+       "dishes": [
+        {
+         "name": "Vyprážaný syr, varené zemiaky, tatárska omáčka",
+         "price": "6,10 €",
+         "desc": "",
+         "meta": "100g/200g A:1,3,7"
         }
        ]
       },
@@ -2549,47 +2523,6 @@
    "address": "Na Tablách 1, 08006 Prešov",
    "url": "https://menu.pravda.sk/denne-menu/presov",
    "days": {
-    "2026-12-29": {
-     "label": "Utorok",
-     "groups": [
-      {
-       "title": "Hlavné jedlá",
-       "dishes": [
-        {
-         "name": "Polievka: Guľášová s chlebom (0,4 l)",
-         "price": "2,60 €",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "➊ Pečená krkovička s červenou kapustou, parená knedľa (350 g)",
-         "price": "8,20 €",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "➋ Bryndzové halušky so slaninkou (350 g)",
-         "price": "8,20 €",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "➌ Cestoviny chow mein s kúskami hovädzej sviečkovice (350 g)",
-         "price": "10,90 €",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "Dezert: Anglický krém s karamelizovanými jablkami (80 g)",
-         "price": "3,10 €",
-         "desc": "",
-         "meta": ""
-        }
-       ]
-      }
-     ],
-     "note": ""
-    },
     "2026-12-30": {
      "label": "Streda",
      "groups": [

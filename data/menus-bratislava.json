@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T10:23:03",
+ "generated_at": "2026-12-30T07:59:57",
  "city": "bratislava",
  "city_name": "Bratislava",
  "center": {
@@ -439,8 +439,8 @@
    "address": "Malokarpatské námestie 2, 841 03 Bratislava",
    "url": "https://moje-obedy.sk/menus/vrsok-lamac.html",
    "days": {
-    "2026-12-28": {
-     "label": "Pondelok",
+    "2026-12-29": {
+     "label": "Utorok",
      "groups": [
       {
        "title": "Denné menu",
@@ -521,35 +521,6 @@
    "address": "Sedlárska 6, 81101 Bratislava",
    "url": "https://menu.pravda.sk/denne-menu/bratislava",
    "days": {
-    "2026-12-29": {
-     "label": "Utorok",
-     "groups": [
-      {
-       "title": "Polievky",
-       "dishes": [
-        {
-         "name": "Polievka: Hrachová s klobásou",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "Gnocchi s kuracím mäsom a zeleninou",
-         "price": "",
-         "desc": "",
-         "meta": "1."
-        },
-        {
-         "name": "Grilovaný encián s brusnicovou omáčkou a varenými zemiakmi",
-         "price": "",
-         "desc": "",
-         "meta": "2."
-        }
-       ]
-      }
-     ],
-     "note": ""
-    },
     "2026-12-30": {
      "label": "Streda",
      "groups": [
@@ -625,52 +596,6 @@
    "address": "Námestie SNP 2, 81103 Bratislava",
    "url": "https://menu.pravda.sk/denne-menu/bratislava",
    "days": {
-    "2026-12-29": {
-     "label": "Utorok",
-     "groups": [
-      {
-       "title": "Polievky",
-       "dishes": [
-        {
-         "name": "Polievka: Tom Yum polievka s ryžovými rezancami (6), 0,3l",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "Polievka: Slepačí vývar so zeleninou a rezancami (1,3,9), 0,3l",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        }
-       ]
-      },
-      {
-       "title": "Hlavné jedlá",
-       "dishes": [
-        {
-         "name": "I. Poľovnícky divinový guláš zo srnca a jeleňa na tymiane s parenou knedľou a brusnicami (1,3,7,12), 150g/150g",
-         "price": "10,99 €",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "II. Kurací wrap so zeleninou, syrom a bylinkovým dressingom v tortilla placke, hranolky a kečup (1,3,7,12), 270g/150g",
-         "price": "10,99 €",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "Biznis menu: Vyprážaná aljašská treska v panko strúhanke s majonézovým šalátom a citrónom (1,3,4,7,12), 200g/200g",
-         "price": "15,99 €",
-         "desc": "",
-         "meta": ""
-        }
-       ]
-      }
-     ],
-     "note": ""
-    },
     "2026-12-30": {
      "label": "Streda",
      "groups": [
@@ -838,59 +763,6 @@
    "address": "Námestie SNP, 81108 Bratislava",
    "url": "https://menu.pravda.sk/denne-menu/bratislava",
    "days": {
-    "2026-12-29": {
-     "label": "Utorok",
-     "groups": [
-      {
-       "title": "Polievky",
-       "dishes": [
-        {
-         "name": "Zemiaková polievka na kyslo 0,3l/7/",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "1, Bratislavské bravčové karé 110g,cestovina 200g/1,3,7/",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "2, Kurací rezeň v syrovom cestíčku 110g,varené zemiaky 200g,zeleninový šalát/1,3,7/",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "3, Dusený špenát 200g varené zemiaky 200g,volské oko 2ks/3,7/",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "Denné ponuky bez polievky:",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "A, Plnená paprika v paradajkovej omáčke 130g,varené zemiaky 200g alebo parená knedľa 120g/1,3,7/",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "B, Hovädzie varené v kôprovej omáčke 120g,parená knedľa 120g/1,3,7/",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        }
-       ]
-      }
-     ],
-     "note": ""
-    },
     "2026-12-30": {
      "label": "Streda",
      "groups": [
@@ -1020,23 +892,6 @@
    "address": "Dunajská 2, 81108 Bratislava",
    "url": "https://menu.pravda.sk/denne-menu/bratislava",
    "days": {
-    "2026-12-29": {
-     "label": "Utorok",
-     "groups": [
-      {
-       "title": "Polievky",
-       "dishes": [
-        {
-         "name": "Zatvorené-radi vás obslúžime v prevádzke Gastro u Jakuba",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        }
-       ]
-      }
-     ],
-     "note": ""
-    },
     "2026-12-30": {
      "label": "Streda",
      "groups": [
@@ -1369,70 +1224,6 @@
    "lon": 17.1140239,
    "dist_km": 0.45,
    "hours": "Po–Pi 08:00–22:00; So 10:00–21:00"
-  },
-  {
-   "id": "menucka:santafe-od-prior-kamenne-namestie",
-   "source": "menu.pravda.sk (Menučka)",
-   "name": "SantaFe OD Prior Kamenné námestie",
-   "address": "Kamenné Námestie 1/A (OD Prešporok Bratislava, 1. poschodie), 811 08 Bratislava",
-   "url": "https://menu.pravda.sk/denne-menu/bratislava",
-   "days": {
-    "2026-12-29": {
-     "label": "Utorok",
-     "groups": [
-      {
-       "title": "Hlavné jedlá",
-       "dishes": [
-        {
-         "name": "Alebo Pepsi 0,33l cena k menu (bez menu 2,80€)",
-         "price": "1,50 €",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "syr, kyslá uhorka",
-         "price": "7,90 €",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "hranolky, obloha",
-         "price": "8,00 €",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "varené zemiaky, tatárska omáčka",
-         "price": "8,40 €",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "zemiaková kaša, obloha",
-         "price": "8,40 €",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "opekané zemiaky, obloha",
-         "price": "8,80 €",
-         "desc": "",
-         "meta": ""
-        }
-       ]
-      }
-     ],
-     "note": ""
-    }
-   },
-   "weekly": false,
-   "phone": "0911 705 024",
-   "email": "santafe.presporok@santafe.cz",
-   "website": "http://prior.santafe.sk",
-   "city": "bratislava",
-   "lat": 48.1454564,
-   "lon": 17.1143714,
-   "dist_km": 0.5
   }
  ]
 }

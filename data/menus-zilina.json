@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T10:22:50",
+ "generated_at": "2026-12-30T07:59:42",
  "city": "zilina",
  "city_name": "Žilina",
  "center": {
@@ -784,62 +784,6 @@
          "price": "11,00 €",
          "desc": "",
          "meta": "(1, 3, 7)"
-        },
-        {
-         "name": "Dezert: podľa dennej ponuky",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        }
-       ]
-      }
-     ],
-     "note": ""
-    },
-    "2026-12-29": {
-     "label": "Utorok",
-     "groups": [
-      {
-       "title": "Polievky",
-       "dishes": [
-        {
-         "name": "Polievka:",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "Slepačí vývar s mäsom, zeleninou a rezancami 0,25",
-         "price": "",
-         "desc": "",
-         "meta": "",
-         "allergens": "1,3,9"
-        },
-        {
-         "name": "Hlavné jedlá:",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "Hovädzie medajlónky, dijon omáčka, pečené zemiaky 11,50 € 150/400",
-         "price": "",
-         "desc": "",
-         "meta": "1.",
-         "allergens": "7,10"
-        },
-        {
-         "name": "Bravčové soté z panenky s wok zeleninou, ryža 12,00 € 130/400",
-         "price": "",
-         "desc": "",
-         "meta": "2."
-        },
-        {
-         "name": "Pestrý zeleninový šalát s grilovaným syrom halloumi, bylinkový dip 11,00 € 350",
-         "price": "",
-         "desc": "",
-         "meta": "3.",
-         "allergens": "1,7"
         },
         {
          "name": "Dezert: podľa dennej ponuky",
@@ -2020,62 +1964,6 @@
    "address": "Jozefa Vuruma 145/5, 0101 Žilina",
    "url": "https://menu.pravda.sk/denne-menu/zilina",
    "days": {
-    "2026-12-29": {
-     "label": "Utorok",
-     "groups": [
-      {
-       "title": "Polievky",
-       "dishes": [
-        {
-         "name": "Zeleninová s mrveničkou /1,3,7/",
-         "price": "",
-         "desc": "",
-         "meta": "0,3l"
-        }
-       ]
-      },
-      {
-       "title": "Hlavné jedlá",
-       "dishes": [
-        {
-         "name": "/160g Kuracie prsia v parmezánovom cestíčku, zemiakové pyré a šalátik /1,3,7/",
-         "price": "8,90 €",
-         "desc": "",
-         "meta": "1.",
-         "weight": "150 g"
-        },
-        {
-         "name": "/160g Caesar Burger /hov.m., ľadový šalát, caesasr dressing, slaninka, parmezán/ hranolky a tatárska omáčka /1,3,7,11/",
-         "price": "10,50 €",
-         "desc": "",
-         "meta": "2.",
-         "weight": "220 g"
-        },
-        {
-         "name": "/160g Bravčový perkelt s maslovými haluškami, ozdobený smotanou / 1,3,7/",
-         "price": "8,50 €",
-         "desc": "",
-         "meta": "3.",
-         "weight": "150 g"
-        },
-        {
-         "name": "Rizoto Ricardo /kur.prsia, zelenina, smotana, bazalkové pesto, parmezán/ /7,8,12/",
-         "price": "8,90 €",
-         "desc": "",
-         "meta": "4. 380g"
-        },
-        {
-         "name": "Pizza Prosciutto /Margherita + šunka/ /1,3,7/",
-         "price": "8,90 €",
-         "desc": "",
-         "meta": "5.",
-         "weight": "400 g"
-        }
-       ]
-      }
-     ],
-     "note": ""
-    },
     "2026-12-30": {
      "label": "Streda",
      "groups": [
@@ -2182,58 +2070,6 @@
    "address": "Horný Val 13/27, 010 01 Žilina",
    "url": "https://menu.pravda.sk/denne-menu/zilina",
    "days": {
-    "2026-12-29": {
-     "label": "Utorok",
-     "groups": [
-      {
-       "title": "Polievky",
-       "dishes": [
-        {
-         "name": "Polievka: Paradajková s bazalkovým pestom /8/",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        }
-       ]
-      },
-      {
-       "title": "Hlavné jedlá",
-       "dishes": [
-        {
-         "name": "/160g Kuracie prsia zapekané so šunkou a syrom, domáca omáčka, ryža a hranolky",
-         "price": "8,90 €",
-         "desc": "",
-         "meta": "1.",
-         "weight": "150 g",
-         "allergens": "7"
-        },
-        {
-         "name": "Teriyaki Beef Bowl /hov.roštenka, čierna ryža, edamame, mrkva, avokádo, smažená cibuľka, sezam, koriander, teriyaki majonéza/ /1,3,11/",
-         "price": "10,90 €",
-         "desc": "",
-         "meta": "2. 350g"
-        },
-        {
-         "name": "/160g Bravčová panenka na syrovej omáčke, pečené baby zemiaky v šupke",
-         "price": "9,50 €",
-         "desc": "",
-         "meta": "3.",
-         "weight": "150 g",
-         "allergens": "7"
-        },
-        {
-         "name": "/220g Grilovaný syr Halloumi na krémovom šafránovom rizotku",
-         "price": "9,20 €",
-         "desc": "",
-         "meta": "4.",
-         "weight": "120 g",
-         "allergens": "7"
-        }
-       ]
-      }
-     ],
-     "note": ""
-    },
     "2026-12-30": {
      "label": "Streda",
      "groups": [
@@ -2339,23 +2175,6 @@
    "address": "Zavodská cesta 2961/12, 01305 Žilina",
    "url": "https://menu.pravda.sk/denne-menu/zilina",
    "days": {
-    "2026-12-29": {
-     "label": "Utorok",
-     "groups": [
-      {
-       "title": "Polievky",
-       "dishes": [
-        {
-         "name": "Zatvorené",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        }
-       ]
-      }
-     ],
-     "note": ""
-    },
     "2026-12-30": {
      "label": "Streda",
      "groups": [
@@ -2424,58 +2243,6 @@
    "address": "Hlinská 14, 01001 Žilina",
    "url": "https://menu.pravda.sk/denne-menu/zilina",
    "days": {
-    "2026-12-29": {
-     "label": "Utorok",
-     "groups": [
-      {
-       "title": "Polievky",
-       "dishes": [
-        {
-         "name": "Francúzska polievka s cestovinou/1,3,9",
-         "price": "",
-         "desc": "",
-         "meta": "0,33 l"
-        },
-        {
-         "name": "Slepačí vývar so zeleninou a rezancami /1,3,9",
-         "price": "",
-         "desc": "",
-         "meta": "0,33 l"
-        }
-       ]
-      },
-      {
-       "title": "Hlavné jedlá",
-       "dishes": [
-        {
-         "name": "Maďarský guláš, domáca parená knedľa /1,3,7,9",
-         "price": "8,50 €",
-         "desc": "",
-         "meta": "1. 150g"
-        },
-        {
-         "name": "Bravčový rezeň v pivnom cestíčku, varené zemiaky, uhorkový šalát /1,3,7",
-         "price": "8,40 €",
-         "desc": "",
-         "meta": "2. 150g"
-        },
-        {
-         "name": "* Zeleninové rizoto s morčacím mäsom a strúhaným syrom, zaváraná cvikla/7,9,12",
-         "price": "8,40 €",
-         "desc": "",
-         "meta": "3. 400g"
-        },
-        {
-         "name": "* Menu Pizza šunková s kukuricou /parad. drť, eidam, mozzarela, šunka, kukurica /1,7,12",
-         "price": "8,70 €",
-         "desc": "",
-         "meta": "4. 540g"
-        }
-       ]
-      }
-     ],
-     "note": ""
-    },
     "2026-12-30": {
      "label": "Streda",
      "groups": [
@@ -2579,18 +2346,12 @@
    "address": "Poľná 3279/17, 010 01 Žilina",
    "url": "https://menu.pravda.sk/denne-menu/zilina",
    "days": {
-    "2026-12-29": {
-     "label": "Utorok",
+    "2026-12-30": {
+     "label": "Streda",
      "groups": [
       {
        "title": "Polievky",
        "dishes": [
-        {
-         "name": "POLIEVKA v cene denného menu",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
         {
          "name": "POLIEVKA:",
          "price": "",
@@ -2598,25 +2359,13 @@
          "meta": ""
         },
         {
-         "name": "krajina pôvodu:",
+         "name": "krajina pôvodu: Slovensko",
          "price": "",
          "desc": "",
          "meta": "0,25l A: 1,3,7,9,12"
         },
         {
-         "name": "ŠOŠOVICOVÁ S ÚDENINOU, KOREŇOVOU ZELENINOU",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "A ZEMIAKMI",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "pečivo",
+         "name": "VÝVAROVÁ SO ZELENINOU, TRHANÝM MÄSOM A REZANCAMI, petržlenová vňať",
          "price": "",
          "desc": "",
          "meta": ""
@@ -2628,20 +2377,19 @@
          "meta": ""
         },
         {
-         "name": "/250g krajina pôvodu:",
+         "name": "krajina pôvodu:",
          "price": "",
          "desc": "",
-         "meta": "A: 7,9,10,12",
-         "weight": "120 g"
+         "meta": "380g A: 1,3,7,12"
         },
         {
-         "name": "PARADAJKOVÉ RISOTTO S GRILOVANÝM",
+         "name": "SPAGHETTI ALLA CARBONARA",
          "price": "",
          "desc": "",
          "meta": ""
         },
         {
-         "name": "SYROM HALLOUMI V BAZALKOVOM PESTE",
+         "name": "žĺtko, smotana, vypečená slanina, čerstvá petržlenová vňať",
          "price": "",
          "desc": "",
          "meta": ""
@@ -2653,14 +2401,20 @@
          "meta": ""
         },
         {
-         "name": "/200g krajina pôvodu: Slovensko",
+         "name": "/180g krajina pôvodu: Slovensko",
          "price": "",
          "desc": "",
-         "meta": "A: 7,9,12",
+         "meta": "A: 7,10,12",
          "weight": "160 g"
         },
         {
-         "name": "KURACIE PRSIA PLNENÉ ŠUNKOU A SYROM GOUDA",
+         "name": "VYKOSTENÉ KURACIE STEHNÁ NA MEDOVO",
+         "price": "",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "HORČICOVEJ OMÁČKE",
          "price": "",
          "desc": "",
          "meta": ""
@@ -2672,20 +2426,14 @@
          "meta": ""
         },
         {
-         "name": "/200g krajina pôvodu: Slovensko",
+         "name": "/180g krajina pôvodu: Slovensko",
          "price": "",
          "desc": "",
          "meta": "A: 1,3,7,10,12",
          "weight": "160 g"
         },
         {
-         "name": "PEČENÉ BRAVČOVÉ MÄSO",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "NA STRAPAČKÁCH S KYSLOU KAPUSTOU",
+         "name": "PEČENÉ BRAVČOVÉ VÝPEČKY NA ČIERNOM PIVE",
          "price": "",
          "desc": "",
          "meta": ""
@@ -2697,16 +2445,10 @@
          "meta": ""
         },
         {
-         "name": "krajina pôvodu:Slovensko",
+         "name": "krajina pôvodu:",
          "price": "",
          "desc": "",
-         "meta": "400g A: 1,7,12"
-        },
-        {
-         "name": "PIZZA",
-         "price": "",
-         "desc": "",
-         "meta": ""
+         "meta": "400g A: 1,7,8,12"
         }
        ]
       },
@@ -2714,26 +2456,26 @@
        "title": "Hlavné jedlá",
        "dishes": [
         {
-         "name": "Arborio ryža, biele víno, maslo, parmezán, rukola",
-         "price": "9,90 €",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "bylinková omáčka, zemiakovo-batátové pyré, uhorkový šalát",
+         "name": "syr parmezán",
          "price": "9,70 €",
          "desc": "",
          "meta": ""
         },
         {
-         "name": "vypečená domáca slanina, mladá cibuľka",
+         "name": "cuketová ryža, restovaná baby mrkva",
          "price": "9,70 €",
          "desc": "",
          "meta": ""
         },
         {
-         "name": "/paradajkový základ, saláma, údený syr, kukurica",
-         "price": "9,30 €",
+         "name": "restovaná tarhoňa s pórom, nakladaná cvikla s chrenom",
+         "price": "9,60 €",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "/paradajkový základ, mortadella, straciatella burrata, mozzarella, bazalkové pesto a pistácie",
+         "price": "9,60 €",
          "desc": "",
          "meta": ""
         }
