@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T10:17:27",
+ "generated_at": "2026-12-31T08:02:43",
  "city": "presov",
  "city_name": "Prešov",
  "center": {
@@ -2392,68 +2392,6 @@
    "website": "https://www.restauraciasoraya.sk/",
    "phone": "+421 907 88 57 53",
    "days": {
-    "2026-12-30": {
-     "label": "Streda",
-     "groups": [
-      {
-       "title": "Polievky",
-       "dishes": [
-        {
-         "name": "Hovädzí vývar s haluškami",
-         "price": "0,90 €",
-         "desc": "",
-         "meta": "0,33l A:1,3,9"
-        }
-       ]
-      },
-      {
-       "title": "Hlavné jedlo",
-       "dishes": [
-        {
-         "name": "Kurací stroganov, ryža a zemiakové plátky",
-         "price": "6,40 €",
-         "desc": "",
-         "meta": "120g/200g A:7"
-        },
-        {
-         "name": "Zemiaky na kyslo, fašírka, chlieb",
-         "price": "6,40 €",
-         "desc": "",
-         "meta": "200g/120g A:1,3,7"
-        }
-       ]
-      },
-      {
-       "title": "Bezmäsité jedlo",
-       "dishes": [
-        {
-         "name": "Buchty na pare so slivkovým lekvárom",
-         "price": "6,40 €",
-         "desc": "",
-         "meta": "300g A:1,3,7"
-        }
-       ]
-      },
-      {
-       "title": "Múčnik",
-       "dishes": [
-        {
-         "name": "Domáca štrúdľa",
-         "price": "3,10 €",
-         "desc": "",
-         "meta": "1 ks A:1,3,7"
-        },
-        {
-         "name": "Broskyňový pohár s gaštanovým pyré",
-         "price": "3,10 €",
-         "desc": "",
-         "meta": "1 ks A:7"
-        }
-       ]
-      }
-     ],
-     "note": ""
-    },
     "2026-12-31": {
      "label": "Štvrtok",
      "groups": [
@@ -2472,10 +2410,16 @@
        "title": "Hlavné jedlo",
        "dishes": [
         {
-         "name": "Kuracie medailónky na zelenej fazuľke, ryža a zemiakové hranolky",
+         "name": "Bravčové soté s hráškom, ryža a zemiakové hranolky",
          "price": "6,40 €",
          "desc": "",
-         "meta": "120g/200g A:7"
+         "meta": "120g/200g A:1,10"
+        },
+        {
+         "name": "Vyprážaný kurací rezeň, zemiaková kaša, kyslá uhorka",
+         "price": "6,40 €",
+         "desc": "",
+         "meta": "120g/200g A:1,3,7"
         }
        ]
       },
@@ -2523,47 +2467,6 @@
    "address": "Na Tablách 1, 08006 Prešov",
    "url": "https://menu.pravda.sk/denne-menu/presov",
    "days": {
-    "2026-12-30": {
-     "label": "Streda",
-     "groups": [
-      {
-       "title": "Hlavné jedlá",
-       "dishes": [
-        {
-         "name": "Polievka: Hovädzí vývar s rezancami a zeleninou (0,4 l)",
-         "price": "2,60 €",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "➊ Bravčové medailóniky na červenej fazuli s volským okom a zemiakmi (350 g)",
-         "price": "8,20 €",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "➋ Rybacie fašírky s cuketovými plackami a kôprovým dipom (350 g)",
-         "price": "8,20 €",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "➌ Cestoviny chow mein s kúskami hovädzej sviečkovice (350 g)",
-         "price": "10,90 €",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "Dezert: Anglický krém s karamelizovanými jablkami (80 g)",
-         "price": "3,10 €",
-         "desc": "",
-         "meta": ""
-        }
-       ]
-      }
-     ],
-     "note": ""
-    },
     "2026-12-31": {
      "label": "Štvrtok",
      "groups": [
