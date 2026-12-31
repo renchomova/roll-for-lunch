@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T08:02:23",
+ "generated_at": "2026-12-31T09:44:42",
  "city": "kosice",
  "city_name": "Košice",
  "center": {
@@ -2660,13 +2660,13 @@
        "dishes": [
         {
          "name": "Šťavnaté kuracie prsia so zeleninou, ryža",
-         "price": "7,90 €",
+         "price": "9,70 €",
          "desc": "",
          "meta": "130 g / 150 g, alergény 1, 7, 9, 10"
         },
         {
          "name": "Zapekaná zelenina, zeleninový šalát",
-         "price": "7,90 €",
+         "price": "9,70 €",
          "desc": "",
          "meta": "130 g / 150 g, alergény 1, 3, 7"
         }
@@ -2694,13 +2694,13 @@
        "dishes": [
         {
          "name": "Bravčová kapsa (kápia, šunka, syr), 1/2 ryža, 1/2 hranolky",
-         "price": "7,90 €",
+         "price": "9,70 €",
          "desc": "",
          "meta": "130 g / 150 g, alergény 1, 9, 10"
         },
         {
          "name": "Hubové rizoto, zeleninový šalát",
-         "price": "7,90 €",
+         "price": "9,70 €",
          "desc": "",
          "meta": "300 g, alergény 1, 9"
         }
@@ -2728,13 +2728,13 @@
        "dishes": [
         {
          "name": "Chrumkavé pečené stehno, ryža",
-         "price": "7,90 €",
+         "price": "9,70 €",
          "desc": "",
          "meta": "130 g / 150 g, alergény 1, 3, 9"
         },
         {
          "name": "Špenátové noky, šunkovo-syrová omáčka",
-         "price": "7,90 €",
+         "price": "9,70 €",
          "desc": "",
          "meta": "300 g, alergény 1, 3, 7"
         }
@@ -2762,7 +2762,19 @@
        "dishes": [
         {
          "name": "Fašírka, varené zemiaky",
-         "price": "7,90 €",
+         "price": "9,70 €",
+         "desc": "",
+         "meta": "130 g / 150 g, alergény 1, 3, 7, 9, 10"
+        },
+        {
+         "name": "Segedínsky guláš, domáca kysnutá knedľa",
+         "price": "9,70 €",
+         "desc": "",
+         "meta": "300 g, alergény 1, 3, 4"
+        },
+        {
+         "name": "Udená krkovička, kyslá kapusta, domáca kysnutá knedľa",
+         "price": "9,70 €",
          "desc": "",
          "meta": "130 g / 150 g, alergény 1, 3, 7, 9, 10"
         }
@@ -3695,28 +3707,28 @@
    "phone": "+421 950 821 746",
    "hours": "Po–Ne 11:00–21:30",
    "days": {
-    "2027-01-06": {
-     "label": "Streda",
+    "2026-12-31": {
+     "label": "Štvrtok",
      "groups": [
       {
        "title": "Hlavné jedlá",
        "dishes": [
         {
-         "name": "Kuracie menu: Chicken malwani ,rice , naan +tomato soup",
+         "name": "Kuracie menu: Butter Chicken + Rice + Naan+Spinach Soup",
          "price": "11,50 €",
-         "desc": "Chicken malwani ,rice , naan plus tomato soup",
+         "desc": "Spinach Soup (with option) Weight: 450g",
          "meta": ""
         },
         {
-         "name": "Vegetarianske menu: Gobhi mutter, rice , naan plus tomato soup",
+         "name": "Vegetarianske menu: Mix Veg + Rice + Naan+Spinach soup",
          "price": "11,50 €",
-         "desc": "",
+         "desc": "Weight: 450g",
          "meta": ""
         },
         {
-         "name": "Mix menu: Chicken malwani,Gobhi mutter ,rice ,naan plus tomato soup",
+         "name": "Mix menu: Butter Chicken + Mix Veg + Rice + Naan+Spinach Soup",
          "price": "11,50 €",
-         "desc": "",
+         "desc": "Weight: 450g",
          "meta": ""
         }
        ]
