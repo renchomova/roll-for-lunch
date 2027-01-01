@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T10:18:57",
+ "generated_at": "2027-01-01T08:07:11",
  "city": "zilina",
  "city_name": "Žilina",
  "center": {
@@ -14,13 +14,19 @@
    "address": "Poštová 1, 010 08 Žilina",
    "url": "https://moje-obedy.sk/menus/kantina-postova.html",
    "days": {
-    "2026-12-02": {
+    "2027-01-04": {
      "label": "Pondelok",
      "groups": [
       {
        "title": "Polievky",
        "dishes": [
         {
+         "name": "Hubová s mrveničkou",
+         "price": "",
+         "desc": "",
+         "meta": "A:1"
+        },
+        {
          "name": "Domáci kurací vývar s mäsom a rezancami",
          "price": "",
          "desc": "",
@@ -32,41 +38,53 @@
        "title": "Hlavné jedlá",
        "dishes": [
         {
-         "name": "Kurací steak na čínskej zeleninke, jazmínová ryža",
+         "name": "Kurací závitok plnený mozzarellou a sušenými paradajkami, dusená ryža",
          "price": "8,49 €",
          "desc": "",
-         "meta": "M1 A:6,11"
+         "meta": "M1 A:7"
         },
         {
-         "name": "Vyprážaný bravčový rezeň, zemiaková kaša, kyslá uhorka",
-         "price": "8,99 €",
-         "desc": "",
-         "meta": "M2 A:1,3,7"
-        },
-        {
-         "name": "Zeleninový šalát s grilovaným oštiepkom, brusnice",
+         "name": "Krkovička pečená v medovo-cesnakovej marináde, pučené zemiaky, čalamáda",
          "price": "8,49 €",
          "desc": "",
-         "meta": "M3 A:7"
+         "meta": "M2"
         },
         {
-         "name": "Zemiakové gule s ovocnou plnkou a karamelizovanou polevou",
+         "name": "Fusilli s omáčkou zo štyroch druhov syra, kuracím mäsom a kukuricou",
+         "price": "8,49 €",
+         "desc": "",
+         "meta": "M3 A:1,7"
+        },
+        {
+         "name": "Čerstvý zeleninový šalát s panenkou v panko strúhanke, dressing",
          "price": "8,49 €",
          "desc": "",
          "meta": "M4 A:1,3,7"
+        },
+        {
+         "name": "T. Pomaly pečené bravčové s chrenovou omáčkou, domáca parená knedľa",
+         "price": "8,99 €",
+         "desc": "",
+         "meta": "A:1,3,7"
         }
        ]
       }
      ],
      "note": ""
     },
-    "2026-12-03": {
+    "2027-01-05": {
      "label": "Utorok",
      "groups": [
       {
        "title": "Polievky",
        "dishes": [
         {
+         "name": "Gulášová",
+         "price": "",
+         "desc": "",
+         "meta": ""
+        },
+        {
          "name": "Domáci kurací vývar s mäsom a rezancami",
          "price": "",
          "desc": "",
@@ -78,40 +96,52 @@
        "title": "Hlavné jedlá",
        "dishes": [
         {
-         "name": "Kuracie soté so zeleninkou, ½ ryža, ½ hranolky",
+         "name": "Kuracie kung pao, jasmínová ryža",
          "price": "8,49 €",
          "desc": "",
-         "meta": "M1"
+         "meta": "M1 A:6,8"
         },
         {
-         "name": "Bolonské tagliatelle sypané parmezánom",
+         "name": "Holandský mletý rezeň, jemná zemiaková kaša, kyslá uhorka",
          "price": "8,49 €",
          "desc": "",
-         "meta": "M2 A:1,7,9"
+         "meta": "M2 A:1,3,7"
         },
         {
-         "name": "Cézar šalát (kuracie mäsko, slanina, ančovičky, krutóny)",
+         "name": "Špenátový prívarok s volským okom a klobáskou, varené zemiaky",
          "price": "8,49 €",
          "desc": "",
-         "meta": "M3 A:1,3,4"
+         "meta": "M3 A:3,7"
         },
         {
-         "name": "Palacinky s Nutellou a horúcim ovocím",
+         "name": "Zeleninový šalát s kuracími stripsami, červenou cibuľkou, dresing",
          "price": "8,49 €",
          "desc": "",
-         "meta": "M4 A:1,3,7,8"
+         "meta": "M4 A:3,7"
+        },
+        {
+         "name": "T. Pomaly pečené bravčové s chrenovou omáčkou, domáca parená knedľa",
+         "price": "8,99 €",
+         "desc": "",
+         "meta": "A:1,3,7"
         }
        ]
       }
      ],
      "note": ""
     },
-    "2026-12-04": {
-     "label": "Streda",
+    "2027-01-07": {
+     "label": "Štvrtok",
      "groups": [
       {
        "title": "Polievky",
        "dishes": [
+        {
+         "name": "Sedliacka zemiaková",
+         "price": "",
+         "desc": "",
+         "meta": "A:9"
+        },
         {
          "name": "Domáci kurací vývar s mäsom a rezancami",
          "price": "",
@@ -124,28 +154,92 @@
        "title": "Hlavné jedlá",
        "dishes": [
         {
-         "name": "Vyprážaný kurací rezeň, varené zemiačky, tatárska omáčka",
+         "name": "Kurací černohorský rezeň so zemiakovou kašou a syrovým posypom",
          "price": "8,49 €",
          "desc": "",
          "meta": "M1 A:1,3,7"
         },
         {
-         "name": "Bravčový plátok, horčicová omáčka, volské oko, ½ ryža, ½ hranolky",
+         "name": "Bratislavské bravčové ragú s domácimi maslovými haluškami",
          "price": "8,49 €",
          "desc": "",
-         "meta": "M2 A:3,10"
+         "meta": "M2 A:1,3,7"
         },
         {
-         "name": "Zeleninový šalát s grilovaným enciánom a brusnicami",
+         "name": "Zemiakové gule s horúcim lesným ovocím a slaným karamelovým maslom",
          "price": "8,49 €",
          "desc": "",
-         "meta": "M3 A:7"
+         "meta": "M3 A:1,3,7"
         },
         {
-         "name": "Šúľance plnené makom, preliate slivkovou omáčkou",
+         "name": "Čerstvý zeleninový šalát s lososom, feta syrom a olivami",
          "price": "8,49 €",
          "desc": "",
-         "meta": "M4 A:1,3,7"
+         "meta": "M4 A:4,7"
+        },
+        {
+         "name": "T. Pomaly pečené bravčové s chrenovou omáčkou, domáca parená knedľa",
+         "price": "8,99 €",
+         "desc": "",
+         "meta": "A:1,3,7"
+        }
+       ]
+      }
+     ],
+     "note": ""
+    },
+    "2027-01-08": {
+     "label": "Piatok",
+     "groups": [
+      {
+       "title": "Polievky",
+       "dishes": [
+        {
+         "name": "Zeleninová s krúpami",
+         "price": "",
+         "desc": "",
+         "meta": "A:1,9"
+        },
+        {
+         "name": "Domáci kurací vývar s mäsom a rezancami",
+         "price": "",
+         "desc": "",
+         "meta": "A:1,3,9"
+        }
+       ]
+      },
+      {
+       "title": "Hlavné jedlá",
+       "dishes": [
+        {
+         "name": "Morčací závitok s enciánom a slaninkou, ½ ryža ½ hranolky",
+         "price": "8,49 €",
+         "desc": "",
+         "meta": "M1 A:7"
+        },
+        {
+         "name": "Strapačky s kapustou a trhaným bravčovým mäsom",
+         "price": "8,49 €",
+         "desc": "",
+         "meta": "M2 A:1,3"
+        },
+        {
+         "name": "Vyprážaný syr, varené zemiaky, tatárska omáčka",
+         "price": "8,49 €",
+         "desc": "",
+         "meta": "M3 A:1,3,7"
+        },
+        {
+         "name": "Cézar šalát (kuracie mäsko, slanina, ančovičky, krutóny)",
+         "price": "8,49 €",
+         "desc": "",
+         "meta": "M4 A:1,3,4,7"
+        },
+        {
+         "name": "T. Pomaly pečené bravčové s chrenovou omáčkou, domáca parená knedľa",
+         "price": "8,99 €",
+         "desc": "",
+         "meta": "A:1,3,7"
         }
        ]
       }
@@ -784,62 +878,6 @@
          "price": "11,00 €",
          "desc": "",
          "meta": "(1, 3, 7)"
-        },
-        {
-         "name": "Dezert: podľa dennej ponuky",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        }
-       ]
-      }
-     ],
-     "note": ""
-    },
-    "2026-12-31": {
-     "label": "Štvrtok",
-     "groups": [
-      {
-       "title": "Polievky",
-       "dishes": [
-        {
-         "name": "Polievka:",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "Slepačí vývar s mäsom, zeleninou a rezancami 0,25",
-         "price": "",
-         "desc": "",
-         "meta": "",
-         "allergens": "1,3,9"
-        },
-        {
-         "name": "Hlavné jedlá:",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "Hovädzie pečené v celku, čierna šošovica, pečené zemiaky 12,00 € 150/400",
-         "price": "",
-         "desc": "",
-         "meta": "1.",
-         "allergens": "7"
-        },
-        {
-         "name": "Morčacie prsia s cisárskou zeleninou, ryža 11,50 € 150/400",
-         "price": "",
-         "desc": "",
-         "meta": "2."
-        },
-        {
-         "name": "Šalát pasta s kukuricou a kuracím mäsom 11,00 € 350",
-         "price": "",
-         "desc": "",
-         "meta": "3.",
-         "allergens": "1,3,7"
         },
         {
          "name": "Dezert: podľa dennej ponuky",
@@ -1908,23 +1946,6 @@
    "address": "Jozefa Vuruma 145/5, 0101 Žilina",
    "url": "https://menu.pravda.sk/denne-menu/zilina",
    "days": {
-    "2026-12-31": {
-     "label": "Štvrtok",
-     "groups": [
-      {
-       "title": "Polievky",
-       "dishes": [
-        {
-         "name": "Štátny sviatok - zatvorené",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        }
-       ]
-      }
-     ],
-     "note": ""
-    },
     "2027-01-01": {
      "label": "Piatok",
      "groups": [
@@ -1959,23 +1980,6 @@
    "address": "Horný Val 13/27, 010 01 Žilina",
    "url": "https://menu.pravda.sk/denne-menu/zilina",
    "days": {
-    "2026-12-31": {
-     "label": "Štvrtok",
-     "groups": [
-      {
-       "title": "Polievky",
-       "dishes": [
-        {
-         "name": "Štátny sviatok - zatvorené",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        }
-       ]
-      }
-     ],
-     "note": ""
-    },
     "2027-01-01": {
      "label": "Piatok",
      "groups": [
@@ -2011,23 +2015,6 @@
    "address": "Zavodská cesta 2961/12, 01305 Žilina",
    "url": "https://menu.pravda.sk/denne-menu/zilina",
    "days": {
-    "2026-12-31": {
-     "label": "Štvrtok",
-     "groups": [
-      {
-       "title": "Polievky",
-       "dishes": [
-        {
-         "name": "Zatvorené",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        }
-       ]
-      }
-     ],
-     "note": ""
-    },
     "2027-01-01": {
      "label": "Piatok",
      "groups": [
@@ -2062,23 +2049,6 @@
    "address": "Hlinská 14, 01001 Žilina",
    "url": "https://menu.pravda.sk/denne-menu/zilina",
    "days": {
-    "2026-12-31": {
-     "label": "Štvrtok",
-     "groups": [
-      {
-       "title": "Polievky",
-       "dishes": [
-        {
-         "name": "zatvorené",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        }
-       ]
-      }
-     ],
-     "note": ""
-    },
     "2027-01-01": {
      "label": "Piatok",
      "groups": [

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T10:18:16",
+ "generated_at": "2027-01-01T08:06:28",
  "city": "kosice",
  "city_name": "Košice",
  "center": {
@@ -976,8 +976,8 @@
    "address": "Južná trieda 48, 040 01 Košice",
    "url": "https://moje-obedy.sk/menus/frank-kosice.html",
    "days": {
-    "2026-12-28": {
-     "label": "Pondelok",
+    "2027-12-28": {
+     "label": "Utorok",
      "groups": [
       {
        "title": "Polievky",
@@ -1034,8 +1034,8 @@
      ],
      "note": ""
     },
-    "2026-12-29": {
-     "label": "Utorok",
+    "2027-12-29": {
+     "label": "Streda",
      "groups": [
       {
        "title": "Polievky",
@@ -1092,8 +1092,8 @@
      ],
      "note": ""
     },
-    "2026-12-30": {
-     "label": "Streda",
+    "2027-12-30": {
+     "label": "Štvrtok",
      "groups": [
       {
        "title": "Polievky",
@@ -1537,52 +1537,6 @@
          "price": "",
          "desc": "",
          "meta": "(3, 7, 10)"
-        }
-       ]
-      }
-     ],
-     "note": ""
-    },
-    "2026-12-31": {
-     "label": "Štvrtok",
-     "groups": [
-      {
-       "title": "Polievky",
-       "dishes": [
-        {
-         "name": "Talianska šošovicová ()",
-         "price": "",
-         "desc": "",
-         "meta": "330 ml A:1,9"
-        }
-       ]
-      },
-      {
-       "title": "Hlavné jedlá",
-       "dishes": [
-        {
-         "name": "Slepačia polievka ()",
-         "price": "2,50 €",
-         "desc": "",
-         "meta": "330 ml A:1,3,9"
-        },
-        {
-         "name": "Kuracie stripsy v panko strúhanke, pečené zemiaky, pikantný dressing ()",
-         "price": "7,90 €",
-         "desc": "",
-         "meta": "1. 140/250/50 g A:1,3,7"
-        },
-        {
-         "name": "Cigánsky bravčový plátok, tarhoňa, šalát ()",
-         "price": "7,90 €",
-         "desc": "",
-         "meta": "2. 140/250/100 g A:1,3"
-        },
-        {
-         "name": "Grilovaný hermelín, hranolky, tatárska omáčka ()",
-         "price": "7,90 €",
-         "desc": "",
-         "meta": "3. 120/150/50 g A:3,7,10"
         }
        ]
       }
@@ -2142,51 +2096,30 @@
      "label": "Štvrtok",
      "groups": [
       {
-       "title": "Denné menu",
+       "title": "Polievky",
        "dishes": [
         {
-         "name": "330 ml ZELENINOVÝ KRÉM SO SLNEČNICOVÝMI SEMIENKAMI",
-         "price": "2.10 €",
+         "name": "Slepačí vývar s rezancami a zeleninou",
+         "price": "2,10 €",
          "desc": "",
-         "meta": ""
+         "meta": "0,33 l · A: 1,9"
+        }
+       ]
+      },
+      {
+       "title": "Hlavné jedlá",
+       "dishes": [
+        {
+         "name": "Pizza Andiamo",
+         "price": "8,90 €",
+         "desc": "s mozzarellou, salámou, slaninou, nivou, cibuľou a chilli",
+         "meta": "Menu 1 400 g · A: 1,7"
         },
         {
-         "name": "PIZZA VERDURA s mozzarellou, šunkou, paradajkou, kukuricou, rukolou a parmezánovými hoblinami",
-         "price": "8.90 €",
-         "desc": "",
-         "meta": "",
-         "weight": "400 g"
-        },
-        {
-         "name": "PENNE S LOSOSOM v smotanovo-vínovej omáčke s kúskami drvených rajčín, zdobené parmezánom a citrónovým maslom",
-         "price": "8.90 €",
-         "desc": "",
-         "meta": "",
-         "weight": "360 g"
-        },
-        {
-         "name": "150/180 g KURACÍ STEAK NA ŠAMPIŇÓNOVO-SMOTANOVOM RAGÚ podávaný s petržlenovo-maslovými haluškami",
-         "price": "9.10 €",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "150/180 g VYPRÁŽANÝ REZEŇ Z BRAV. SVIEČKOVICE podávaný so zemiakovým šalátom",
-         "price": "9.10 €",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "130/100 g FRANCÚZSKE ZEMIAKY S ÚDENOU ŠUNKOU, ŠALOTKOU A VAJÍČKOM podávané s maďarskou čalamádou",
-         "price": "9.10 €",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "ŠPECIÁLNA PONUKA NA CELÝ TÝŽDEŇ - 400 ml LIPTOVSKÁ KAPUSTNICA s údeným mäsom, fazuľou, sušenými slivkami, smotanou a širokými rezancami",
-         "price": "8.50 €",
-         "desc": "",
-         "meta": ""
+         "name": "Vyprážané morčacie medailónky",
+         "price": "9,10 €",
+         "desc": "v strúhanke podávané s pečenými korenenými zemiakmi s rascou a domácou majo remuládou",
+         "meta": "Menu 2 150/180/30 g · A: 1,3,7,10"
         }
        ]
       }
@@ -2197,11 +2130,11 @@
      "label": "Piatok",
      "groups": [
       {
-       "title": "Polievky",
+       "title": "Denné menu",
        "dishes": [
         {
          "name": "ZATVORENÉ",
-         "price": "2,10 €",
+         "price": "",
          "desc": "",
          "meta": ""
         }
@@ -2296,8 +2229,8 @@
    "address": "Alžbetina 42, 040 01 Košice",
    "url": "https://moje-obedy.sk/menus/bistro-vas-kosice.html",
    "days": {
-    "2026-12-14": {
-     "label": "Pondelok",
+    "2027-12-14": {
+     "label": "Utorok",
      "groups": [
       {
        "title": "Polievky",
@@ -2324,8 +2257,8 @@
      ],
      "note": ""
     },
-    "2026-12-15": {
-     "label": "Utorok",
+    "2027-12-15": {
+     "label": "Streda",
      "groups": [
       {
        "title": "Polievky",
@@ -2352,8 +2285,8 @@
      ],
      "note": ""
     },
-    "2026-12-16": {
-     "label": "Streda",
+    "2027-12-16": {
+     "label": "Štvrtok",
      "groups": [
       {
        "title": "Polievky",
@@ -2380,8 +2313,8 @@
      ],
      "note": ""
     },
-    "2026-12-17": {
-     "label": "Štvrtok",
+    "2027-12-17": {
+     "label": "Piatok",
      "groups": [
       {
        "title": "Polievky",
@@ -2408,8 +2341,8 @@
      ],
      "note": ""
     },
-    "2026-12-18": {
-     "label": "Piatok",
+    "2027-12-18": {
+     "label": "Sobota",
      "groups": [
       {
        "title": "Polievky",
@@ -2583,8 +2516,8 @@
      ],
      "note": ""
     },
-    "2026-12-31": {
-     "label": "Štvrtok",
+    "2027-01-01": {
+     "label": "Piatok",
      "groups": [
       {
        "title": "Hlavné jedlá",
@@ -2641,7 +2574,7 @@
    "address": "Popradská 56/A, 040 11 Košice",
    "url": "https://moje-obedy.sk/menus/pod-lipou-kosice.html",
    "days": {
-    "2026-12-28": {
+    "2027-12-28": {
      "label": "Pondelok",
      "groups": [
       {
@@ -2675,7 +2608,7 @@
      ],
      "note": ""
     },
-    "2026-12-29": {
+    "2027-12-29": {
      "label": "Utorok",
      "groups": [
       {
@@ -2709,7 +2642,7 @@
      ],
      "note": ""
     },
-    "2026-12-30": {
+    "2027-12-30": {
      "label": "Streda",
      "groups": [
       {
@@ -2743,7 +2676,7 @@
      ],
      "note": ""
     },
-    "2026-12-31": {
+    "2027-12-31": {
      "label": "Štvrtok",
      "groups": [
       {
@@ -3574,8 +3507,8 @@
    "email": "info@bakosbistro.sk",
    "hours": "Po–St 7:30–16:00; Št–Pi 7:30–22:00; So 9:00–22:00; Ne 9:00–17:00",
    "days": {
-    "2026-12-31": {
-     "label": "Štvrtok",
+    "2027-01-01": {
+     "label": "Piatok",
      "groups": [
       {
        "title": "Obedové menu",
@@ -3707,7 +3640,7 @@
    "phone": "+421 950 821 746",
    "hours": "Po–Ne 11:00–21:30",
    "days": {
-    "2026-12-31": {
+    "2027-01-07": {
      "label": "Štvrtok",
      "groups": [
       {
@@ -3750,14 +3683,14 @@
    "address": "Námestie osloboditeľov 1, 040 01 Košice (Aupark)",
    "url": "https://www.auparkkosice.sk/obedove-menu",
    "days": {
-    "2026-12-31": {
-     "label": "Štvrtok",
+    "2027-01-01": {
+     "label": "Piatok",
      "groups": [
       {
        "title": "Denné menu",
        "dishes": [
         {
-         "name": "DENNÉ MENU NEPODÁVAME",
+         "name": "ZATVORENÉ",
          "price": "",
          "desc": "",
          "meta": ""
@@ -3782,8 +3715,8 @@
    "address": "Námestie osloboditeľov 1, 040 01 Košice (Aupark)",
    "url": "https://www.auparkkosice.sk/obedove-menu",
    "days": {
-    "2026-12-31": {
-     "label": "Štvrtok",
+    "2027-01-01": {
+     "label": "Piatok",
      "groups": [
       {
        "title": "Denné menu",
@@ -3814,14 +3747,14 @@
    "address": "Námestie osloboditeľov 1, 040 01 Košice (Aupark)",
    "url": "https://www.auparkkosice.sk/obedove-menu",
    "days": {
-    "2026-12-31": {
-     "label": "Štvrtok",
+    "2027-01-01": {
+     "label": "Piatok",
      "groups": [
       {
        "title": "Denné menu",
        "dishes": [
         {
-         "name": "DENNÉ MENU NEPODÁVAME",
+         "name": "ZATVORENÉ",
          "price": "",
          "desc": "",
          "meta": ""
@@ -3846,61 +3779,17 @@
    "address": "Námestie osloboditeľov 1, 040 01 Košice (Aupark)",
    "url": "https://www.auparkkosice.sk/obedove-menu",
    "days": {
-    "2026-12-31": {
-     "label": "Štvrtok",
+    "2027-01-01": {
+     "label": "Piatok",
      "groups": [
       {
        "title": "Denné menu",
        "dishes": [
         {
-         "name": "330 ml Slepačí vývar so zeleninou a domácimi rezancami",
-         "price": "2.10 €",
+         "name": "ZATVORENÉ",
+         "price": "",
          "desc": "",
          "meta": ""
-        },
-        {
-         "name": "330 ml Hubový krém s hľuzovkou a chrumkavými parmezánovými krutónmi",
-         "price": "2.50 €",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "180/180 g Pomaly dusený divinový guláš s pečenými gaštanmi podávaný so žemľovo-tymiánovou knedľou a nakladanými brusnicami v borovicovom mede",
-         "price": "19.90 €",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "150/200 g Grilovaný kurací steak podávaný s maslovými zemiakmi, pečenou baby mrkvou a jemnou medovou omáčkou",
-         "price": "9.80 €",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "150/200 g Bravčové plece na paprike podávané so špenátovými haluškami a kyslou smotanou",
-         "price": "9.80 €",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "150/160 g Hovädzia sviečková na smotane podávaná s domácou parenou knedľou, brusnicovým gélom a plátkom citróna",
-         "price": "9.80 €",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "Wok rezance s kuracím mäsom podávané s farebnou zeleninou a lahodnou sójovo-ustricovou omáčkou",
-         "price": "9.80 €",
-         "desc": "",
-         "meta": "",
-         "weight": "350 g"
-        },
-        {
-         "name": "Krémové hráškové rizoto s chrumkavými parmezánovými kroketami, citrónovou kôrou a čerstvou mätou",
-         "price": "9.80 €",
-         "desc": "",
-         "meta": "",
-         "weight": "350 g"
         }
        ]
       }
@@ -3916,59 +3805,52 @@
    "hours": "Po–Ne 09:00–21:00"
   },
   {
+   "id": "aupark:turkish-kebap",
+   "source": "auparkkosice.sk",
+   "name": "Turkish Kebap",
+   "address": "Námestie osloboditeľov 1, 040 01 Košice (Aupark)",
+   "url": "https://www.auparkkosice.sk/obedove-menu",
+   "days": {
+    "2027-01-01": {
+     "label": "Piatok",
+     "groups": [
+      {
+       "title": "Denné menu",
+       "dishes": [
+        {
+         "name": "ZATVORENÉ",
+         "price": "",
+         "desc": "",
+         "meta": ""
+        }
+       ]
+      }
+     ],
+     "note": ""
+    }
+   },
+   "city": "kosice",
+   "top": false,
+   "lat": 48.7167355,
+   "lon": 21.2614499,
+   "dist_km": 0.46
+  },
+  {
    "id": "aupark:andiamo-pizza",
    "source": "auparkkosice.sk",
    "name": "Andiamo Pizza",
    "address": "Námestie osloboditeľov 1, 040 01 Košice (Aupark)",
    "url": "https://www.auparkkosice.sk/obedove-menu",
    "days": {
-    "2026-12-31": {
-     "label": "Štvrtok",
+    "2027-01-01": {
+     "label": "Piatok",
      "groups": [
       {
        "title": "Denné menu",
        "dishes": [
         {
-         "name": "330 ml ZELENINOVÝ KRÉM SO SLNEČNICOVÝMI SEMIENKAMI",
-         "price": "2.10 €",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "PIZZA VERDURA s mozzarellou, šunkou, paradajkou, kukuricou, rukolou a parmezánovými hoblinami",
-         "price": "8.90 €",
-         "desc": "",
-         "meta": "",
-         "weight": "400 g"
-        },
-        {
-         "name": "PENNE S LOSOSOM v smotanovo-vínovej omáčke s kúskami drvených rajčín, zdobené parmezánom a citrónovým maslom",
-         "price": "8.90 €",
-         "desc": "",
-         "meta": "",
-         "weight": "360 g"
-        },
-        {
-         "name": "150/180 g KURACÍ STEAK NA ŠAMPIŇÓNOVO-SMOTANOVOM RAGÚ podávaný s petržlenovo-maslovými haluškami",
-         "price": "9.10 €",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "150/180 g VYPRÁŽANÝ REZEŇ Z BRAV. SVIEČKOVICE podávaný so zemiakovým šalátom",
-         "price": "9.10 €",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "130/100 g FRANCÚZSKE ZEMIAKY S ÚDENOU ŠUNKOU, ŠALOTKOU A VAJÍČKOM podávané s maďarskou čalamádou",
-         "price": "9.10 €",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "ŠPECIÁLNA PONUKA NA CELÝ TÝŽDEŇ - 400 ml LIPTOVSKÁ KAPUSTNICA s údeným mäsom, fazuľou, sušenými slivkami, smotanou a širokými rezancami",
-         "price": "8.50 €",
+         "name": "ZATVORENÉ",
+         "price": "",
          "desc": "",
          "meta": ""
         }
@@ -3984,235 +3866,6 @@
    "lon": 21.2614499,
    "dist_km": 0.46,
    "hours": "Po–Pi 08:00–22:00; So–Ne 09:00–22:00"
-  },
-  {
-   "id": "bolt:nava-kosice",
-   "source": "food.bolt.eu",
-   "name": "NAVA Bistro & Café",
-   "address": "Protifašistických bojovníkov 821/4 (plaváreň), 040 01 Košice",
-   "url": "https://food.bolt.eu/sk-sk/433-trnava/history/p/712651-nava-bistro-cafe/",
-   "days": {
-    "2026-12-31": {
-     "label": "Štvrtok",
-     "groups": [
-      {
-       "title": "Týždenné Menu",
-       "dishes": [
-        {
-         "name": "Polievka podľa ponuky samostatne",
-         "price": "3,90 €",
-         "desc": "(250ml) /1,3,7,9/",
-         "meta": ""
-        },
-        {
-         "name": "Vývar samostatne",
-         "price": "3,90 €",
-         "desc": "(250ml) /1,3,7,9/",
-         "meta": ""
-        },
-        {
-         "name": "Chrumkavý vyprážaný kurací rezeň",
-         "price": "13,30 €",
-         "desc": "pečené baby zemiaky 150g/250g, A:1,3,7,10",
-         "meta": ""
-        },
-        {
-         "name": "Šťavnatý bravčový perkelt s tarhoňou",
-         "price": "13,30 €",
-         "desc": "čalamáda 150g/300g, A:1,3,7,10",
-         "meta": ""
-        }
-       ]
-      },
-      {
-       "title": "Hlavné Jedlá",
-       "dishes": [
-        {
-         "name": "Kurací steak s volským okom a pečenými zemiakmi",
-         "price": "14,30 €",
-         "desc": "Sous vide kuracie prsia, pečené baby zemiaky, vajce, jogurtovokefírový dip, pražená cibuľa, fermentovaná zelenina (200g/330g) /1,3,7,9/",
-         "meta": ""
-        },
-        {
-         "name": "Thajské kokosové curry s kuracím mäsom",
-         "price": "13,30 €",
-         "desc": "Pak choi, edamame, paprika, mrkva, jarná cibuľka, sezam, jazmínová ryža, limetka, koriander (130g/380g)/4,6,11/",
-         "meta": ""
-        },
-        {
-         "name": "Thajské kokosové curry s hovädzím mäsom",
-         "price": "14,30 €",
-         "desc": "Pak choi, edamame, paprika, mrkva, jarná cibuľka, sezam, jazmínová ryža, limetka, koriander (130g/380g)/4,6,11/",
-         "meta": ""
-        },
-        {
-         "name": "Kuracia Shawarma",
-         "price": "13,30 €",
-         "desc": "300g Jazmínová ryža, pečená cuketa, pečená cibuľa, pečená paprika, pečená čalamáda, petržlen, mäta, dukkah A: 7,8,11",
-         "meta": ""
-        },
-        {
-         "name": "Flank Shawarma",
-         "price": "14,30 €",
-         "desc": "300g Jazmínová ryža, pečená cuketa, pečená cibuľa, pečená paprika, pečená čalamáda, petržlen, mäta, dukkah A: 7,8,11",
-         "meta": ""
-        },
-        {
-         "name": "Tofu Shawarma",
-         "price": "13,30 €",
-         "desc": "300g Jazmínová ryža, pečená cuketa, pečená cibuľa, pečená paprika, pečená čalamáda, petržlen, mäta, dukkah A: 7,8,11",
-         "meta": ""
-        },
-        {
-         "name": "Vianočná poctivá kapustnica",
-         "price": "6,30 €",
-         "desc": "0,35l Kapustnica s klobáskou, údeným mäskom, lesnými hubami, kimchi šťavou, kyslou smotanou a kváskový chlebík 2ks A:1,3,4,6,7,11,12",
-         "meta": ""
-        }
-       ]
-      },
-      {
-       "title": "Dezert",
-       "dishes": [
-        {
-         "name": "Maková guba s pomarančovým šodó",
-         "price": "7,60 €",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "Domáce tvarohové guľky",
-         "price": "8,60 €",
-         "desc": "Tvarohové guľky, pražená strúhanka, maslo, kyslá smotana (320g) /1,3,7/",
-         "meta": ""
-        },
-        {
-         "name": "Domáce tiramisu",
-         "price": "5,60 €",
-         "desc": "160g /1,3,7/",
-         "meta": ""
-        }
-       ]
-      }
-     ],
-     "note": "Týždenné menu (Bolt Food)"
-    },
-    "2027-01-01": {
-     "label": "Piatok",
-     "groups": [
-      {
-       "title": "Týždenné Menu",
-       "dishes": [
-        {
-         "name": "Polievka podľa ponuky samostatne",
-         "price": "3,90 €",
-         "desc": "(250ml) /1,3,7,9/",
-         "meta": ""
-        },
-        {
-         "name": "Vývar samostatne",
-         "price": "3,90 €",
-         "desc": "(250ml) /1,3,7,9/",
-         "meta": ""
-        },
-        {
-         "name": "Chrumkavý vyprážaný kurací rezeň",
-         "price": "13,30 €",
-         "desc": "pečené baby zemiaky 150g/250g, A:1,3,7,10",
-         "meta": ""
-        },
-        {
-         "name": "Šťavnatý bravčový perkelt s tarhoňou",
-         "price": "13,30 €",
-         "desc": "čalamáda 150g/300g, A:1,3,7,10",
-         "meta": ""
-        }
-       ]
-      },
-      {
-       "title": "Hlavné Jedlá",
-       "dishes": [
-        {
-         "name": "Kurací steak s volským okom a pečenými zemiakmi",
-         "price": "14,30 €",
-         "desc": "Sous vide kuracie prsia, pečené baby zemiaky, vajce, jogurtovokefírový dip, pražená cibuľa, fermentovaná zelenina (200g/330g) /1,3,7,9/",
-         "meta": ""
-        },
-        {
-         "name": "Thajské kokosové curry s kuracím mäsom",
-         "price": "13,30 €",
-         "desc": "Pak choi, edamame, paprika, mrkva, jarná cibuľka, sezam, jazmínová ryža, limetka, koriander (130g/380g)/4,6,11/",
-         "meta": ""
-        },
-        {
-         "name": "Thajské kokosové curry s hovädzím mäsom",
-         "price": "14,30 €",
-         "desc": "Pak choi, edamame, paprika, mrkva, jarná cibuľka, sezam, jazmínová ryža, limetka, koriander (130g/380g)/4,6,11/",
-         "meta": ""
-        },
-        {
-         "name": "Kuracia Shawarma",
-         "price": "13,30 €",
-         "desc": "300g Jazmínová ryža, pečená cuketa, pečená cibuľa, pečená paprika, pečená čalamáda, petržlen, mäta, dukkah A: 7,8,11",
-         "meta": ""
-        },
-        {
-         "name": "Flank Shawarma",
-         "price": "14,30 €",
-         "desc": "300g Jazmínová ryža, pečená cuketa, pečená cibuľa, pečená paprika, pečená čalamáda, petržlen, mäta, dukkah A: 7,8,11",
-         "meta": ""
-        },
-        {
-         "name": "Tofu Shawarma",
-         "price": "13,30 €",
-         "desc": "300g Jazmínová ryža, pečená cuketa, pečená cibuľa, pečená paprika, pečená čalamáda, petržlen, mäta, dukkah A: 7,8,11",
-         "meta": ""
-        },
-        {
-         "name": "Vianočná poctivá kapustnica",
-         "price": "6,30 €",
-         "desc": "0,35l Kapustnica s klobáskou, údeným mäskom, lesnými hubami, kimchi šťavou, kyslou smotanou a kváskový chlebík 2ks A:1,3,4,6,7,11,12",
-         "meta": ""
-        }
-       ]
-      },
-      {
-       "title": "Dezert",
-       "dishes": [
-        {
-         "name": "Maková guba s pomarančovým šodó",
-         "price": "7,60 €",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "Domáce tvarohové guľky",
-         "price": "8,60 €",
-         "desc": "Tvarohové guľky, pražená strúhanka, maslo, kyslá smotana (320g) /1,3,7/",
-         "meta": ""
-        },
-        {
-         "name": "Domáce tiramisu",
-         "price": "5,60 €",
-         "desc": "160g /1,3,7/",
-         "meta": ""
-        }
-       ]
-      }
-     ],
-     "note": "Týždenné menu (Bolt Food)"
-    }
-   },
-   "weekly": true,
-   "hours": "Po–Pi 07:30–20:00; So–Ne 10:00–20:00",
-   "website": "https://navakosice.sk",
-   "phone": "+421 914 604 888",
-   "email": "info@navakosice.sk",
-   "city": "kosice",
-   "top": false,
-   "lat": 48.7198353,
-   "lon": 21.2652293,
-   "dist_km": 0.52
   },
   {
    "id": "web:villasandy-emoti",
@@ -4605,23 +4258,6 @@
    "address": "Hlavná 21, 04001 Košice",
    "url": "https://menu.pravda.sk/denne-menu/kosice",
    "days": {
-    "2026-12-31": {
-     "label": "Štvrtok",
-     "groups": [
-      {
-       "title": "Polievky",
-       "dishes": [
-        {
-         "name": "ZATVORENÉ.",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        }
-       ]
-      }
-     ],
-     "note": ""
-    },
     "2027-01-01": {
      "label": "Piatok",
      "groups": [
@@ -4674,23 +4310,6 @@
    "address": "Hlavná 63, 04001 Košice",
    "url": "https://menu.pravda.sk/denne-menu/kosice",
    "days": {
-    "2026-12-31": {
-     "label": "Štvrtok",
-     "groups": [
-      {
-       "title": "Polievky",
-       "dishes": [
-        {
-         "name": "Silvester – ponuka à la carte",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        }
-       ]
-      }
-     ],
-     "note": ""
-    },
     "2027-01-01": {
      "label": "Piatok",
      "groups": [
@@ -4727,23 +4346,6 @@
    "address": "Pražská 4, 04001 Košice",
    "url": "https://menu.pravda.sk/denne-menu/kosice",
    "days": {
-    "2026-12-31": {
-     "label": "Štvrtok",
-     "groups": [
-      {
-       "title": "Polievky",
-       "dishes": [
-        {
-         "name": "ZATVORENÉ - Silvester",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        }
-       ]
-      }
-     ],
-     "note": ""
-    },
     "2027-01-01": {
      "label": "Piatok",
      "groups": [
@@ -4779,23 +4381,6 @@
    "address": "Kavečianska cesta 3, 04001 Košice",
    "url": "https://menu.pravda.sk/denne-menu/kosice",
    "days": {
-    "2026-12-31": {
-     "label": "Štvrtok",
-     "groups": [
-      {
-       "title": "Polievky",
-       "dishes": [
-        {
-         "name": "Silvester zatvorené",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        }
-       ]
-      }
-     ],
-     "note": ""
-    },
     "2027-01-01": {
      "label": "Piatok",
      "groups": [
@@ -4918,205 +4503,12 @@
    "hours": "Po–Št 10:00–23:00; Pi,So 10:00–24:00; Ne 11:00–23:00"
   },
   {
-   "id": "menucka:donaska-mavisa",
-   "source": "menu.pravda.sk (Menučka)",
-   "name": "Donáška MAVISA",
-   "address": "Rastislavová 100, 04001 Košice",
-   "url": "https://menu.pravda.sk/denne-menu/kosice",
-   "days": {
-    "2026-12-31": {
-     "label": "Štvrtok",
-     "groups": [
-      {
-       "title": "Polievky",
-       "dishes": [
-        {
-         "name": "Cena",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        }
-       ]
-      }
-     ],
-     "note": ""
-    }
-   },
-   "weekly": false,
-   "phone": "0915 44 13 55",
-   "email": "mavisa@mavisa.sk",
-   "website": "http://www.mavisa.sk",
-   "city": "kosice",
-   "top": false,
-   "lat": 48.6933996,
-   "lon": 21.262866,
-   "dist_km": 3.01
-  },
-  {
    "id": "menucka:restauracia-u-katky",
    "source": "menu.pravda.sk (Menučka)",
    "name": "Reštaurácia u Katky",
    "address": "Budapeštianska 2, 04001 Košice",
    "url": "https://menu.pravda.sk/denne-menu/kosice",
    "days": {
-    "2026-12-31": {
-     "label": "Štvrtok",
-     "groups": [
-      {
-       "title": "Polievky",
-       "dishes": [
-        {
-         "name": "Desiatová polievka:",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "MENU 1.",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "MENU 2.",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "MENU 5. 150g Plnené vykostené kuracie stehno, opekané zemiačky, čalamáda",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "MENU 11. 150g Hovädzí stroganoff, dusená ryža, hranolky, tatárska omáčka",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        }
-       ]
-      },
-      {
-       "title": "Hlavné jedlá",
-       "dishes": [
-        {
-         "name": "Boršč (1,7), 0,40l Držková (1,7,9) alebo 0,40l Kapustnica",
-         "price": "4,90 €",
-         "desc": "",
-         "meta": "0,40l",
-         "allergens": "1,12"
-        },
-        {
-         "name": "Vývar s mäsom a rezancami",
-         "price": "2,90 €",
-         "desc": "",
-         "meta": "0,33l",
-         "allergens": "1,3,9"
-        },
-        {
-         "name": "MENU 3. 250g Koložvárska kapusta, kyslá smotana, chlieb",
-         "price": "6,50 €",
-         "desc": "",
-         "meta": "",
-         "allergens": "1,3,7"
-        },
-        {
-         "name": "MENU 4. 150g Kurací steak na grilovanej zelenine, pečené zemiačky",
-         "price": "7,90 €",
-         "desc": "",
-         "meta": "",
-         "allergens": "7"
-        },
-        {
-         "name": "MENU 6. 150g Vyprážaný kurací rezeň, zemiaková kaša, domáca cvikla",
-         "price": "9,90 €",
-         "desc": "",
-         "meta": "",
-         "allergens": "1,3,7"
-        },
-        {
-         "name": "MENU 7. 150g Čiernohorský kurací rezeň, opekané zemiaky, šalát",
-         "price": "10,70 €",
-         "desc": "",
-         "meta": "",
-         "allergens": "1,3,7"
-        },
-        {
-         "name": "MENU 8. 150g Plnená paprika v paradajkovej omáčke, zemiaková kaša",
-         "price": "9,90 €",
-         "desc": "",
-         "meta": "",
-         "allergens": "1,3,7"
-        },
-        {
-         "name": "MENU 9. 250g Bravčová panenka sou-vide, podávaná na varených zemiakoch s maslom, slaninkou, fazuľovými lúskami a cesnakom, prírodná omáčka",
-         "price": "10,70 €",
-         "desc": "",
-         "meta": "",
-         "allergens": "7"
-        },
-        {
-         "name": "MENU 10. 150g Hovädzí maďarský guláš, domáca parená knedľa",
-         "price": "10,70 €",
-         "desc": "",
-         "meta": "",
-         "allergens": "1,3,7"
-        },
-        {
-         "name": "MENU 12. 150g Sviečková na smotane, domáca parená knedľa",
-         "price": "11,70 €",
-         "desc": "",
-         "meta": "",
-         "allergens": "1,3,7,9"
-        },
-        {
-         "name": "MENU 13. 100g Vyprážaný syr, hranolky, tatárska omáčka",
-         "price": "9,90 €",
-         "desc": "",
-         "meta": "",
-         "allergens": "1,3,7,10"
-        },
-        {
-         "name": "MENU 14. 150g Knedlo, vepřo, zelo",
-         "price": "9,90 €",
-         "desc": "",
-         "meta": "",
-         "allergens": "1,3,7,12"
-        },
-        {
-         "name": "MENU 15. 250g Vyprážaný karfiol, varené zemiačky, tatárska omáčka",
-         "price": "5,00 €",
-         "desc": "",
-         "meta": "",
-         "allergens": "1,3,7,10"
-        },
-        {
-         "name": "MENU 16. 250g Strapačky s kyslou kapustou a slaninkou",
-         "price": "5,00 €",
-         "desc": "",
-         "meta": "",
-         "allergens": "1,3,7"
-        },
-        {
-         "name": "MENU 17. 250g Bryndzové halušky s kyslou smotanou a slaninkou",
-         "price": "9,90 €",
-         "desc": "",
-         "meta": "",
-         "allergens": "1,3,7"
-        },
-        {
-         "name": "MENU 18. 250g Žemľovka s tvarohom a jablkami",
-         "price": "5,50 €",
-         "desc": "",
-         "meta": "",
-         "allergens": "1,3,7"
-        }
-       ]
-      }
-     ],
-     "note": ""
-    },
     "2027-01-01": {
      "label": "Piatok",
      "groups": [
@@ -5462,416 +4854,12 @@
    "dist_km": 3.7
   },
   {
-   "id": "menucka:restauracia-aries-pub-barca",
-   "source": "menu.pravda.sk (Menučka)",
-   "name": "Reštaurácia ARIES Pub - Barca",
-   "address": "Osloboditeľov 43, 04017 Košice",
-   "url": "https://menu.pravda.sk/denne-menu/kosice",
-   "days": {
-    "2026-12-31": {
-     "label": "Štvrtok",
-     "groups": [
-      {
-       "title": "Polievky",
-       "dishes": [
-        {
-         "name": "ZATVORENÉ",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        }
-       ]
-      }
-     ],
-     "note": ""
-    },
-    "2027-01-04": {
-     "label": "Pondelok",
-     "groups": [
-      {
-       "title": "Polievky",
-       "dishes": [
-        {
-         "name": "DENNÉ MENU S OBEDOVOU POLIEVKOU ZA 6,90€ + 2dc NEALKO NÁPOJ ZDARMA!",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "ZEMIAKOVÁ NA KYSLO S KOPROM (A-1,7)",
-         "price": "",
-         "desc": "",
-         "meta": "0,33l"
-        },
-        {
-         "name": "KURACÍ VÝVAR SO ZELENINOU A REZANCAMI (A-1,3)",
-         "price": "",
-         "desc": "",
-         "meta": "0,33l"
-        },
-        {
-         "name": "BRAVČOVÝ ČIERNOHORSKÝ REZEŇ, VARENÉ ZEMIAKY",
-         "price": "",
-         "desc": "",
-         "meta": "1. 150g"
-        },
-        {
-         "name": "ZAPEKANÉ KURACIE PRSIA SO SYROM A ŠUNKOU",
-         "price": "",
-         "desc": "",
-         "meta": "2. 150g"
-        },
-        {
-         "name": "GYROS TANIER Z TRHANÉHO KURACIEHO MASA, 1/2 RYŽA",
-         "price": "",
-         "desc": "",
-         "meta": "3. 150g"
-        },
-        {
-         "name": "VYPRÁŽANÝ SYR, PEČENÉ ZEMIAKY",
-         "price": "",
-         "desc": "",
-         "meta": "4. 120g"
-        },
-        {
-         "name": "TÝŽDŇOVÁ PONUKA S OBEDOVOU POLIEVKOU ZA 7,50€ :",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "ARIES PORK FRIES (TRHANÉ BRAVČOVÉ) S HRANOLAKMI, STRÚHANÝM SYROM, BBQ OMÁĆKOU",
-         "price": "",
-         "desc": "",
-         "meta": "150g"
-        },
-        {
-         "name": "POLIEVKY MIMO OBEDOVÉHO MENU :",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "STÁLE MENU (všetky jedlá bez polievky) :",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "ARIES \"KOMBO\" : 60/90g (1/2 VYPRÁŽANÝ SYR, 1/2 KURACÍ REZEŇ), HRANOLKY",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "FITNESS ŠALÁT : 150g MARINOVANÉ KURACIE STRIPSY, ZELENINOVÝ ŠALÁT",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "PRÍLOHY A ŠALÁTY :",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        }
-       ]
-      },
-      {
-       "title": "Hlavné jedlá",
-       "dishes": [
-        {
-         "name": "S PETRŽLENOVOU VŇAŤKOU (A-1,3,7)",
-         "price": "6,90 €",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "DUSENÁ RYŽA (A-1,3,7)",
-         "price": "6,90 €",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "1/2 HRANOLKY, CESNAKOVÁ MAJONÉZA (A-1,3,7,10)",
-         "price": "6,90 €",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "DOMÁCA TATÁRSKA OMÁČKA (A-1,3,7,10)",
-         "price": "6,90 €",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "A DRESSINGOM Z MEDVEDIEHO CESNAKU (A-1,3,7,10)",
-         "price": "7,50 €",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "ZEMIAKOVÁ NA KYSLO S KOPROM (A-1,7)",
-         "price": "2,00 €",
-         "desc": "",
-         "meta": "1. 0,33l"
-        },
-        {
-         "name": "KURACÍ VÝVAR SO ZELENINOU A REZANCAMI (A-1,3)",
-         "price": "2,00 €",
-         "desc": "",
-         "meta": "0,33l"
-        },
-        {
-         "name": "ČÍRA CESNAČKA S KRUTÓNMI A STRÚHANÝM SYROM (A-1,3,7)",
-         "price": "2,50 €",
-         "desc": "",
-         "meta": "2. 0,33l"
-        },
-        {
-         "name": "TATÁRSKA OMÁČKA (A-1,3,7)",
-         "price": "10,00 €",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "ŠANGHAI KURA S ČÍNSKYMI REZANCAMI A ČÍNSKOU ZELENINOU (A-1)",
-         "price": "8,00 €",
-         "desc": "",
-         "meta": "120g"
-        },
-        {
-         "name": "MEDOVO-JOGURTOVÝ DRESSING (A-7)",
-         "price": "8,00 €",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "ARIES CAESAR ŠALÁT S KURACÍM MASKOM, SLANINKOU, KRUTÓNMI A ARIES DRESSINGOM (A-1,3,4,7,10)",
-         "price": "9,00 €",
-         "desc": "",
-         "meta": "400g"
-        },
-        {
-         "name": "SPAGHETTI AGLIO OLIO (CHILLI, CESNAK), bezmäsité (A-1,3,7)",
-         "price": "7,00 €",
-         "desc": "",
-         "meta": "300g"
-        },
-        {
-         "name": "ZEMIAKOVÉ KNEDLE PLNENÉ ÚDENÝM MASOM S DUSENOU ČERVENOU KAPUSTOU A RESTOVANOU CIBUĽKOU (A-1,3,7)",
-         "price": "7,00 €",
-         "desc": "",
-         "meta": "300g"
-        },
-        {
-         "name": "VYPRÁŽANÝ KURACÍ REZEŇ, príloha podľa výberu (A-1,3,7)",
-         "price": "8,50 €",
-         "desc": "",
-         "meta": "150g"
-        },
-        {
-         "name": "KURACÍ STEAK s restovanými šampiňónmi a cibuľou,príloha podľa výberu",
-         "price": "8,00 €",
-         "desc": "",
-         "meta": "150g"
-        },
-        {
-         "name": "Vyprážaný SYR SO ŠUNKOU, príloha podľa výberu (A-1,3,7)",
-         "price": "4,50 €",
-         "desc": "",
-         "meta": "150g"
-        },
-        {
-         "name": "Vyprážaný SYR , príloha podľa výberu (A-1,3,7)",
-         "price": "4,00 €",
-         "desc": "",
-         "meta": "150g"
-        },
-        {
-         "name": "Spišské zemiakovo-bryndzové PIROHY, restovaná cibuľka, kyslá smotana (A-1,3,7)",
-         "price": "7,00 €",
-         "desc": "",
-         "meta": "300g"
-        },
-        {
-         "name": "Ovocné GOMBOLCE so sladkou posýpkou a strúhanou čokoládou (A-1,3,7)",
-         "price": "7,00 €",
-         "desc": "",
-         "meta": "300g"
-        },
-        {
-         "name": "1/2 Ryža, 1/2 Hranolky",
-         "price": "3,00 €",
-         "desc": "",
-         "meta": "200g"
-        },
-        {
-         "name": "Hranolky (A-1)",
-         "price": "2,00 €",
-         "desc": "",
-         "meta": "150g"
-        },
-        {
-         "name": "Varené zemiaky (A-7)",
-         "price": "2,50 €",
-         "desc": "",
-         "meta": "200g"
-        },
-        {
-         "name": "Opekané zemiaky (A-1 )",
-         "price": "2,50 €",
-         "desc": "",
-         "meta": "200g"
-        },
-        {
-         "name": "Zemiaková kaša (A-1,7 )",
-         "price": "2,50 €",
-         "desc": "",
-         "meta": "200g"
-        },
-        {
-         "name": "Dusená ryža",
-         "price": "1,50 €",
-         "desc": "",
-         "meta": "200g"
-        },
-        {
-         "name": "Tatárska omáčka / Cesnaková majonéza (A-1,7)",
-         "price": "1,00 €",
-         "desc": "",
-         "meta": "50g"
-        },
-        {
-         "name": "Kečup (A-1)",
-         "price": "1,00 €",
-         "desc": "",
-         "meta": "50g"
-        },
-        {
-         "name": "Mlieko (A -7)",
-         "price": "1,00 €",
-         "desc": "",
-         "meta": "0,2l"
-        },
-        {
-         "name": "Kyslé uhorky (A-1)",
-         "price": "1,20 €",
-         "desc": "",
-         "meta": "120g"
-        },
-        {
-         "name": "Kyslá smotana (A-7)",
-         "price": "1,00 €",
-         "desc": "",
-         "meta": "120g"
-        },
-        {
-         "name": "Kapustový šalát (A-1)",
-         "price": "1,20 €",
-         "desc": "",
-         "meta": "120g"
-        },
-        {
-         "name": "Coleslaw šalát (A-1,7 )",
-         "price": "1,50 €",
-         "desc": "",
-         "meta": "120g"
-        },
-        {
-         "name": "Uhorkový šalát (A-1)",
-         "price": "1,40 €",
-         "desc": "",
-         "meta": "120g"
-        },
-        {
-         "name": "Paradajkový šalát",
-         "price": "1,80 €",
-         "desc": "",
-         "meta": "120g"
-        }
-       ]
-      }
-     ],
-     "note": ""
-    }
-   },
-   "weekly": false,
-   "phone": "+421 948 001 672",
-   "email": "",
-   "website": "",
-   "city": "kosice",
-   "top": false,
-   "lat": 48.6732364,
-   "lon": 21.2706999,
-   "dist_km": 5.31
-  },
-  {
    "id": "menucka:u-kulinara",
    "source": "menu.pravda.sk (Menučka)",
    "name": "U Kulinára",
    "address": "Valaliky, 04413 Košice",
    "url": "https://menu.pravda.sk/denne-menu/kosice",
    "days": {
-    "2026-12-31": {
-     "label": "Štvrtok",
-     "groups": [
-      {
-       "title": "Polievky",
-       "dishes": [
-        {
-         "name": "Vývar s cestovinou B: Paradajková s cestovinou C: Cesnaková s krutónmi a syrom",
-         "price": "",
-         "desc": "",
-         "meta": "A:"
-        },
-        {
-         "name": "Smotanové penne s kuracím mäsom a syrom",
-         "price": "",
-         "desc": "",
-         "meta": "1. 400g"
-        },
-        {
-         "name": "Bravčové na srbský spôsob, varené zemiaky",
-         "price": "",
-         "desc": "",
-         "meta": "2. 120g"
-        },
-        {
-         "name": "Zemiakové placky s kyslou smotanou a strúhaným syrom",
-         "price": "",
-         "desc": "",
-         "meta": "3. 350g"
-        },
-        {
-         "name": "Vyprážaný syr, hranolky, tatárska omáčka",
-         "price": "",
-         "desc": "",
-         "meta": "4. 120g"
-        },
-        {
-         "name": "Kuracia tortilla (čerstvá zelenina, kuracie mäso, syr, dressing), hranolky",
-         "price": "",
-         "desc": "",
-         "meta": "5. 280g"
-        },
-        {
-         "name": "Miešaný šalát s kúskami Enciánu a dressingom",
-         "price": "",
-         "desc": "",
-         "meta": "6. 350g"
-        },
-        {
-         "name": "Pizza CAPRI (paradajkový základ, šunka, šampiňóny, kukurica, syr)",
-         "price": "",
-         "desc": "",
-         "meta": "7. 500g"
-        }
-       ]
-      }
-     ],
-     "note": ""
-    },
     "2027-01-01": {
      "label": "Piatok",
      "groups": [
