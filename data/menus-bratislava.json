@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T10:21:17",
+ "generated_at": "2027-01-02T09:30:53",
  "city": "bratislava",
  "city_name": "Bratislava",
  "center": {
@@ -157,8 +157,7 @@
    "city": "bratislava",
    "lat": 48.1436522,
    "lon": 17.1254518,
-   "dist_km": 1.3,
-   "hours": "Po–Pi 07:30–22:00, So–Ne 09:00–22:00"
+   "dist_km": 1.3
   },
   {
    "id": "mo:kolkovna-eurovea",
@@ -239,8 +238,7 @@
    "city": "bratislava",
    "lat": 48.1406293,
    "lon": 17.1205211,
-   "dist_km": 1.01,
-   "hours": "11:00–23:00"
+   "dist_km": 1.01
   },
   {
    "id": "mo:como-eurovea",
@@ -360,8 +358,7 @@
    "city": "bratislava",
    "lat": 48.1394838,
    "lon": 17.1258805,
-   "dist_km": 1.42,
-   "hours": "Ne–St 11:00–23:00; Št–So 11:00–24:00"
+   "dist_km": 1.42
   },
   {
    "id": "mo:mint-pradiaren",
@@ -506,13 +503,12 @@
     }
    },
    "weekly": false,
-   "phone": "+421 2 64 780 680",
+   "phone": "",
    "website": "https://restauracie.sme.sk/restauracia/vrsok-ii_3502-lamac_278/denne-menu",
    "city": "bratislava",
    "lat": 48.1951521,
    "lon": 17.052024,
-   "dist_km": 7.03,
-   "hours": "Po–Št 08:00–22:00; Pi 08:00–24:00; So 10:00–24:00; Ne 10:00–22:00"
+   "dist_km": 7.03
   },
   {
    "id": "menucka:pulitzer",
@@ -521,29 +517,6 @@
    "address": "Námestie SNP 2, 81103 Bratislava",
    "url": "https://menu.pravda.sk/denne-menu/bratislava",
    "days": {
-    "2027-01-01": {
-     "label": "Piatok",
-     "groups": [
-      {
-       "title": "Polievky",
-       "dishes": [
-        {
-         "name": "otvorené od 12:00",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "Kolektív z reštaurácie Pulitzer Vám praje úspešný Nový rok 2027",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        }
-       ]
-      }
-     ],
-     "note": ""
-    },
     "2027-01-02": {
      "label": "Sobota",
      "groups": [
@@ -586,37 +559,48 @@
    "city": "bratislava",
    "lat": 48.1459816,
    "lon": 17.1088438,
-   "dist_km": 0.22,
-   "hours": "Po–Pi 10:00–22:00; So,Ne 11:00–22:00"
+   "dist_km": 0.22
   },
   {
-   "id": "menucka:gastro-u-jakuba",
+   "id": "menucka:santafe-od-prior-kamenne-namestie",
    "source": "menu.pravda.sk (Menučka)",
-   "name": "Gastro u Jakuba",
-   "address": "Námestie SNP, 81108 Bratislava",
+   "name": "SantaFe OD Prior Kamenné námestie",
+   "address": "Kamenné Námestie 1/A (OD Prešporok Bratislava, 1. poschodie), 811 08 Bratislava",
    "url": "https://menu.pravda.sk/denne-menu/bratislava",
    "days": {
-    "2027-01-01": {
-     "label": "Piatok",
+    "2027-01-02": {
+     "label": "Sobota",
      "groups": [
       {
-       "title": "Polievky",
+       "title": "Hlavné jedlá",
        "dishes": [
         {
-         "name": "Zatvorené",
-         "price": "",
+         "name": "Alebo Pepsi 0,33l cena k menu (bez menu 2,80€)",
+         "price": "1,50 €",
          "desc": "",
          "meta": ""
         },
         {
-         "name": "pracovnú pohodu a veľa splnených cieľov.",
-         "price": "",
+         "name": "varené zemiaky, tatárska omáčka",
+         "price": "7,90 €",
          "desc": "",
          "meta": ""
         },
         {
-         "name": "Tešíme sa na ďalšie stretnutia.",
-         "price": "",
+         "name": "zemiaková kaša, obloha",
+         "price": "8,40 €",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "opekané zemiaky, syr, obloha",
+         "price": "8,80 €",
+         "desc": "",
+         "meta": ""
+        },
+        {
+         "name": "zemiakový šalát",
+         "price": "9,70 €",
          "desc": "",
          "meta": ""
         }
@@ -627,43 +611,30 @@
     }
    },
    "weekly": false,
-   "phone": "0903 987 118",
-   "email": "emilia.putzova@gmail.com",
-   "website": "",
+   "phone": "0911 705 024",
+   "email": "santafe.presporok@santafe.cz",
+   "website": "http://prior.santafe.sk",
    "city": "bratislava",
-   "lat": 48.145072,
-   "lon": 17.1121379,
-   "dist_km": 0.33,
-   "hours": "Po–Pi 07:00–15:00"
+   "lat": 48.1454564,
+   "lon": 17.1143714,
+   "dist_km": 0.5
   },
   {
-   "id": "menucka:pasta-schnitzel",
+   "id": "menucka:stefanka-by-pulitzer",
    "source": "menu.pravda.sk (Menučka)",
-   "name": "Pasta & Schnitzel",
-   "address": "Dunajská 2, 81108 Bratislava",
+   "name": "Štefánka by Pulitzer ®",
+   "address": "Palisády 59, 811 06 Bratislava",
    "url": "https://menu.pravda.sk/denne-menu/bratislava",
    "days": {
-    "2027-01-01": {
-     "label": "Piatok",
+    "2027-01-02": {
+     "label": "Sobota",
      "groups": [
       {
-       "title": "Polievky",
+       "title": "Hlavné jedlá",
        "dishes": [
         {
-         "name": "Zatvorené",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "pracovnú pohodu a veľa splnených cieľov.",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "Tešíme sa na ďalšie stretnutia.",
-         "price": "",
+         "name": "III. Pečená kačica s červenou kapustou a zemiakovými lokšami (1,12), 600g/2ks",
+         "price": "15,99 €",
          "desc": "",
          "meta": ""
         }
@@ -672,245 +643,15 @@
      ],
      "note": ""
     },
-    "2027-01-04": {
-     "label": "Pondelok",
+    "2027-01-03": {
+     "label": "Nedeľa",
      "groups": [
       {
-       "title": "Polievky",
+       "title": "Hlavné jedlá",
        "dishes": [
         {
-         "name": "Šošovicová polievka so zeleninou 0,3l alebo podľa dennej ponuky",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "1, Debrecínske bravčové karé 110g,dusená ryža 200g/7/",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "2, Kuracia kapsa Bača 110g,zemiaková kaša 200g,zeleninový šalát/7/",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "3, Zeleninové rizoto so špargľou a strúhaným syrom 300g,zeleninový šalát/7/",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "Denné ponuky bez polievky:",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "A, Bravčový guláš 110g,parená knedľa 120g/1,3,7/",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "B, Kuracie ražniči 110g,varené zemiaky 200g",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        }
-       ]
-      }
-     ],
-     "note": ""
-    },
-    "2027-01-05": {
-     "label": "Utorok",
-     "groups": [
-      {
-       "title": "Polievky",
-       "dishes": [
-        {
-         "name": "Frankfurtská polievka 0,3l/7/ alebo podľa dennej ponuky",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "1, Štefanská sekaná 110g,zemiaková kaša 200g,kyslá uhorka/1,3,7/",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "2, Cigánske hovädzie rezančeky 110g,tarhoňa 200g/1,3/",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "3, Vyprážaný údený syr 110g,varené zemiaky 200g,tatárska omáčka/1,3,7,10/",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "Denné ponuky bez polievky:",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "A, Plnený kurací rezeň 110g,zemiaková kaša 200g,zeleninový šalát/1,3,7/",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "B, Znojemský kurací plárok 110g,dusená ryža 200g",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        }
-       ]
-      }
-     ],
-     "note": ""
-    },
-    "2027-01-06": {
-     "label": "Streda",
-     "groups": [
-      {
-       "title": "Polievky",
-       "dishes": [
-        {
-         "name": "Sviatok zjavenia Pána – Traja králi",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        }
-       ]
-      }
-     ],
-     "note": ""
-    },
-    "2027-01-07": {
-     "label": "Štvrtok",
-     "groups": [
-      {
-       "title": "Polievky",
-       "dishes": [
-        {
-         "name": "Brokolicová polievka 0,3l/7/ alebo podľa dennej ponuky",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "1, Pastierske bravčové rezančeky 110g,dusená ryža 200g",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "2, Morčacie prsia zapekané s paradajkou, cuketou a syrom 110g,opekané zemiaky 200g/7/",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "3, Francúzske zemiaky 280g,zeleninový šalát/3,7/",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "Denné ponuky bez polievky:",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "A, Kuracie soté s čerstvým pórom 110g,dusená ryža 200g",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "B, Vyprážaný bravčový rezeň 120g,varené zemiaky 200g,zeleninový šalát/1,3,7/",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        }
-       ]
-      }
-     ],
-     "note": ""
-    },
-    "2027-01-08": {
-     "label": "Piatok",
-     "groups": [
-      {
-       "title": "Polievky",
-       "dishes": [
-        {
-         "name": "Zemiaková polievka na kyslo 0,3l/7/ alebo podľa dennej ponuky",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "1, Restovaná kuracia pečeň 150g,dusená ryža 200g,kyslá uhorka",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "2, Kurací rezeň v cuketovom cestíčku 110g,zemiaková kaša 200g,zeleninový šalát/1,3,7/",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "3, Tekvicový prívarok z hokajdo 200g,varené zemiaky 200g,volské oko 2ks/3,7/",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "Denné ponuky bez polievky:",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "A, Vyprážané rybie filé 150g,zemiaková kaša 200g,zeleninový šalát/1,3,7,4/",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "B, Viedenské morčacie prsia 110g,dusená ryža 200g/1/",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "„Život má rád jednoduchosť, tak načo tlačiť, ťahať to, čo nejde?",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "Radšej kúsok počkajme a prekvapme sa, čo nám život prinesie.“",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        },
-        {
-         "name": "Matyas Magyar",
-         "price": "",
+         "name": "III. Pečená kačica s červenou kapustou a zemiakovými lokšami (1,12), 600g/2ks",
+         "price": "15,99 €",
          "desc": "",
          "meta": ""
         }
@@ -921,14 +662,13 @@
     }
    },
    "weekly": false,
-   "phone": "0903 987 118",
-   "email": "emilia.putzova@gmail.com",
-   "website": "",
+   "phone": "02 5262 0847",
+   "email": "info@stefankabypulitzer.sk",
+   "website": "http://www.stefankabypulitzer.sk ",
    "city": "bratislava",
-   "lat": 48.1443505,
-   "lon": 17.1140239,
-   "dist_km": 0.45,
-   "hours": "Po–Pi 08:00–22:00; So 10:00–21:00"
+   "lat": 48.1488371,
+   "lon": 17.1065327,
+   "dist_km": 0.54
   }
  ]
 }

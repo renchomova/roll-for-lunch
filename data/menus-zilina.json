@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T10:21:03",
+ "generated_at": "2027-01-02T09:30:39",
  "city": "zilina",
  "city_name": "Žilina",
  "center": {
@@ -550,8 +550,7 @@
    "city": "zilina",
    "lat": 49.2228378,
    "lon": 18.7406216,
-   "dist_km": 0.1,
-   "hours": "Po–Pi 11:00–14:00"
+   "dist_km": 0.1
   },
   {
    "id": "mo:cierny-kohut",
@@ -749,8 +748,7 @@
    "city": "zilina",
    "lat": 49.2028984,
    "lon": 18.7428687,
-   "dist_km": 2.27,
-   "hours": "Po–Pi 10:00–21:30; So 12:00–21:30; PH zatvorené"
+   "dist_km": 2.27
   },
   {
    "id": "mo:central-park-zilina",
@@ -881,23 +879,6 @@
         },
         {
          "name": "Dezert: podľa dennej ponuky",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        }
-       ]
-      }
-     ],
-     "note": ""
-    },
-    "2027-01-01": {
-     "label": "Piatok",
-     "groups": [
-      {
-       "title": "Polievky",
-       "dishes": [
-        {
-         "name": "Jedlá a la carte",
          "price": "",
          "desc": "",
          "meta": ""
@@ -1163,8 +1144,7 @@
    "email": "recepcia@central-park.sk",
    "lat": 49.227016,
    "lon": 18.742252,
-   "dist_km": 0.47,
-   "hours": "Po–Pi 06:30–21:00; So,Ne,PH 07:30–21:00"
+   "dist_km": 0.47
   },
   {
    "id": "mo:plznicka",
@@ -1311,8 +1291,7 @@
    "city": "zilina",
    "lat": 49.2234763,
    "lon": 18.7403835,
-   "dist_km": 0.08,
-   "hours": "Po–Št 11:00–23:00, Pi 11:00–01:00, So 11:30–24:00, Ne 11:30–22:00"
+   "dist_km": 0.08
   },
   {
    "id": "mo:radnicna-zilina",
@@ -1453,8 +1432,7 @@
    "city": "zilina",
    "lat": 49.2238125,
    "lon": 18.7390725,
-   "dist_km": 0.07,
-   "hours": "Po–Št 10:00–22:00, Pi 10:00–24:00, So 11:00–24:00, Ne 11:00–22:00"
+   "dist_km": 0.07
   },
   {
    "id": "mo:blackdog-zilina",
@@ -1601,8 +1579,7 @@
    "city": "zilina",
    "lat": 49.2239496,
    "lon": 18.7390619,
-   "dist_km": 0.09,
-   "hours": "Po–Št 11:00–23:00, Pi 11:00–01:00, So 11:00–24:00, Ne 11:00–22:00"
+   "dist_km": 0.09
   },
   {
    "id": "mo:habibi-zilina",
@@ -1701,8 +1678,7 @@
    "city": "zilina",
    "lat": 49.2249289,
    "lon": 18.7402514,
-   "dist_km": 0.2,
-   "hours": "Ne–Št 09:00–21:00; Pi 09:00–01:00"
+   "dist_km": 0.2
   },
   {
    "id": "mo:focus-zilina",
@@ -1825,8 +1801,7 @@
    "city": "zilina",
    "lat": 49.2226286,
    "lon": 18.7410397,
-   "dist_km": 0.13,
-   "hours": "Po–St 11:00–15:00; Št–So 11:00–21:00; Ne, PH zatvorené"
+   "dist_km": 0.13
   },
   {
    "id": "mo:slovtrend",
@@ -1940,23 +1915,106 @@
    "dist_km": 0.73
   },
   {
-   "id": "menucka:trattorka-by-foodies",
+   "id": "menucka:marina-restaurant-bar",
    "source": "menu.pravda.sk (Menučka)",
-   "name": "Trattorka - by foodies",
-   "address": "Jozefa Vuruma 145/5, 0101 Žilina",
+   "name": "Marína restaurant & bar",
+   "address": "Pri Celulózke 109, 010 01 Žilina",
    "url": "https://menu.pravda.sk/denne-menu/zilina",
    "days": {
-    "2027-01-01": {
-     "label": "Piatok",
+    "2027-01-02": {
+     "label": "Sobota",
      "groups": [
       {
        "title": "Polievky",
        "dishes": [
         {
-         "name": "Štátny sviatok - zatvorené",
+         "name": "Polievka: Hubová polievka so zemiakmi na sladko-kyslo s kôprovým olejom (0,25 l)",
+         "price": "",
+         "desc": "",
+         "meta": "",
+         "allergens": "7"
+        },
+        {
+         "name": "Polievka: Slepačí vývar s domácimi rezancami, mäsom a zeleninou (0,25 l)",
+         "price": "",
+         "desc": "",
+         "meta": "",
+         "allergens": "1,3,9"
+        },
+        {
+         "name": "Dezert: Malý koláčik podľa ponuky",
          "price": "",
          "desc": "",
          "meta": ""
+        }
+       ]
+      },
+      {
+       "title": "Hlavné jedlá",
+       "dishes": [
+        {
+         "name": "M1: Hovädzia sviečková na smotane s domácou parenou knedľou a brusnicami (300 g)",
+         "price": "9,90 €",
+         "desc": "",
+         "meta": "",
+         "allergens": "1,3,7,9,10"
+        },
+        {
+         "name": "M2: Kurací steak na krémovom paradajkovom rizote s pancettou a čerstvou rukolou (300 g)",
+         "price": "9,90 €",
+         "desc": "",
+         "meta": "",
+         "allergens": "7"
+        }
+       ]
+      }
+     ],
+     "note": ""
+    },
+    "2027-01-03": {
+     "label": "Nedeľa",
+     "groups": [
+      {
+       "title": "Polievky",
+       "dishes": [
+        {
+         "name": "Polievka: Hubová polievka so zemiakmi na sladko-kyslo s kôprovým olejom (0,25 l)",
+         "price": "",
+         "desc": "",
+         "meta": "",
+         "allergens": "7"
+        },
+        {
+         "name": "Polievka: Slepačí vývar s domácimi rezancami, mäsom a zeleninou (0,25 l)",
+         "price": "",
+         "desc": "",
+         "meta": "",
+         "allergens": "1,3,9"
+        },
+        {
+         "name": "Dezert: Malý koláčik podľa ponuky",
+         "price": "",
+         "desc": "",
+         "meta": ""
+        }
+       ]
+      },
+      {
+       "title": "Hlavné jedlá",
+       "dishes": [
+        {
+         "name": "M1: Hovädzia sviečková na smotane s domácou parenou knedľou a brusnicami (300 g)",
+         "price": "9,90 €",
+         "desc": "",
+         "meta": "",
+         "allergens": "1,3,7,9,10"
+        },
+        {
+         "name": "M2: Kurací steak na krémovom paradajkovom rizote s pancettou a čerstvou rukolou (300 g)",
+         "price": "9,90 €",
+         "desc": "",
+         "meta": "",
+         "allergens": "7"
         }
        ]
       }
@@ -1965,116 +2023,13 @@
     }
    },
    "weekly": false,
-   "phone": "0902 733 711",
-   "email": "rezervacie.everrest@gmail.com",
-   "website": "http://www.byfoodies.sk",
+   "phone": "903 646 929",
+   "email": "chef@chefrestaurant.sk",
+   "website": "http://restaurantmarina.sk",
    "city": "zilina",
-   "lat": 49.2224797,
-   "lon": 18.7388181,
-   "dist_km": 0.09
-  },
-  {
-   "id": "menucka:spirit-by-foodies",
-   "source": "menu.pravda.sk (Menučka)",
-   "name": "Spirit - by foodies",
-   "address": "Horný Val 13/27, 010 01 Žilina",
-   "url": "https://menu.pravda.sk/denne-menu/zilina",
-   "days": {
-    "2027-01-01": {
-     "label": "Piatok",
-     "groups": [
-      {
-       "title": "Polievky",
-       "dishes": [
-        {
-         "name": "Štátny sviatok - zatvorené",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        }
-       ]
-      }
-     ],
-     "note": ""
-    }
-   },
-   "weekly": false,
-   "phone": "0903 100 617",
-   "email": "rezervacie.everrest@gmail.com",
-   "website": "http://www.byfoodies.sk",
-   "city": "zilina",
-   "lat": 49.222852,
-   "lon": 18.7418436,
-   "dist_km": 0.18,
-   "hours": "Po–Št 09:00–22:00; Pi 09:00–00:00; So 11:00–00:00; Ne 11:00–22:00"
-  },
-  {
-   "id": "menucka:gastrorestauracia",
-   "source": "menu.pravda.sk (Menučka)",
-   "name": "GastroReštaurácia",
-   "address": "Zavodská cesta 2961/12, 01305 Žilina",
-   "url": "https://menu.pravda.sk/denne-menu/zilina",
-   "days": {
-    "2027-01-01": {
-     "label": "Piatok",
-     "groups": [
-      {
-       "title": "Polievky",
-       "dishes": [
-        {
-         "name": "Zatvorené",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        }
-       ]
-      }
-     ],
-     "note": ""
-    }
-   },
-   "weekly": false,
-   "phone": "041/7247663",
-   "email": "gastrorestauracia@gmail.com",
-   "website": "http://www.gastrorestauracia.sk",
-   "city": "zilina",
-   "lat": 49.2201571,
-   "lon": 18.7318249,
-   "dist_km": 0.65
-  },
-  {
-   "id": "menucka:cierny-kohut-restauracia-a-vinaren",
-   "source": "menu.pravda.sk (Menučka)",
-   "name": "Čierny Kohút reštaurácia a vináreň",
-   "address": "Hlinská 14, 01001 Žilina",
-   "url": "https://menu.pravda.sk/denne-menu/zilina",
-   "days": {
-    "2027-01-01": {
-     "label": "Piatok",
-     "groups": [
-      {
-       "title": "Polievky",
-       "dishes": [
-        {
-         "name": "zatvorené",
-         "price": "",
-         "desc": "",
-         "meta": ""
-        }
-       ]
-      }
-     ],
-     "note": ""
-    }
-   },
-   "weekly": false,
-   "phone": "+421 910 621 215",
-   "email": "ciernykohut@gmail.com",
-   "website": "http://www.ciernykohut.sk",
-   "city": "zilina",
-   "lat": 49.2100548,
-   "lon": 18.7353939,
-   "dist_km": 1.49
+   "lat": 49.2134744,
+   "lon": 18.7737961,
+   "dist_km": 2.72
   }
  ]
 }
