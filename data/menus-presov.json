@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-02T09:30:20",
+ "generated_at": "2027-01-02T10:07:09",
  "city": "presov",
  "city_name": "Prešov",
  "center": {
@@ -98,7 +98,8 @@
    "city": "presov",
    "lat": 48.9970408,
    "lon": 21.2307641,
-   "dist_km": 0.62
+   "dist_km": 0.62,
+   "hours": "Po–Št 09:00–22:00; Pi–So 09:00–23:00; Ne 09:00–22:00"
   },
   {
    "id": "mo:diktator",
@@ -221,7 +222,8 @@
    "city": "presov",
    "lat": 49.0221622,
    "lon": 21.225862,
-   "dist_km": 2.81
+   "dist_km": 2.81,
+   "hours": "Po–Št 10:00–22:00; Pi 10:00–23:00; So 11:00–23:00; Ne 11:00–22:00"
   },
   {
    "id": "mo:kepasa",
@@ -362,7 +364,8 @@
    "city": "presov",
    "lat": 48.998103,
    "lon": 21.2367633,
-   "dist_km": 0.17
+   "dist_km": 0.17,
+   "hours": "Po–Št 10:00–22:00; Pi–So 10:00–24:00"
   },
   {
    "id": "mo:andiamo-eperia",
@@ -659,7 +662,8 @@
    "city": "presov",
    "lat": 48.9830382,
    "lon": 21.2548812,
-   "dist_km": 2.06
+   "dist_km": 2.06,
+   "hours": "Po zatvorené; Ut–Ne 11:00–22:00"
   },
   {
    "id": "mo:masarycka",
@@ -812,7 +816,8 @@
    "city": "presov",
    "lat": 48.991701,
    "lon": 21.2448662,
-   "dist_km": 0.86
+   "dist_km": 0.86,
+   "hours": "Po–Pi 08:00–14:00"
   },
   {
    "id": "mo:sarisska-chiza",
@@ -1019,7 +1024,8 @@
    "city": "presov",
    "lat": 48.9969462,
    "lon": 21.2400141,
-   "dist_km": 0.18
+   "dist_km": 0.18,
+   "hours": "Po–So 11:00–22:00; Ne 12:00–21:00"
   },
   {
    "id": "mo:brejk-bistro",
@@ -1190,7 +1196,8 @@
    "city": "presov",
    "lat": 49.0114653,
    "lon": 21.2215808,
-   "dist_km": 1.93
+   "dist_km": 1.93,
+   "hours": "Po–Št 07:30–21:00; Pi–So 07:30–22:30; Ne 08:00–21:00"
   },
   {
    "id": "mo:poetika-presov",
@@ -1253,7 +1260,8 @@
    "city": "presov",
    "lat": 48.9947464,
    "lon": 21.2435654,
-   "dist_km": 0.53
+   "dist_km": 0.53,
+   "hours": "Po–Ut 07:30–21:00; St–Št 07:30–22:00; Pi 07:30–23:00; So 08:30–23:00"
   },
   {
    "id": "mo:hotel-lineas",
@@ -1577,7 +1585,8 @@
    "city": "presov",
    "lat": 48.9871816,
    "lon": 21.265983,
-   "dist_km": 2.33
+   "dist_km": 2.33,
+   "hours": "Po–Št 11:00–20:00; Pi 11:00–23:00"
   },
   {
    "id": "mo:via-magna",
@@ -1700,7 +1709,8 @@
    "city": "presov",
    "lat": 48.9954753,
    "lon": 21.2418574,
-   "dist_km": 0.39
+   "dist_km": 0.39,
+   "hours": "Po–Pi 08:00–22:00; So 09:00–22:00; Ne 12:00–22:00"
   },
   {
    "id": "mo:kolegium-presov",
@@ -1958,7 +1968,8 @@
    "city": "presov",
    "lat": 49.0171277,
    "lon": 21.2737867,
-   "dist_km": 3.28
+   "dist_km": 3.28,
+   "hours": "Po–Pi 06:30–15:00; So–Ne zatvorené"
   },
   {
    "id": "mo:vyvarovna-sebes",
@@ -2369,7 +2380,8 @@
    "city": "presov",
    "lat": 48.9971372,
    "lon": 21.2368292,
-   "dist_km": 0.21
+   "dist_km": 0.21,
+   "hours": "Po–Pi 08:00–15:30"
   },
   {
    "id": "web:soraya-presov",

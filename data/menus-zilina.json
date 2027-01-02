@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-02T09:30:39",
+ "generated_at": "2027-01-02T10:07:25",
  "city": "zilina",
  "city_name": "Žilina",
  "center": {
@@ -550,7 +550,8 @@
    "city": "zilina",
    "lat": 49.2228378,
    "lon": 18.7406216,
-   "dist_km": 0.1
+   "dist_km": 0.1,
+   "hours": "Po–Pi 11:00–14:00"
   },
   {
    "id": "mo:cierny-kohut",
@@ -748,7 +749,8 @@
    "city": "zilina",
    "lat": 49.2028984,
    "lon": 18.7428687,
-   "dist_km": 2.27
+   "dist_km": 2.27,
+   "hours": "Po–Pi 10:00–21:30; So 12:00–21:30; PH zatvorené"
   },
   {
    "id": "mo:central-park-zilina",
@@ -1144,7 +1146,8 @@
    "email": "recepcia@central-park.sk",
    "lat": 49.227016,
    "lon": 18.742252,
-   "dist_km": 0.47
+   "dist_km": 0.47,
+   "hours": "Po–Pi 06:30–21:00; So,Ne,PH 07:30–21:00"
   },
   {
    "id": "mo:plznicka",
@@ -1291,7 +1294,8 @@
    "city": "zilina",
    "lat": 49.2234763,
    "lon": 18.7403835,
-   "dist_km": 0.08
+   "dist_km": 0.08,
+   "hours": "Po–Št 11:00–23:00, Pi 11:00–01:00, So 11:30–24:00, Ne 11:30–22:00"
   },
   {
    "id": "mo:radnicna-zilina",
@@ -1432,7 +1436,8 @@
    "city": "zilina",
    "lat": 49.2238125,
    "lon": 18.7390725,
-   "dist_km": 0.07
+   "dist_km": 0.07,
+   "hours": "Po–Št 10:00–22:00, Pi 10:00–24:00, So 11:00–24:00, Ne 11:00–22:00"
   },
   {
    "id": "mo:blackdog-zilina",
@@ -1579,7 +1584,8 @@
    "city": "zilina",
    "lat": 49.2239496,
    "lon": 18.7390619,
-   "dist_km": 0.09
+   "dist_km": 0.09,
+   "hours": "Po–Št 11:00–23:00, Pi 11:00–01:00, So 11:00–24:00, Ne 11:00–22:00"
   },
   {
    "id": "mo:habibi-zilina",
@@ -1678,7 +1684,8 @@
    "city": "zilina",
    "lat": 49.2249289,
    "lon": 18.7402514,
-   "dist_km": 0.2
+   "dist_km": 0.2,
+   "hours": "Ne–Št 09:00–21:00; Pi 09:00–01:00"
   },
   {
    "id": "mo:focus-zilina",
@@ -1801,7 +1808,8 @@
    "city": "zilina",
    "lat": 49.2226286,
    "lon": 18.7410397,
-   "dist_km": 0.13
+   "dist_km": 0.13,
+   "hours": "Po–St 11:00–15:00; Št–So 11:00–21:00; Ne, PH zatvorené"
   },
   {
    "id": "mo:slovtrend",
@@ -2029,7 +2037,8 @@
    "city": "zilina",
    "lat": 49.2134744,
    "lon": 18.7737961,
-   "dist_km": 2.72
+   "dist_km": 2.72,
+   "hours": "Po–Ne 10:00–22:00"
   }
  ]
 }
